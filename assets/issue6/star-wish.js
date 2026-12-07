@@ -4,6 +4,12 @@
   if(!star||!dialog)return;
   const hero=document.getElementById('top'),garland=document.getElementById('garland');
   const text=document.getElementById('starWishText'),index=document.getElementById('starWishIndex'),status=document.getElementById('starWishStatus');
+  const paper=dialog.querySelector('.star-wish-paper'),themes=['starlight','fireworks','gifts'];
+  let themeIndex=Math.floor(Math.random()*themes.length),backgroundsReady;
+  function warmBackgrounds(){
+    if(!backgroundsReady)backgroundsReady=Promise.all(themes.map(theme=>{const image=new Image();image.src=`assets/issue6/star/wish-${theme}.webp`;return image.decode().catch(()=>{});}));
+    return backgroundsReady;
+  }
   const wishes=[
     'Пусть в новом году будет больше встреч, после которых не хочется расходиться.',
     'Пусть получится съездить туда, куда давно хочется.',
@@ -23,7 +29,7 @@
       if(bag[0]===last)[bag[0],bag[1]]=[bag[1],bag[0]];
       shown=0;
     }
-    last=bag.shift();shown++;text.textContent=wishes[last];index.textContent=`Пожелание ${shown} из ${wishes.length}`;status.textContent='';
+    last=bag.shift();shown++;themeIndex=(themeIndex+1)%themes.length;paper.dataset.theme=themes[themeIndex];text.textContent=wishes[last];index.textContent=`Пожелание ${shown} из ${wishes.length}`;status.textContent='';
     if(dialog.open&&!reduced())text.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'});
   }
   function cleanFlight(){
@@ -34,6 +40,7 @@
   async function openWish(){
     if(busy||dialog.open)return;
     const ticket=++version;busy=true;star.setAttribute('aria-busy','true');hero.classList.add('is-star-lit');
+    const ready=warmBackgrounds();
     if(!reduced()){
       const source=star.querySelector('img'),bounds=source.getBoundingClientRect(),h=hero.getBoundingClientRect();
       const start={x:bounds.left+bounds.width/2,y:bounds.top+bounds.height/2};
@@ -49,10 +56,13 @@
       animations=[moving,path.animate([{strokeDashoffset:length,opacity:0},{strokeDashoffset:length*.7,opacity:.8,offset:.2},{strokeDashoffset:0,opacity:.8,offset:.8},{strokeDashoffset:0,opacity:0}],{duration:1100,easing:'ease-out',fill:'forwards'}),garland.animate([{opacity:.55},{opacity:1,offset:.4},{opacity:.75,offset:.7},{opacity:1}],{duration:1400,easing:'ease-in-out'})];
       await moving.finished.catch(()=>{});
     }
+    await ready;
     if(ticket!==version)return;
     cleanFlight();chooseWish();dialog.showModal();
   }
   star.addEventListener('click',()=>{openWish().catch(()=>{cleanFlight();chooseWish();if(!dialog.open)dialog.showModal();});});
+  star.addEventListener('pointerenter',warmBackgrounds,{once:true});
+  star.addEventListener('focus',warmBackgrounds,{once:true});
   document.getElementById('starWishNext').addEventListener('click',chooseWish);
   document.getElementById('starWishClose').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>{hero.classList.remove('is-star-lit');star.focus({preventScroll:true});});
