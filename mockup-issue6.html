@@ -121,11 +121,11 @@ h2::after{content:'';display:block;width:48px;height:3px;margin-top:var(--s12);b
 /* Оглавление: каждое окошко — обычная ссылка на свой раздел. */
 #contents{padding-top:var(--s48);padding-bottom:var(--s32)}
 .advent-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s12);margin-top:var(--s24);
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s12);margin-top:var(--s24);
   padding:var(--s16);background:var(--red-night);border-radius:16px;
 }
 .door{
-  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-column:span 2;
   align-items:center;gap:var(--s4) var(--s8);min-height:80px;padding:var(--s12) var(--s16);
   border:1px solid rgba(246,217,140,.26);border-radius:8px;background:var(--red-deep);
   color:var(--white);perspective:400px;
@@ -136,6 +136,7 @@ h2::after{content:'';display:block;width:48px;height:3px;margin-top:var(--s12);b
   transition:transform 300ms var(--ease),opacity 300ms var(--ease);
 }
 .door:nth-child(even){background:#661014}
+.door:nth-child(-n+2){grid-column:span 3}
 .door:hover::before,.door:focus-visible::before{opacity:1;transform:none}
 .door:active::before{opacity:.75;transform:rotateY(-12deg)}
 .door-number{font-size:11px;font-weight:600;line-height:16px;letter-spacing:.1em;color:var(--gold-soft)}
@@ -172,6 +173,12 @@ h2::after{content:'';display:block;width:48px;height:3px;margin-top:var(--s12);b
 .case-department .bd{min-width:0}
 .case-department .bd p{max-width:none}
 .case-department .bd h4{font-size:20px;line-height:28px;margin-bottom:var(--s16);text-wrap:pretty}
+
+/* Обучение и развитие: отдельный заголовок слева, текст справа. */
+.case.training-topic{grid-template-columns:240px minmax(0,1fr);border-left-color:#d59b9d;align-items:start}
+.training-topic>h3{padding:var(--s32) 0 var(--s32) var(--s24);margin:0;color:var(--red-deep);font-size:18px;line-height:26px;text-wrap:pretty}
+.training-topic .bd{min-width:0}
+.training-topic .bd p{max-width:none}
 .case-department .num{white-space:nowrap}
 .case-department .case.with-gallery{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
 .case-media{min-width:0;align-self:center}
@@ -278,8 +285,12 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
   .menu-btn{display:block}
   .hero .sub{font-size:16px;line-height:24px}
   .advent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .door,.door:nth-child(-n+2){grid-column:auto}
+  .door:last-child{grid-column:1/-1}
   .year-grid{grid-template-columns:1fr;gap:var(--s32)}
   .case{grid-template-columns:1fr}
+  .case.training-topic{grid-template-columns:1fr}
+  .training-topic>h3{padding:var(--s24) var(--s24) 0}
   .year{padding:var(--s32) var(--s24)}
   .finale h2{font-size:36px;line-height:40px}
   .case figure{min-height:0;aspect-ratio:16 / 10}
@@ -373,9 +384,10 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
     <h2>Читайте в этом выпуске</h2>
     <nav class="advent-grid" aria-label="Оглавление выпуска">
       <a class="door" href="#cases"><span class="door-number" aria-hidden="true">01</span><span class="door-title">Сила продаж</span><span class="door-arrow" aria-hidden="true">↓</span></a>
-      <a class="door" href="#restaurants"><span class="door-number" aria-hidden="true">02</span><span class="door-title">Рестораны</span><span class="door-arrow" aria-hidden="true">↓</span></a>
-      <a class="door" href="#year"><span class="door-number" aria-hidden="true">03</span><span class="door-title">Итоги года</span><span class="door-arrow" aria-hidden="true">↓</span></a>
-      <a class="door" href="#wish"><span class="door-number" aria-hidden="true">04</span><span class="door-title">Ёлка благодарностей</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+      <a class="door" href="#training"><span class="door-number" aria-hidden="true">02</span><span class="door-title">Обучение и развитие</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+      <a class="door" href="#restaurants"><span class="door-number" aria-hidden="true">03</span><span class="door-title">Рестораны</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+      <a class="door" href="#year"><span class="door-number" aria-hidden="true">04</span><span class="door-title">Итоги года</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+      <a class="door" href="#wish"><span class="door-number" aria-hidden="true">05</span><span class="door-title">Ёлка благодарностей</span><span class="door-arrow" aria-hidden="true">↓</span></a>
     </nav>
   </section>
 
@@ -547,6 +559,38 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
 
 
 
+
+  <section class="block article-section reveal" id="training" aria-labelledby="training-title">
+    <h2 id="training-title">Департамент обучения и развития</h2>
+    <p class="lead">За последние месяцы продолжилась системная работа по развитию компетенций сотрудников и совершенствованию внутренних процессов.</p>
+
+    <article class="case training-topic">
+      <h3>Развитие сотрудников и обучение</h3>
+      <div class="bd">
+        <p>Продолжается реализация направления ИПР для сотрудников категорий А2 и А3.</p>
+        <p>Подготовлен обучающий блок по тайм-менеджменту: <strong>7 модулей</strong> с текстовыми и аудиоматериалами, входным и итоговым тестированием, а также библиотекой практических инструментов.</p>
+        <p>Также проведены обучающие мероприятия по стресс-менеджменту для сотрудников А2, А3 и колл-центра.</p>
+        <p>В работе находится новый учебный блок по конфликтологии, включающий лонгриды и практические материалы на основе реальных рабочих ситуаций.</p>
+      </div>
+    </article>
+
+    <article class="case training-topic">
+      <h3>Обратная связь и вовлечённость</h3>
+      <div class="bd">
+        <p>Проведено исследование вовлечённости сотрудников <strong>Gallup Q12</strong>. Собраны и проанализированы результаты <strong>за три года</strong>, подготовлены рекомендации по итогам исследования.</p>
+        <p>Для повышения участия в опросе была организована дополнительная мотивационная программа.</p>
+      </div>
+    </article>
+
+    <article class="case training-topic">
+      <h3>Развитие управленческих и коммуникационных практик</h3>
+      <div class="bd">
+        <p>Завершён цикл мероприятий <strong>«Переговорная комната»</strong>, направленный на развитие навыков ведения переговоров.</p>
+        <p>Продолжается сопровождение проектов ССР: рабочие встречи, фиксация договорённостей, подготовка рекомендаций и предложений по повышению эффективности взаимодействия.</p>
+        <p>Дополнительно проведены индивидуальные консультации для руководителей по рабочим запросам. Разработана стратегия развития направления <strong>на 2027 год</strong>.</p>
+      </div>
+    </article>
+  </section>
 
   <section class="block article-section" id="restaurants">
     <h2>Ресторанные хроники</h2>
