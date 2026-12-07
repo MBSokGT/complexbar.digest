@@ -1,0 +1,70 @@
+{
+  "checked_on": "2026-12-01",
+  "photos": [
+    {
+      "file": "kitana-1.webp",
+      "source_page": "https://kitanagrill.com/kitanamoscow",
+      "source_image": "https://static.tildacdn.com/tila3437-3830-4636-a162-326161336265/KITANA_Asia_Grill_2.jpeg"
+    },
+    {
+      "file": "kitana-2.webp",
+      "source_page": "https://kitanagrill.com/kitanamoscow",
+      "source_image": "https://static.tildacdn.com/tila3439-3337-4661-b364-353138653063/YAgnenok_Kimchi_.jpg"
+    },
+    {
+      "file": "margot-1.webp",
+      "source_page": "https://komitet.group/margot",
+      "source_image": "https://files.komitet.group/demo/margot/assets/10.jpg"
+    },
+    {
+      "file": "margot-2.webp",
+      "source_page": "https://komitet.group/margot",
+      "source_image": "https://files.komitet.group/demo/margot/assets/2.jpg"
+    },
+    {
+      "file": "duduk-1.webp",
+      "source_page": "https://duduk.asgroup.biz/",
+      "source_image": "https://duduk.asgroup.biz/wp-content/uploads/2026/11/duduk-04-prev.webp"
+    },
+    {
+      "file": "duduk-2.webp",
+      "source_page": "https://duduk.asgroup.biz/",
+      "source_image": "https://duduk.asgroup.biz/wp-content/uploads/2026/11/3494.webp"
+    },
+    {
+      "file": "zabyli-sahar-1.webp",
+      "source_page": "https://xn--80aaac2aiu7bg5b9c.xn--p1ai/places/zs-krasnaya-polyana",
+      "source_image": "https://xn--80aaac2aiu7bg5b9c.xn--p1ai/images/w1000h1000/20261022/1635720aa300bf41c0d1c609c406c213.png"
+    },
+    {
+      "file": "zabyli-sahar-2.webp",
+      "source_page": "https://xn--80aaac2aiu7bg5b9c.xn--p1ai/places/zs-krasnaya-polyana",
+      "source_image": "https://xn--80aaac2aiu7bg5b9c.xn--p1ai/images/w1000h1000/20261022/0542e49b50dab850795a2842ccd1966b.png"
+    },
+    {
+      "file": "sumoshestvie-1.webp",
+      "source_page": "https://t.me/opensaratov/58401",
+      "source_image": "https://cdn4.telesco.pe/file/lXjXSIKefM5_8lLX4beTlK_8XFzjMgBT_YU4OJeHTR_mIiaqojkzENyKwvm3HETBLF2CzyyLUXqhYyWx3_8wx0hCT2i1t3Y6zIpJRUPIPISYVqoVqbpzsFGKzERkUJmSxkq91A_BtyodIn1PahCvjWwOAMjgAOPk6VdpNiYTX53wRpqxCQL1HcK9kUwPdnduhmrAhQX3ac4UwL2fOewCh1mNx6F2XQ9sGQBjEmcxAitvolHdiOSNKxBWr3GtBZPhmyl_X1rt3C2zDEk-O_66XwsxE_HBAM0JtwPh1dMof8CEz8OYtLgCaA5zAd8VwmPQ8H8UhqnbbV59BKxtMSab9g.jpg"
+    },
+    {
+      "file": "gusi-1.webp",
+      "source_page": "https://2gis.ru/barnaul/firm/70000001118149214",
+      "source_image": "https://i6.photo.2gis.com/main/branch/4/70000001118149214/common"
+    },
+    {
+      "file": "gusi-2.webp",
+      "source_page": "https://2gis.ru/barnaul/firm/70000001118149214",
+      "source_image": "https://cachizer2.2gis.com/reviews-photos/b7fd9010-8825-437d-be91-9900240bb8cb.jpg"
+    }
+  ],
+  "gusi_verification": {
+    "checked_on": "2026-12-01",
+    "opening_reviews": "https://2gis.ru/barnaul/firm/70000001118149214/tab/reviews",
+    "launch_announcement": "https://restoran-gusi.orgs.biz/news/2490",
+    "shipment_source": {
+      "workbook": "Отгрузки под открытия.xlsx",
+      "sheet": "TDSheet",
+      "range": "E13539:J13539"
+    }
+  }
+}

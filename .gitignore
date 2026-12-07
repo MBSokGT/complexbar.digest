@@ -12,3 +12,5 @@ node_modules/
 *.MOV
 *.cr2
 *.CR2
+.digest-data/
+__pycache__/

@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выпуск 6, новогодний концепт</title>
+<meta name="description" content="Концепт новогоднего выпуска корпоративного дайджеста Комплекс Бар: итоги года, кейсы команд и пожелания коллег.">
+<meta property="og:title" content="Корпоративный дайджест, выпуск 6">
+<meta property="og:description" content="Кейсы команд, итоги года и пожелания коллег.">
+<link rel="icon" type="image/jpeg" href="assets/browserlogo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* корпоративные цвета */
+  --red:#be1f24; --red-deep:#7d1015; --red-night:#4a0a0e;
+  --gold:#d9a441; --gold-soft:#f6d98c; --cream:#fdf9f3; --white:#fff;
+  --ink:#201914; --muted:rgba(32,25,20,.62); --line:rgba(32,25,20,.12);
+  /* отступы: только значения из таблицы */
+  --s2:2px; --s4:4px; --s8:8px; --s12:12px; --s16:16px; --s24:24px;
+  --s32:32px; --s40:40px; --s48:48px; --s64:64px; --s80:80px; --s96:96px;
+  /* движение */
+  --ease:cubic-bezier(0.22,1,0.36,1);
+  --ring:var(--red);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--s96)}
+body{font-family:'Montserrat',system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:24px;font-weight:400}
+h1,h2,h3{text-wrap:balance;font-weight:700}
+p{text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 var(--s24)}
+
+/* фокус */
+:focus-visible{outline:2px solid var(--ring);outline-offset:var(--s2);border-radius:var(--s4)}
+.on-dark{--ring:var(--gold-soft)}
+.skip{position:fixed;left:var(--s16);top:var(--s16);z-index:100;background:var(--ink);color:var(--white);padding:var(--s8) var(--s12);border-radius:8px;font-size:14px;line-height:20px;font-weight:600;transform:translateY(-200%)}
+.skip:focus{transform:none}
+
+/* кнопки: 8 / 12, 16px semibold */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s8);font:inherit;font-size:16px;line-height:24px;font-weight:600;padding:var(--s8) var(--s12);border:none;border-radius:8px;cursor:pointer;color:var(--white);background:var(--red);transition:transform 300ms var(--ease),opacity 300ms var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:var(--gold);color:var(--red-night)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+
+/* плавающее меню */
+.nav{position:fixed;top:var(--s24);left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:var(--s8);padding:var(--s8);border-radius:9999px;background:rgba(43,10,12,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(246,217,140,.22)}
+.nav .brand{display:block;width:32px;height:32px;border-radius:50%;overflow:hidden;background:var(--white)}
+.nav .brand img{display:block;width:100%;height:100%;object-fit:contain}
+.nav-links{display:flex;gap:var(--s4)}
+.nav-links a{font-size:14px;line-height:20px;font-weight:600;color:rgba(255,255,255,.72);padding:var(--s4) var(--s12);border-radius:9999px;transition:opacity 300ms var(--ease),transform 300ms var(--ease)}
+.nav-links a:hover{color:var(--white);background:rgba(255,255,255,.12)}
+.nav-links a:active{transform:scale(.98)}
+.nav-links a[aria-current="page"]{background:var(--red);color:var(--white)}
+.menu-btn{display:none;width:32px;height:32px;border:none;background:transparent;cursor:pointer;position:relative;color:var(--white)}
+.menu-btn span{position:absolute;left:8px;right:8px;height:2px;border-radius:2px;background:currentColor;transition:transform 500ms var(--ease)}
+.menu-btn span:nth-child(1){top:11px}
+.menu-btn span:nth-child(2){top:19px}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+.panel{position:fixed;inset:0;z-index:55;background:rgba(253,249,243,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;justify-content:center;gap:var(--s16);padding:var(--s96) var(--s32);opacity:0;visibility:hidden;transition:opacity 500ms var(--ease),visibility 500ms}
+.panel.open{opacity:1;visibility:visible}
+.panel a{font-size:30px;line-height:36px;font-weight:700;color:var(--ink);opacity:0;transform:translateY(24px);transition:opacity 500ms var(--ease),transform 500ms var(--ease)}
+.panel.open a{opacity:1;transform:none}
+.panel.open a:nth-child(1){transition-delay:60ms}
+.panel.open a:nth-child(2){transition-delay:120ms}
+.panel.open a:nth-child(3){transition-delay:180ms}
+.panel.open a:nth-child(4){transition-delay:240ms}
+.panel.open a:nth-child(5){transition-delay:300ms}
+.panel.open a:nth-child(6){transition-delay:360ms}
+.panel a[aria-current="page"]{color:var(--red)}
+
+/* прогресс-гирлянда */
+#pgarland{position:fixed;top:0;left:0;right:0;height:24px;display:flex;justify-content:space-around;align-items:flex-start;z-index:50;pointer-events:none}
+#pgarland::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:#2b0a0c}
+#pgarland i{position:relative;width:8px;height:12px;margin-top:var(--s2);border-radius:50% 50% 50% 50%/55% 55% 45% 45%;background:#6a3a3a}
+#pgarland i::before{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--gold-soft);box-shadow:0 0 8px 2px rgba(246,217,140,.85);opacity:0;transition:opacity 300ms var(--ease)}
+#pgarland i.on::before{opacity:1}
+
+/* HERO: единственный фон с градиентом, фирменный бордо → красный */
+.hero{position:relative;overflow:hidden;color:var(--white);text-align:center;background:linear-gradient(165deg,var(--red-night) 0%,var(--red-deep) 40%,var(--red) 100%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.garland{position:absolute;top:0;left:0;width:100%;pointer-events:none}
+.bulb{animation:tw 2400ms var(--ease) infinite}
+.bulb ellipse{filter:drop-shadow(0 0 4px rgba(255,225,140,.95))}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.hero-in{
+  position:relative;z-index:3;min-height:min(760px,94svh);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:112px var(--s24) 152px;
+}
+.hero .logo{display:block;width:88px;height:88px;border-radius:50%;margin-bottom:var(--s24);box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.hero h1{
+  max-width:100%;margin:0 auto;font-size:clamp(30px,8.1vw,72px);line-height:1.03;
+  letter-spacing:-.025em;background:linear-gradient(90deg,#fff 0%,var(--gold-soft) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .sub{max-width:680px;margin:var(--s24) auto 0;font-size:18px;line-height:28px;color:rgba(255,255,255,.86)}
+.hero .meta{margin:0 0 var(--s12);font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.hero .cta{margin-top:var(--s24)}
+.cd{margin-top:var(--s16);font-size:13px;line-height:20px;color:rgba(255,255,255,.84);font-variant-numeric:tabular-nums}
+.cd-time{font-weight:600;color:var(--gold-soft);white-space:nowrap}
+.hero-bottom{position:absolute;left:0;bottom:-1px;width:100%;height:160px;z-index:2;pointer-events:none}
+.hero-tree{position:absolute;bottom:35px;left:var(--star-x);width:64px;height:106px;transform:translateX(-50%);z-index:1;pointer-events:none;color:var(--red-night)}
+.hero{--star-x:73%;--star-top:141px}
+#pgarland{opacity:0;transition:opacity 300ms var(--ease)}
+#pgarland.reading{opacity:1}
+
+/* ОБЩЕЕ ДЛЯ БЛОКОВ */
+section.block{padding:var(--s80) 0 var(--s16)}
+h2{font-size:30px;line-height:36px;max-width:680px}
+h2::after{content:'';display:block;width:48px;height:3px;margin-top:var(--s12);border-radius:2px;background:var(--gold)}
+.lead{max-width:680px;color:var(--muted);font-size:14px;line-height:20px;margin:var(--s12) 0 var(--s32)}
+
+/* reveal при скролле */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 700ms var(--ease),transform 700ms var(--ease)}
+.reveal.in,.reveal:target{opacity:1;transform:none}
+.reveal:target{transition:none}
+
+/* Оглавление: каждое окошко — обычная ссылка на свой раздел. */
+#contents{padding-top:var(--s48);padding-bottom:var(--s32)}
+.advent-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s12);margin-top:var(--s24);
+  padding:var(--s16);background:var(--red-night);border-radius:16px;
+}
+.door{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;gap:var(--s4) var(--s8);min-height:80px;padding:var(--s12) var(--s16);
+  border:1px solid rgba(246,217,140,.26);border-radius:8px;background:var(--red-deep);
+  color:var(--white);perspective:400px;
+}
+.door::before{
+  content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,255,255,.11);
+  opacity:0;transform-origin:left;transform:rotateY(-20deg);
+  transition:transform 300ms var(--ease),opacity 300ms var(--ease);
+}
+.door:nth-child(even){background:#661014}
+.door:hover::before,.door:focus-visible::before{opacity:1;transform:none}
+.door:active::before{opacity:.75;transform:rotateY(-12deg)}
+.door-number{font-size:11px;font-weight:600;line-height:16px;letter-spacing:.1em;color:var(--gold-soft)}
+.door-title{grid-row:2;font-size:15px;font-weight:700;line-height:20px}
+.door-arrow{grid-column:2;grid-row:1 / span 2;color:var(--gold-soft);font-size:16px;line-height:16px}
+.door:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+
+/* карточки кейсов: полосы по отделам, чередуются красная и золотая */
+.case{display:grid;grid-template-columns:288px 1fr;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:16px;overflow:hidden;margin-bottom:var(--s24)}
+.case.gold{border-left-color:var(--gold)}
+.article-section > h2{margin-bottom:var(--s24)}
+.case figure{position:relative;min-height:224px;background:#efe6da}
+.case figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--photo-position,center)}
+.case.no-photo{grid-template-columns:minmax(0,1fr)}
+.case .bd p{max-width:68ch}
+.case .bd p + p{margin-top:var(--s8)}
+.case .bd a{color:var(--red-deep);text-decoration:underline;text-underline-offset:3px}
+.case .bd{padding:var(--s32)}
+.pill{display:inline-block;background:rgba(190,31,36,.08);color:var(--red-deep);font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:var(--s4) var(--s12);border-radius:9999px;margin-bottom:var(--s12)}
+.case h3{font-size:18px;line-height:28px;margin-bottom:var(--s8)}
+.case p{font-size:16px;line-height:24px;color:#4a413a}
+.case strong{font-weight:700;color:var(--ink)}
+.num{background:rgba(217,164,65,.24);border-radius:4px;padding:0 var(--s4)}
+
+/* Кейсы выпуска 6: подразделения и короткие переходы внутри раздела. */
+.case-nav{display:flex;flex-wrap:wrap;gap:var(--s8);margin-bottom:var(--s32)}
+.case-nav a{padding:var(--s8) var(--s12);border:1px solid var(--line);border-radius:8px;font-size:12px;line-height:20px;font-weight:600;background:var(--white)}
+.case-nav a:hover,.case-nav a:focus-visible{color:var(--red-deep);border-color:#d59b9d}
+.case-department{--case-band:#d59b9d;scroll-margin-top:var(--s16)}
+.case-department.tone-gold{--case-band:#d9c7aa}
+.case-department + .case-department{margin-top:var(--s40)}
+.case-department-title{font-size:22px;line-height:32px;margin-bottom:var(--s16);color:var(--red-deep)}
+.case-department .case{border-left-color:var(--case-band);scroll-margin-top:var(--s16)}
+.case-department .bd{min-width:0}
+.case-department .bd p{max-width:none}
+.case-department .bd h4{font-size:20px;line-height:28px;margin-bottom:var(--s16);text-wrap:pretty}
+.case-department .num{white-space:nowrap}
+.case-department .case.with-gallery{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.case-media{min-width:0;align-self:center}
+.case-media .venue-photos figure{min-height:0;aspect-ratio:3/2}
+.case-media .venue-photos img{position:static;object-fit:contain}
+.case-media .venue-gallery-bar{gap:var(--s4);padding-inline:var(--s12)}
+#sales-development{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s24)}
+#sales-development .case-department-title,#sales-development .case:last-child{grid-column:1/-1}
+#sales-development .case-department-title,#sales-development .case{margin-bottom:0}
+@media (max-width:820px){
+  .case-department .case.with-gallery{grid-template-columns:minmax(0,1fr)}
+  .case-media .venue-photos figure{aspect-ratio:16/10}
+  #sales-development{grid-template-columns:minmax(0,1fr);gap:var(--s16)}
+}
+@media (max-width:540px){.case-department-title{font-size:20px;line-height:28px}.case-department .bd h4{font-size:18px;line-height:28px}}
+
+/* Ресторанные хроники: Москва, затем регионы; фото над текстом. */
+.restaurant-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s24)}
+.restaurant-card{min-width:0;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-left:3px solid #d59b9d;border-radius:12px;overflow:hidden}
+.venue-gallery{min-width:0}
+.venue-photos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.venue-photos::-webkit-scrollbar{display:none}
+.venue-photos figure{flex:0 0 100%;min-width:0;aspect-ratio:4/3;background:#efe6da;scroll-snap-align:start;scroll-snap-stop:always}
+.venue-photos img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--photo-position,center)}
+.venue-gallery-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s8);min-height:44px;padding:var(--s4) var(--s16);border-bottom:1px solid var(--line)}
+.venue-photo-label{font-size:11px;line-height:16px;color:#6b5c53}
+.venue-controls{display:flex;align-items:center;gap:var(--s4)}
+.venue-controls button{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--red-deep);cursor:pointer}
+.venue-controls button:hover{background:var(--cream)}
+.venue-controls svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.venue-counter{font-size:11px;line-height:16px;color:#6b5c53;min-width:32px;text-align:center;font-variant-numeric:tabular-nums}
+.venue-body{display:flex;flex-direction:column;flex:1;padding:var(--s24)}
+.venue-body h3{font-size:20px;line-height:28px;font-weight:700;text-wrap:balance;letter-spacing:-.02em}
+.venue-address{margin-top:var(--s8);font-size:12px;line-height:20px;color:#6b5c53}
+.venue-description{margin-top:var(--s16);font-size:14px;line-height:24px;color:#4a413a}
+.venue-description + .venue-description{margin-top:var(--s8)}
+.venue-credit{margin-top:var(--s16);font-size:11px;line-height:20px;color:#6b5c53;max-width:76ch}
+@media (min-width:601px) and (max-width:900px){.restaurant-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.restaurant-grid{grid-template-columns:minmax(0,1fr);gap:var(--s24)}.venue-body{padding:var(--s24)}.venue-photos figure{aspect-ratio:3/2}}
+
+/* итоги года: стеклянный шар со снегом */
+.year{position:relative;border-radius:24px;padding:var(--s48);color:var(--white);overflow:hidden;background:var(--red-deep)}
+.year::before{content:'';position:absolute;left:12%;top:20%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:160px 80px 0 #fff,340px 20px 1px #fff,520px 140px 0 #fff,720px 40px 1px #fff,880px 120px 0 #fff,1000px 60px 0 #fff;opacity:.6}
+.year>*{position:relative}
+.year h2::after{background:var(--gold-soft)}
+.year .lead{color:rgba(255,255,255,.78);margin-bottom:var(--s24)}
+.year-grid{display:grid;grid-template-columns:352px 1fr;gap:var(--s48);align-items:center}
+.globe{display:block;width:min(320px,100%);justify-self:center;background:none;border:none;cursor:pointer;font:inherit;color:inherit;transform-origin:50% 100%;border-radius:12px}
+.globe.shake{animation:shake 800ms var(--ease)}
+@keyframes shake{0%{transform:rotate(0)}20%{transform:rotate(-5deg) translateY(-4px)}45%{transform:rotate(4deg)}70%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+.sphere{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:var(--red);border:3px solid rgba(255,255,255,.4);box-shadow:inset 0 0 32px rgba(255,255,255,.14),0 16px 32px rgba(0,0,0,.35);transition:transform 300ms var(--ease)}
+.globe:hover .sphere{transform:scale(1.02)}
+.globe:active .sphere{transform:scale(.98)}
+.sphere canvas,.gtrees{position:absolute;inset:0;width:100%;height:100%}
+.hill{position:absolute;left:-10%;right:-10%;bottom:-8%;height:30%;border-radius:50%;background:var(--cream)}
+.shine{position:absolute;left:15%;top:12%;width:22%;height:10%;border-radius:50%;background:rgba(255,255,255,.28);transform:rotate(-35deg)}
+.value{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:var(--s40);text-align:center}
+.value b{font-size:60px;line-height:1;font-weight:700;color:var(--gold-soft);font-variant-numeric:tabular-nums}
+.value span{margin-top:var(--s8);padding:0 var(--s24);font-size:16px;line-height:24px;color:rgba(255,255,255,.92)}
+.base{position:relative;display:flex;align-items:center;justify-content:center;width:68%;height:56px;margin:-16px auto 0;background:var(--gold);color:var(--red-night);font-weight:700;font-size:20px;line-height:28px;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
+.stat-list{list-style:none;display:grid;gap:var(--s8)}
+.sbtn{display:flex;align-items:baseline;gap:var(--s16);width:100%;text-align:left;font:inherit;color:var(--white);background:rgba(255,255,255,.06);border:1px solid rgba(246,217,140,.3);border-radius:12px;padding:var(--s12) var(--s16);cursor:pointer;transition:transform 300ms var(--ease),opacity 300ms var(--ease)}
+.sbtn:hover{background:rgba(255,255,255,.12)}
+.sbtn:active{transform:scale(.98)}
+.sbtn[aria-pressed="true"]{background:rgba(255,255,255,.14);border-color:var(--gold-soft)}
+.sbtn b{min-width:72px;font-size:30px;line-height:36px;font-weight:700;color:var(--gold-soft);font-variant-numeric:tabular-nums}
+.sbtn span{font-size:16px;line-height:24px}
+.year .hint{margin-top:var(--s16);font-size:12px;line-height:16px;color:rgba(255,255,255,.6)}
+
+/* финал */
+.finale{position:relative;margin-top:var(--s80);text-align:center;color:var(--white);overflow:hidden;padding:var(--s96) var(--s24);background:var(--red-night)}
+.finale canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.finale h2{position:relative;margin:0 auto;font-size:60px;line-height:1;color:var(--white);letter-spacing:-.02em}
+.finale h2 span{color:var(--gold-soft)}
+.finale h2::after{margin:var(--s16) auto 0;background:var(--gold-soft)}
+.finale p{position:relative;margin:var(--s16) auto var(--s32);max-width:680px;color:rgba(255,255,255,.78)}
+footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size:12px;line-height:16px;padding:var(--s24)}
+
+/* новогодние разделители */
+.divider{display:block;width:100%;max-width:360px;margin:var(--s48) auto 0;color:var(--gold)}
+.divider svg{display:block;width:100%;height:40px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.divider .fill{fill:currentColor;stroke:none}
+.divider .berry{fill:var(--red);stroke:none}
+.divider + section.block{padding-top:var(--s48)}
+
+/* пасхалка: звезда на ёлке */
+.star-egg{position:absolute;left:var(--star-x);bottom:calc(var(--star-top) - 19px);transform:translateX(-50%);z-index:4;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:none;background:none;cursor:pointer;color:var(--gold-soft);border-radius:9999px}
+.star-egg svg{width:24px;height:24px;fill:currentColor;filter:drop-shadow(0 0 6px rgba(246,217,140,.95));animation:twinkle 2600ms var(--ease) infinite}
+.star-egg:hover svg{animation-play-state:paused;transform:scale(1.25)}
+.star-egg:active svg{transform:scale(.98)}
+@keyframes twinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.7}}
+.fact{position:fixed;left:50%;bottom:var(--s24);z-index:70;width:min(420px,calc(100% - 32px));padding:var(--s24);background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(43,10,12,.25);opacity:0;visibility:hidden;transform:translate(-50%,32px);pointer-events:none;transition:opacity 500ms var(--ease),transform 500ms var(--ease),visibility 0s linear 500ms}
+.fact.show{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto;transition-delay:0s}
+.fact-tag{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.fact p{margin-top:var(--s8);font-size:16px;line-height:24px}
+.fact-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s12);margin-top:var(--s16)}
+.fact-meta{font-size:12px;line-height:16px;color:var(--muted)}
+.fact-btns{display:flex;gap:var(--s8)}
+.fact .btn{font-size:14px;line-height:20px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+@media (max-width:820px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .hero .sub{font-size:16px;line-height:24px}
+  .advent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .year-grid{grid-template-columns:1fr;gap:var(--s32)}
+  .case{grid-template-columns:1fr}
+  .year{padding:var(--s32) var(--s24)}
+  .finale h2{font-size:36px;line-height:40px}
+  .case figure{min-height:0;aspect-ratio:16 / 10}
+  .case .bd{padding:var(--s24)}
+  section.block{padding-top:var(--s48)}
+  .divider{margin-top:var(--s24)}
+}
+@media (max-width:540px){
+  .hero{--star-x:76%;--star-top:114px}
+  .hero-in{min-height:min(690px,92svh);padding:104px var(--s16) 136px}
+  .hero .logo{width:72px;height:72px;margin-bottom:var(--s16)}
+  .hero .sub{margin-top:var(--s16)}
+  .hero-bottom{height:128px}
+  .hero-tree{bottom:28px;width:52px;height:86px}
+  .wrap{padding-inline:var(--s16)}
+  #contents{padding-top:var(--s32)}
+  .advent-grid{gap:var(--s8);padding:var(--s12)}
+  .door{min-height:64px;padding:var(--s8) var(--s12)}
+  .door-title{font-size:14px;line-height:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .bulb,.star-egg svg,.globe.shake{animation:none}
+  .door::before{transform:none;transition:none}
+  .reveal{transform:none;transition:opacity 300ms linear}
+  .panel a{transform:none}
+}
+</style>
+<link rel="stylesheet" href="assets/issue6/gratitude-tree.css?v=20261207-preview1">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+<div id="pgarland" aria-hidden="true"></div>
+
+<nav class="nav on-dark" aria-label="Выпуски дайджеста">
+  <a class="brand" href="#top" aria-label="Комплекс-Бар, к началу"><img src="assets/logo.png" alt="" width="32" height="32"></a>
+  <div class="nav-links">
+    <a href="pdf-viewer.html?issue=1">Выпуск 1</a>
+    <a href="pdf-viewer.html?issue=2">Выпуск 2</a>
+    <a href="issue3.html">Выпуск 3</a>
+    <a href="issue4.html">Выпуск 4</a>
+    <a href="index.html">Выпуск 5</a>
+    <a href="#top" aria-current="page">Выпуск 6</a>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="panel" aria-label="Открыть меню выпусков"><span></span><span></span></button>
+</nav>
+<div class="panel" id="panel" aria-hidden="true">
+  <a href="pdf-viewer.html?issue=1">Выпуск 1</a>
+  <a href="pdf-viewer.html?issue=2">Выпуск 2</a>
+  <a href="issue3.html">Выпуск 3</a>
+  <a href="issue4.html">Выпуск 4</a>
+  <a href="index.html">Выпуск 5</a>
+  <a href="#top" aria-current="page">Выпуск 6</a>
+</div>
+
+<header class="hero on-dark" id="top">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <svg class="garland" id="garland" aria-hidden="true"></svg>
+  <div class="hero-in">
+    <img class="logo" src="assets/logo.png" alt="Комплекс-Бар" width="88" height="88">
+    <p class="meta">Выпуск №6, зима 2026</p>
+    <h1>Корпоративный<br>дайджест</h1>
+    <div class="cta"><a class="btn gold" href="#contents">Читать выпуск</a></div>
+    <p class="cd" role="timer">До Нового года <span id="countdown" class="cd-time"></span></p>
+  </div>
+  <svg class="hero-tree" viewBox="0 0 60 100" aria-hidden="true">
+    <defs><symbol id="fir" viewBox="0 0 60 100"><path d="M30 0L48 32H38L54 58H42L58 88H32V100H28V88H2L18 58H6L22 32H12Z"/></symbol></defs>
+    <use href="#fir" width="60" height="100" fill="currentColor"/>
+  </svg>
+  <svg class="hero-bottom" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#4a0a0e" opacity=".92">
+      <use href="#fir" x="40" y="44" width="60" height="100"/>
+      <use href="#fir" x="120" y="76" width="42" height="70"/>
+      <use href="#fir" x="330" y="56" width="54" height="90"/>
+      <use href="#fir" x="520" y="84" width="38" height="62"/>
+      <use href="#fir" x="590" y="56" width="50" height="84"/>
+      <use href="#fir" x="648" y="85" width="34" height="57" opacity=".75"/>
+      <use href="#fir" x="880" y="70" width="46" height="76"/>
+      <use href="#fir" x="1140" y="72" width="40" height="66"/>
+      <use href="#fir" x="1300" y="52" width="58" height="96"/>
+    </g>
+    <path d="M0 112 C180 82 300 142 520 118 C760 92 900 152 1120 116 C1260 92 1360 122 1440 104 L1440 160 L0 160Z" fill="#fdf9f3"/>
+  </svg>
+  <button class="star-egg" id="starEgg" type="button" aria-label="Новогодний сюрприз: факт года"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1 14.7,8.28 22.46,8.6 16.37,13.42 18.47,20.9 12,16.6 5.53,20.9 7.63,13.42 1.54,8.6 9.3,8.28"/></svg></button>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <section class="block" id="contents">
+    <h2>Читайте в этом выпуске</h2>
+    <nav class="advent-grid" aria-label="Оглавление выпуска">
+      <a class="door" href="#cases"><span class="door-number" aria-hidden="true">01</span><span class="door-title">Сила продаж</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+      <a class="door" href="#restaurants"><span class="door-number" aria-hidden="true">02</span><span class="door-title">Рестораны</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+      <a class="door" href="#year"><span class="door-number" aria-hidden="true">03</span><span class="door-title">Итоги года</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+      <a class="door" href="#wish"><span class="door-number" aria-hidden="true">04</span><span class="door-title">Ёлка благодарностей</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+    </nav>
+  </section>
+
+  <section class="block article-section" id="cases">
+    <h2>Сила продаж</h2>
+    <nav class="case-nav" aria-label="Подразделения в разделе «Сила продаж»">
+      <a href="#sales-hotels">Гостиничный отдел</a>
+      <a href="#sales-wholesale">Оптовый отдел</a>
+      <a href="#sales-support">Департамент поддержки продаж</a>
+      <a href="#sales-development">Департамент развития Москвы</a>
+      <a href="#sales-yaroslavl">Комплекс-Бар Ярославль</a>
+      <a href="#sales-almaty">Отдел продаж Алматы</a>
+    </nav>
+    <div class="case-department tone-red" id="sales-hotels">
+      <h3 class="case-department-title">Гостиничный отдел</h3>
+      <article class="case with-gallery" id="case-cosmos-yugorskaya-dolina">
+<div class="case-media"><div class="venue-gallery" role="group" aria-label="Cosmos «Югорская Долина»"><div class="venue-photos" id="photos-case-hotels" tabindex="0" aria-label="Фотографии проекта: листайте по горизонтали"><figure><img src="assets/issue6/sales/hotels-1.webp" width="987" height="611" alt="Общий вид пространства отеля Cosmos «Югорская Долина»" loading="lazy" decoding="async"></figure><figure><img src="assets/issue6/sales/hotels-2.webp" width="537" height="293" alt="Светлый зал отеля Cosmos «Югорская Долина»" loading="lazy" decoding="async"></figure><figure><img src="assets/issue6/sales/hotels-3.webp" width="503" height="285" alt="Интерьер отеля Cosmos «Югорская Долина»" loading="lazy" decoding="async"></figure><figure><img src="assets/issue6/sales/hotels-4.webp" width="514" height="286" alt="Обеденный зал отеля Cosmos «Югорская Долина»" loading="lazy" decoding="async"></figure><figure><img src="assets/issue6/sales/hotels-5.webp" width="467" height="263" alt="Зона отдыха отеля Cosmos «Югорская Долина»" loading="lazy" decoding="async"></figure><figure><img src="assets/issue6/sales/hotels-6.webp" width="525" height="280" alt="Пространство у окон отеля Cosmos «Югорская Долина»" loading="lazy" decoding="async"></figure></div><div class="venue-gallery-bar"><span class="venue-photo-label">Cosmos «Югорская Долина»</span></div></div></div>
+        <div class="bd"><h4>Открытие отеля Cosmos Югорская долина</h4>
+          <p>Вот уже 2 года компания Комплекс-Бар является федеральным поставщиком сети отелей Cosmos. Благодаря нашей филиальной сети мы смогли обеспечить наличие и цены в различных городах России, и мы все подписали эти федеральные контракты! Благодаря этому мы участвуем во всех открытиях новых отелей этой сети! Последний проект — Cosmos Югорская Долина, отель в новой курортной зоне, рассчитан на 200 номеров.</p>
+          <p>Руководила проектом <strong>Ольга Юркова</strong>, и, конечно, вся команда участвовала в этом. Сумма контракта — около <strong class="num">20 млн рублей</strong>!</p>
+          <p>Впереди новые открытия!</p>
+        </div>
+      </article>
+    </div>
+    <div class="case-department tone-gold" id="sales-wholesale">
+      <h3 class="case-department-title">Оптовый отдел</h3>
+      <article class="case no-photo" id="case-candle-production">
+        <div class="bd"><h4>Неочевидный рынок с высоким чеком: бокалы для свечного производства</h4>
+          <p>Хочется отметить кейс <strong>Ольги Рощиной</strong>, который отлично показывает, что можно найти клиента в различных сферах.</p>
+          <p><strong>Суть сделки:</strong> <strong>Ольга</strong> оперативно отработала входящий запрос от производителя свечей. Базу таких компаний мы составили для себя в начале года и направляли им информацию о себе посредством различных каналов, даже в соцсетях.</p>
+          <p><strong>Результат:</strong> Согласовала индивидуальные дополнительные условия, организовала спецзаказ под потребности клиента и закрыла поставку бокалов на <strong class="num">2,9 млн рублей</strong> (<strong class="num">94 тыс. шт.</strong>). Теперь Вы можете найти наши бокалы под видом свечей от бренда LaModa.</p>
+          <p><strong>Идея для коллег из других отделов и регионов:</strong></p>
+          <p>Производители ароматических свечей, диффузоров — это готовый B2B-канал для нашего стекла. Они закупают тару крупными партиями под сезонные коллекции, но редко попадают в стандартные базы обзвона по барам и ресторанам. Посмотрите, какие локальные производства есть в ваших регионах — потенциал там измеряется миллионами.</p>
+        </div>
+      </article>
+    </div>
+    <div class="case-department tone-red" id="sales-support">
+      <h3 class="case-department-title">Департамент поддержки продаж</h3>
+      <article class="case no-photo" id="case-cheretto">
+        <div class="bd"><h4><strong>Юлия Островерхова</strong> и <strong>Екатерина Коротина</strong>: Образцовая работа с новым рестораном «Черетто»!</h4>
+          <p>Новый ресторан «Черетто» в Москве получил первоклассное оснащение благодаря слаженной и профессиональной работе менеджеров <strong>Юлии Островерховой</strong> и <strong>Екатерины Коротиной</strong>. В течение ноября, в период открытия заведения, <strong>Юлия</strong> и <strong>Екатерина</strong> продемонстрировали высочайший уровень компетенции, работая с клиентом над подбором кухонного инвентаря и барного стекла.</p>
+          <p>Клиенты «Черетто» лично посетили наш шоу-рум, где <strong>Юлия Островерхова</strong> представила широкий ассортимент товаров, помогая им в детальном выборе и подборе оптимальных аналогов. Параллельно <strong>Екатерина Коротина</strong> поддерживала непрерывную связь с клиентами в онлайн-режиме, оперативно решая все возникающие вопросы и запросы.</p>
+          <p>Такой комплексный подход, сочетающий личное внимание в шоу-руме и оперативную поддержку онлайн, привел к успешному завершению проработки. Ресторан «Черетто» был своевременно оснащен всем необходимым инвентарем и стеклом на сумму свыше <strong class="num">1 000 000 рублей</strong>.</p>
+          <p><strong>Юлия</strong> и <strong>Екатерина</strong>, командная работа, глубокое знание ассортимента и клиентоориентированность – залог успеха!</p>
+        </div>
+      </article>
+      <article class="case no-photo" id="case-art-center-gaz">
+        <div class="bd"><h4><strong>Мария Спиридонова</strong>: Феноменальная скорость и эффективность в работе с Арт-центром ГАЗ!</h4>
+          <p>В дежурную смену субботы менеджер <strong>Мария Спиридонова</strong> продемонстрировала исключительный профессионализм, оперативно отработав запрос от Арт-центра ГАЗ. Несмотря на выходной день и отсутствие артикулов в техническом задании, <strong>Мария</strong> в течение нескольких часов подготовила коммерческое предложение по запросу клиента.</p>
+          <p>Благодаря её слаженным действиям удалось не только оперативно закрыть сделку, но и получить оплату, а также осуществить отгрузку клиенту в течение нескольких дней. Это яркий пример того, как проактивный подход и высокая скорость реакции позволяют добиваться впечатляющих результатов, даже в условиях ограниченного времени.</p>
+          <p><strong>Мария</strong>, Ваша самоотдача и профессионализм – бесценны! Мы гордимся тем, что такие целеустремленные сотрудники работают в нашей команде.</p>
+        </div>
+      </article>
+      <article class="case no-photo" id="case-osteria-mario-shvili">
+        <div class="bd"><h4><strong>Елена Солтан</strong> и <strong>Владимир Денщиков</strong>: Прорыв года и успешное открытие двух концепций для «Остерия Марио / Швили»!</h4>
+          <p>Впечатляющий успех достигнут благодаря неустанной работе <strong>Елены Солтан</strong> и <strong>Владимира Денщикова</strong>, которые успешно провели оснащение двух новых концепций ресторана «Остерия Марио / Швили» на сумму <strong class="num">3 361 324 рубля</strong>.</p>
+          <p>Ключевым достижением этого проекта стал переход сети на приобретение продуктов питания «Пинч дроп» (сиропы, ОДК пюре). Эта важная веха была достигнута благодаря совместной работе с <strong>Романом Торощиным</strong> в нашей студии, где детальная проработка продуктов питания привела к долгосрочным партнерским отношениям.</p>
+          <p><strong>Елена</strong> и <strong>Владимир</strong> полностью обеспечили кухню и бар столовыми приборами, частью фарфора, а также электрооборудованием, продемонстрировав высокий профессионализм и комплексный подход к задаче.</p>
+        </div>
+      </article>
+      <article class="case no-photo" id="case-masa-madre-support">
+        <div class="bd"><h4><strong>Елена Солтан</strong>: Безупречная работа и полное оснащение кухни и бара для «Masa Madre»!</h4>
+          <p><strong>Елена Солтан</strong> в очередной раз продемонстрировала высочайший уровень профессионализма, обеспечив полное оснащение кухни и бара для нового ресторана «Masa Madre» (Масса Мадре). Работа над проектом, сумма которого составила <strong class="num">1 789 619,25 рубля</strong>, была проведена с максимальной отдачей.</p>
+          <p><strong>Елена</strong> подошла к задаче комплексно, детально проработав весь возможный ассортимент, отвечающий потребностям клиента. Оперативная подготовка коммерческого предложения и последующий неуклонный контроль всех этапов до момента открытия заведения гарантировали своевременное и полное выполнение всех обязательств.</p>
+        </div>
+      </article>
+      <article class="case no-photo" id="case-kitana-lali">
+        <div class="bd"><h4><strong>Ольга Шманова</strong> и <strong>Евгений Гололобов</strong>: «Проект года» для «Китана» и «Лали», а также успешное развитие сети «Pro.Хинкали»!</h4>
+          <p>В этом году сотрудники <strong>Ольга Шманова</strong> и <strong>Евгений Гололобов</strong> блестяще реализовали проект года, полностью оснастив сразу два масштабных заведения – «Китана» и «Лали». Общая сумма оснащения превысила 11 миллионов рублей, демонстрируя колоссальный объем проделанной работы.</p>
+          <p>Работа над этими проектами велась более года и потребовала высочайшего мастерства. Было осуществлено множество поставок товаров под заказ, а для ресторана «Лали» было выполнено уникальное деколирование фарфора. Этот успех стал возможен благодаря многолетнему плодотворному сотрудничеству с «Фэмили Гарден» и выстроенным партнерским отношениям, которые позволяют создавать по-настоящему успешные проекты.</p>
+          <p>Параллельно, <strong>Ольга Шманова</strong> и <strong>Евгений Гололобов</strong> успешно курировали открытие нового ресторана сети «Pro.Хинкали» в Тольятти, сумма инвестиций в который превысила 5 миллионов рублей. Своевременное формирование счетов и оперативная отгрузка обеспечили успешный старт заведения.</p>
+        </div>
+      </article>
+      <article class="case no-photo" id="case-cheburashka">
+        <div class="bd"><h4><strong>Татьяна Ларина</strong> и <strong>Владимир Денщиков</strong>: Трехмесячная титаническая работа, увенчавшаяся успехом с рестораном «Чебурашка»!</h4>
+          <p>На протяжении более трех месяцев <strong>Татьяна Ларина</strong> и <strong>Владимир Денщиков</strong> вели сложную и многоэтапную работу по оснащению нового ресторана «Чебурашка». Их усилия принесли выдающиеся результаты: ресторан полностью укомплектован необходимым оборудованием и инвентарем, а уникальный фарфор с деколированием подчеркивает индивидуальность заведения.</p>
+          <p>Проработка включала в себя предоставление клиенту разнообразных образцов товаров, детальное согласование всех позиций и, в конечном итоге, своевременную доставку. Особо стоит отметить колоссальный объем проделанной работы, который позволил полностью удовлетворить потребности клиента.</p>
+          <p>Общая сумма заказа, превысившая <strong class="num">3 000 000 рублей</strong>, является ярким подтверждением масштабности проекта и высокого доверия со стороны ресторана «Чебурашка».</p>
+        </div>
+      </article>
+    </div>
+    <div class="case-department tone-gold" id="sales-development">
+      <h3 class="case-department-title">Департамент развития Москвы</h3>
+      <article class="case no-photo" id="case-vkusno-i-tochka">
+        <div class="bd"><h4>Осеннее промо во «Вкусно и Точка»</h4>
+          <p>Запустили осеннее промо во «Вкусно и Точка» с сиропом «Попкорн-Карамель». Работа целой команды: команды технологов, которые разработали для них этот вкус, менеджера развития — <strong>Денщикова Владимира</strong> и, конечно же, отдела поддержки продаж — <strong>Гуанды Арройо</strong>.</p>
+        </div>
+      </article>
+      <article class="case no-photo" id="case-surf-coffee">
+        <div class="bd"><h4>Новые продукты в Surf Coffee</h4>
+          <p>В сети Surf Coffee появились два наших новых продукта — основы для напитков «Питахайя-Лайм» и «Розовая Гуава» Pinch&amp;Drop. Работа целой команды: команды технологов, которые разработали для них этот вкус, менеджера развития — <strong>Денщикова Владимира</strong>.</p>
+        </div>
+      </article>
+      <article class="case no-photo" id="case-yandex-lavka">
+        <div class="bd"><h4>Сироп «Ирга-Мята-Лайм» для Яндекс-Лавки</h4>
+          <p>Продукт, разработанный для ДР Яндекс-Лавки, — сироп «Ирга-Мята-Лайм» Pinch&amp;Drop — стал очень популярным у покупателей и теперь является основным вкусом партнера. И все это благодаря нашей командной работе технологов, которые разработали для них этот вкус, и менеджера развития — <strong>Зверева Дмитрия</strong>.</p>
+        </div>
+      </article>
+      <article class="case no-photo" id="case-pomponchik">
+        <div class="bd"><h4>Новая сеть в портфеле — «Помпончик»</h4>
+          <p>В портфеле появилась еще одна новая сеть, где можно попробовать напитки на основе наших сиропов и пюре — «Помпончик», и всё благодаря работе <strong>Сергея Новикова</strong>.</p>
+        </div>
+      </article>
+      <article class="case no-photo" id="case-masa-madre-development">
+        <div class="bd"><h4>Masa Madre в Мещерском парке</h4>
+          <p>Открыли с <strong>Дмитрием Зверевым</strong> Masa Madre в Мещерском парке. Сумма закупки на открытие — <strong class="num">1 828 515,25</strong>.</p>
+        </div>
+      </article>
+      <article class="case no-photo" id="case-margot-opening">
+        <div class="bd"><h4>Margot на Большой Никитской</h4>
+          <p>Открыли с <strong>Антоном Китьковым</strong> Margot на Большой Никитской. Сумма закупки на открытие — <strong class="num">2 515 271,02</strong>.</p>
+        </div>
+      </article>
+      <article class="case no-photo" id="case-academia-opening">
+        <div class="bd"><h4>Новый проект «Академии»</h4>
+          <p>Благодаря <strong>Корчагиной Карине</strong> открыли новый проект Академии. Сумма закупки на открытие — <strong class="num">2 324 068,24</strong>.</p>
+        </div>
+      </article>
+      <article class="case no-photo" id="case-kitana-opening">
+        <div class="bd"><h4>FG-Китана на Большой Грузинской</h4>
+          <p>Благодаря <strong>Гололобову Евгению</strong> открыли новый ресторан FG-Китана на Бол. Грузинской. Сумма закупки на открытие — <strong class="num">11 670 371,08</strong>.</p>
+        </div>
+      </article>
+      <article class="case no-photo" id="case-remy-oltre">
+        <div class="bd"><h4>Реми Китчен Бэкери и Oltrecafe</h4>
+          <p>Благодаря <strong>Моллу Юлиане</strong> открыли два новых ресторана Реми Китчен Бэкери в д. Жуковка и ЖК Чкалов на площади Курского вокзала. Сумма закупки на открытие составила более <strong class="num">2 млн. </strong>С ней же прошло открытие Олтре кафе / Oltrecafe на ул. Неглинной. Сумма закупки на открытие — <strong class="num">2 225 952,08</strong>.</p>
+        </div>
+      </article>
+    </div>
+    <div class="case-department tone-red" id="sales-yaroslavl">
+      <h3 class="case-department-title">Комплекс-Бар Ярославль</h3>
+      <article class="case with-gallery" id="case-sula-russkaya-reka">
+<div class="case-media"><div class="venue-gallery" role="group" aria-label="«Русская Река» и «Сула»"><div class="venue-photos" id="photos-case-yaroslavl" tabindex="0" aria-label="Фотографии проекта: листайте по горизонтали"><figure><img src="assets/issue6/sales/yaroslavl-2.webp" width="1170" height="751" alt="Медиспа-отель «Русская Река» на набережной" loading="lazy" decoding="async"></figure><figure><img src="assets/issue6/sales/yaroslavl-4.webp" width="1500" height="1500" alt="Церемония открытия проекта в Костроме" loading="lazy" decoding="async"></figure><figure><img src="assets/issue6/sales/yaroslavl-6.webp" width="1500" height="1500" alt="Зал ресторана «Сула»" loading="lazy" decoding="async"></figure><figure><img src="assets/issue6/sales/yaroslavl-7.webp" width="996" height="996" alt="Сервировка в ресторане «Сула»" loading="lazy" decoding="async"></figure><figure><img src="assets/issue6/sales/yaroslavl-1.webp" width="1170" height="609" alt="Вывеска медиспа-отеля «Русская Река»" loading="lazy" decoding="async"></figure><figure><img src="assets/issue6/sales/yaroslavl-5.webp" width="1169" height="591" alt="Интерьер проекта «Русская Река»" loading="lazy" decoding="async"></figure><figure><img src="assets/issue6/sales/yaroslavl-8.webp" width="1125" height="1500" alt="Вход в ресторан «Сула»" loading="lazy" decoding="async"></figure><figure><img src="assets/issue6/sales/yaroslavl-3.webp" width="1086" height="1448" alt="Новогодняя афиша медиспа-отеля «Русская Река»" loading="lazy" decoding="async"></figure></div><div class="venue-gallery-bar"><span class="venue-photo-label">«Русская Река» и «Сула»</span></div></div></div>
+        <div class="bd"><h4>«Сула» и «Русская Река» в Костроме</h4>
+          <p>Успешное открытие и оснащение двух проектов: ресторана «Сула» и первой пятизвёздочной гостиницы в Костроме — «Русская Река».</p>
+          <p>Общая сумма отгрузки превысила <strong class="num">6 000 000 рублей</strong>.</p>
+          <p>Комплексная работа команды профессионалов позволила не только выполнить все требования клиента, но и превзойти его ожидания, обеспечив выгодные условия и высокий уровень сервиса.</p>
+          <p><strong>Тоцкая Алена</strong>, поддержка продаж, персональный менеджер: сыграла решающую роль в привлечении и удержании клиента. Благодаря ее позиции и глубокому пониманию рынка <strong>Алена</strong> смогла предложить конкурентные цены, перебив предложения соперников. Её персональный подход и умение находить компромиссы стали залогом полного доверия клиента.</p>
+          <p><strong>Черных Дарья</strong>, офис-менеджер: продемонстрировала высочайший профессионализм в работе с клиентом через оптовый канал. Её грамотная презентация, знание ассортимента и умение раскрыть преимущества каждого товара произвели на клиента неизгладимое впечатление.</p>
+          <p>Уникальность этого проекта в том, что отработали оба канала: и розница (продажи — <strong class="num">2 436 715,95</strong>), и ОПТ (продажи — <strong class="num">3 570 723,36</strong>).</p>
+          <p>Долгожданный и сложный проект в Костроме наконец завершён! Ждём вас всех в Костроме в медиспа-отеле «Русская Река» и ресторане «Сула».</p>
+        </div>
+      </article>
+    </div>
+    <div class="case-department tone-gold" id="sales-almaty">
+      <h3 class="case-department-title">Отдел продаж Алматы</h3>
+      <article class="case no-photo" id="case-almaty-open">
+        <div class="bd"><h4>Теннисный турнир Almaty Open</h4>
+          <p>В октябре в Алматы проходил международный теннисный турнир Almaty Open категории ATP 250 на площадке Almaty Arena, обслуживание фуршетов проходило на нашем инвентаре, был крупный закуп для этого мероприятия.</p>
+        </div>
+      </article>
+      <article class="case no-photo" id="case-kex-group">
+        <div class="bd"><h4>Начали работать с сетью KEX Group</h4>
+          <p>С августа начали работать с сетью «KEX Group», в которую входят: SALAM BRO (46 филиалов), Burger na Abaya (14 филиалов), Just Doner (5 филиалов), Doner na Abaya (41 филиал).</p>
+        </div>
+      </article>
+      <article class="case no-photo" id="case-im-drinks">
+        <div class="bd"><h4>Напитки в меню сети I’M</h4>
+          <p>Расширение ассортимента напитков в меню сети I’M.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+  <section class="block article-section" id="restaurants">
+    <h2>Ресторанные хроники</h2>
+    <div class="restaurant-grid">
+        <article class="restaurant-card" id="restaurant-kitana">
+          <div class="venue-gallery" role="group" aria-label="Фотографии KITANA Asia Grill">
+            <div class="venue-photos" id="photos-kitana" tabindex="0" aria-label="Фото ресторана: листайте по горизонтали">
+              <figure><img src="assets/issue6/restaurants/kitana-1.webp" width="1200" height="675" alt="Светлый зал KITANA Asia Grill с деревянными рейками и зеленью" loading="lazy" decoding="async"></figure>
+              <figure><img src="assets/issue6/restaurants/kitana-2.webp" width="1200" height="800" alt="Кушияки с гриля робата в KITANA Asia Grill" loading="lazy" decoding="async"></figure>
+            </div>
+            <div class="venue-gallery-bar"><span class="venue-photo-label">Интерьер и кухня</span></div>
+          </div>
+          <div class="venue-body">
+            <h3>KITANA Asia Grill</h3>
+            <p class="venue-address">(Москва, ул. Большая Грузинская, 39)</p>
+            <p class="venue-description">Первый российский ресторан KITANA от Novikov Group &amp; Family Garden открылся в начале ноября. В основе меню — японский гриль робата: стейки, кушияки из мяса и морепродуктов, а также татаки, гёдза и роллы.</p>
+            <p class="venue-description">За приготовлением на углях можно наблюдать на открытой кухне. В зале — дерево, мрамор и много зелени.</p>
+
+          </div>
+        </article>
+        <article class="restaurant-card" id="restaurant-margot">
+          <div class="venue-gallery" role="group" aria-label="Фотографии Margot bistro">
+            <div class="venue-photos" id="photos-margot" tabindex="0" aria-label="Фото ресторана: листайте по горизонтали">
+              <figure><img src="assets/issue6/restaurants/margot-1.webp" width="1200" height="800" alt="Зал Margot bistro в особняке на Большой Никитской" loading="lazy" decoding="async"></figure>
+              <figure><img src="assets/issue6/restaurants/margot-2.webp" width="1200" height="1200" alt="Лестница с баром в Margot bistro" loading="lazy" decoding="async" style="--photo-position:center 60%"></figure>
+            </div>
+            <div class="venue-gallery-bar"><span class="venue-photo-label">Зал и бар на лестнице</span></div>
+          </div>
+          <div class="venue-body">
+            <h3>Margot bistro</h3>
+            <p class="venue-address">(Москва, ул. Большая Никитская, 47, стр. 2)</p>
+            <p class="venue-description">Новый ресторан группы «Комитет» занял особняк на Большой Никитской. Итальянская и японская кухни здесь соседствуют с собственной пекарней: утром пекут хлеб, днём готовят пасту, пиццу и блюда из свежей рыбы.</p>
+            <p class="venue-description">Внутри — несколько залов, отдельный кабинет для компании и бар прямо на лестнице.</p>
+
+          </div>
+        </article>
+        <article class="restaurant-card" id="restaurant-duduk">
+          <div class="venue-gallery" role="group" aria-label="Фотографии ресторана Дудук">
+            <div class="venue-photos" id="photos-duduk" tabindex="0" aria-label="Фото ресторана: листайте по горизонтали">
+              <figure><img src="assets/issue6/restaurants/duduk-1.webp" width="779" height="519" alt="Интерьер ресторана «Дудук» с лепниной и большими окнами" loading="lazy" decoding="async"></figure>
+              <figure><img src="assets/issue6/restaurants/duduk-2.webp" width="720" height="720" alt="Ассорти шашлыков в армянском ресторане «Дудук»" loading="lazy" decoding="async"></figure>
+            </div>
+            <div class="venue-gallery-bar"><span class="venue-photo-label">Интерьер и кухня</span></div>
+          </div>
+          <div class="venue-body">
+            <h3>Дудук</h3>
+            <p class="venue-address">(Москва, ул. Восточная, 2А)</p>
+            <p class="venue-description">Новый адрес армянского ресторана AS Group. Фасад облицован туфом из Гюмри, а внутри — барельефы, живопись и ручная чеканка, вдохновлённые архитектурой и ремёслами Армении.</p>
+            <p class="venue-description">В меню — армянская классика, махох, путук и толма удули. На кухне работают мангал, тандыры и дровяная печь.</p>
+
+          </div>
+        </article>
+
+        <article class="restaurant-card" id="restaurant-gusi">
+          <div class="venue-gallery" role="group" aria-label="Фотографии ресторана GUSI в Барнауле">
+            <div class="venue-photos" id="photos-gusi" tabindex="0" aria-label="Фото ресторана: листайте по горизонтали">
+              <figure><img src="assets/issue6/restaurants/gusi-1.webp" width="800" height="1200" alt="Суп с мясом и закусками в фирменной подаче GUSI" loading="lazy" decoding="async" style="--photo-position:center 65%"></figure>
+              <figure><img src="assets/issue6/restaurants/gusi-2.webp" width="675" height="1200" alt="Зал ресторана GUSI в Барнауле с росписью в виде гуся" loading="lazy" decoding="async" style="--photo-position:center 42%"></figure>
+            </div>
+            <div class="venue-gallery-bar"><span class="venue-photo-label">Кухня и зал</span></div>
+          </div>
+          <div class="venue-body">
+            <h3>GUSI в Барнауле</h3>
+            <p class="venue-address">(Барнаул, ул. Малахова, 86В, ТРЦ «Весна»)</p>
+            <p class="venue-description">Новосибирская ресторанная группа GUSI впервые вышла за пределы родного города: новый ресторан в ТРЦ «Весна» принимает гостей с октября.</p>
+            <p class="venue-description">В меню — фирменные рёбра и мясо на гриле, в барной карте — пиво собственной пивоварни. Стены зала украшают большие изображения гусей.</p>
+
+          </div>
+        </article>
+        <article class="restaurant-card" id="restaurant-zabyli-sahar">
+          <div class="venue-gallery" role="group" aria-label="Фотографии кафе Забыли сахар в Красной Поляне">
+            <div class="venue-photos" id="photos-zabyli-sahar" tabindex="0" aria-label="Фото кафе: листайте по горизонтали">
+              <figure><img src="assets/issue6/restaurants/zabyli-sahar-1.webp" width="675" height="1200" alt="Уютный зал кафе «Забыли сахар» в Красной Поляне" loading="lazy" decoding="async" style="--photo-position:center 60%"></figure>
+              <figure><img src="assets/issue6/restaurants/zabyli-sahar-2.webp" width="960" height="1200" alt="Сырники с ягодами на фоне гор в кафе «Забыли сахар»" loading="lazy" decoding="async" style="--photo-position:center 65%"></figure>
+            </div>
+            <div class="venue-gallery-bar"><span class="venue-photo-label">Кафе и завтрак с видом</span></div>
+          </div>
+          <div class="venue-body">
+            <h3>Забыли сахар</h3>
+            <p class="venue-address">(Сочи, Красная Поляна, ул. Вознесенская, 19/2)</p>
+            <p class="venue-description">Кафе сети «Забыли сахар» открылось в Красной Поляне. Здесь можно позавтракать с видом на горы, выпить кофе и попробовать собственную выпечку и десерты без сахара.</p>
+            <p class="venue-description">Кафе принимает гостей каждый день с восьми утра.</p>
+
+          </div>
+        </article>
+        <article class="restaurant-card" id="restaurant-sumoshestvie">
+          <div class="venue-gallery" role="group" aria-label="Фото с открытия Сумошествия">
+            <div class="venue-photos" id="photos-sumoshestvie">
+              <figure><img src="assets/issue6/restaurants/sumoshestvie-1.webp" width="600" height="800" alt="Команда у тунца на открытии доставки «Сумошествие» в Саратове" loading="lazy" decoding="async" style="--photo-position:center 48%"></figure>
+            </div>
+            <div class="venue-gallery-bar"><span class="venue-photo-label">На открытии доставки, 28 ноября</span></div>
+          </div>
+          <div class="venue-body">
+            <h3>Сумошествие</h3>
+            <p class="venue-address">(Саратов, доставка роллов)</p>
+            <p class="venue-description">В Саратове заработала новая доставка роллов «Сумошествие». К официальному открытию 28 ноября у компании действовали четыре точки.</p>
+            <p class="venue-description">Запуск отметили в креативном кластере на Привокзальной площади: шеф-повар <strong>Курсант Нурадинов</strong> и его команда устроили туна-шоу — разделку целого тунца.</p>
+
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <div class="divider reveal" aria-hidden="true"><svg viewBox="0 0 360 40"><path d="M20 20H92M128 20H162M198 20H232M268 20H340"/><g transform="translate(110 20)"><path d="M-9 0H9M-4.5 -7.8L4.5 7.8M-4.5 7.8L4.5 -7.8"/></g><g transform="translate(180 20)"><path d="M-9 0H9M-4.5 -7.8L4.5 7.8M-4.5 7.8L4.5 -7.8"/></g><g transform="translate(250 20)"><path d="M-9 0H9M-4.5 -7.8L4.5 7.8M-4.5 7.8L4.5 -7.8"/></g></svg></div>
+  <section class="block reveal" id="year">
+    <div class="year">
+      <div class="year-grid">
+        <button class="globe" id="globe" type="button" aria-label="Встряхнуть шар и показать следующую цифру">
+          <span class="sphere">
+            <span class="hill"></span>
+            <svg class="gtrees" viewBox="0 0 320 320" aria-hidden="true"><g fill="#4a0a0e"><use href="#fir" x="58" y="172" width="48" height="80"/><use href="#fir" x="114" y="198" width="34" height="56"/><use href="#fir" x="226" y="180" width="44" height="74"/></g></svg>
+            <canvas id="gsnow" width="320" height="320" aria-hidden="true"></canvas>
+            <span class="shine"></span>
+            <span class="value"><b id="gval">14</b><span id="glabel">новых открытий</span></span>
+          </span>
+          <span class="base">2026</span>
+        </button>
+        <div>
+          <h2>Итоги года в цифрах</h2>
+          <p class="lead">Встряхните шар или выберите цифру. Снег закружится, а число внутри сменится.</p>
+          <ul class="stat-list" id="statList"></ul>
+          <p class="hint">Демонстрационные данные.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider reveal" aria-hidden="true"><svg viewBox="0 0 360 40"><path d="M20 20H340"/><path d="M60 20l-7-10M60 20l7-10M60 20l-7 10M60 20l7 10M110 20l-7-10M110 20l7-10M110 20l-7 10M110 20l7 10M250 20l-7-10M250 20l7-10M250 20l-7 10M250 20l7 10M300 20l-7-10M300 20l7-10M300 20l-7 10M300 20l7 10"/><circle class="berry" cx="172" cy="21" r="4"/><circle class="berry" cx="182" cy="16" r="4"/><circle class="berry" cx="190" cy="22" r="4"/><path d="M165 24l-10 6M197 25l10 6"/></svg></div>
+  <section class="block reveal" id="wish">
+    <h2>Ёлка благодарностей</h2>
+    <div id="gratitude-tree" class="thanks-layout">
+      <div class="thanks-tree-wrap">
+        <div class="thanks-scene" id="thanks-scene">
+          <img class="thanks-fir" src="assets/issue6/gratitude-fir.svg?v=20261204-custom2" alt="" width="640" height="720" decoding="async">
+          <div class="thanks-ornaments" id="thanks-ornaments"></div>
+        </div>
+        <div class="thanks-tree-footer">
+          <span class="thanks-count" id="thanks-count">Загружаем благодарности…</span>
+          <div class="thanks-pages" id="thanks-pages" hidden>
+            <button type="button" id="thanks-page-prev" aria-label="Предыдущие шары">←</button>
+            <span class="thanks-page-label" id="thanks-page-label"></span>
+            <button type="button" id="thanks-page-next" aria-label="Следующие шары">→</button>
+          </div>
+        </div>
+        <p class="thanks-hint" id="thanks-hint">Нажмите на шар, чтобы прочитать послание.</p>
+      </div>
+      <div class="thanks-copy">
+        <h3>Кто сделал ваш рабочий год лучше?</h3>
+        <p id="thanks-intro">Поблагодарите коллегу или целую команду. Выберите шар, напишите пару слов — и он появится на общей ёлке.</p>
+        <button class="btn thanks-open" id="thanks-open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v4h-4zM12 1v2"/><circle cx="12" cy="15" r="8"/><path d="M8 15h8M12 11v8"/></svg>Повесить шар</button>
+        <p class="thanks-small">Открытку можно сохранить и отправить.</p>
+        <p class="thanks-preview-notice" id="thanks-preview-notice" hidden>Это предпросмотр: игрушки сохраняются только в вашем браузере и не видны коллегам. Открытку можно скачать и отправить самостоятельно.</p>
+        <p class="thanks-live" id="thanks-live" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<section class="finale on-dark" id="finale">
+  <canvas id="fw" aria-hidden="true"></canvas>
+  <h2>Спасибо <span>за год</span></h2>
+  <p>С наступающим Новым годом!</p>
+</section>
+<footer>© 2026 ComplexBar. Макет выпуска 6.</footer>
+
+<aside class="fact" id="fact" role="status" aria-live="polite" aria-hidden="true">
+  <span class="fact-tag">Факт года</span>
+  <p id="factText"></p>
+  <div class="fact-row">
+    <span class="fact-meta" id="factMeta"></span>
+    <span class="fact-btns"><button class="btn ghost" id="factClose" type="button">Закрыть</button><button class="btn" id="factNext" type="button">Ещё факт</button></span>
+  </div>
+</aside>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+
+  /* ---------- фотографии ресторанов: кнопки, свайп и клавиатура ---------- */
+  document.querySelectorAll('.venue-gallery').forEach(gallery => {
+    const track = gallery.querySelector('.venue-photos');
+    const count = track.children.length;
+    if (count < 2) return;
+    const controls = document.createElement('div');
+    controls.className = 'venue-controls';
+    controls.innerHTML = '<button type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button><span class="venue-counter">1 / ' + count + '</span><button type="button" aria-label="Следующее фото"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg></button>';
+    gallery.querySelector('.venue-gallery-bar').append(controls);
+    const counter = controls.querySelector('.venue-counter');
+    const index = () => Math.round(track.scrollLeft / track.clientWidth);
+    const show = n => track.scrollTo({left: ((n + count) % count) * track.clientWidth, behavior: reduce ? 'instant' : 'smooth'});
+    controls.querySelectorAll('button').forEach((button, i) => {
+      button.setAttribute('aria-controls', track.id);
+      button.addEventListener('click', () => show(index() + (i ? 1 : -1)));
+    });
+    track.addEventListener('scroll', () => { counter.textContent = (index() + 1) + ' / ' + count; }, {passive:true});
+    track.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      show(index() + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+  });
+
+  /* ---------- мобильное меню ---------- */
+  const menuBtn = $('menuBtn'), panel = $('panel');
+  function setMenu(open){
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Закрыть меню выпусков' : 'Открыть меню выпусков');
+    panel.classList.toggle('open', open);
+    panel.setAttribute('aria-hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if(e.key === 'Escape') setMenu(false) });
+
+  /* ---------- гирлянда в hero ---------- */
+  const garland = $('garland');
+  const colors = ['#f6d98c','#fff3d6','#ff9a9a','#f6d98c'];
+  function drawGarland(){
+    const W = $('top').clientWidth;
+    const swags = Math.max(3, Math.round(W/230));
+    const depth = 44;
+    garland.setAttribute('viewBox', `0 0 ${W} ${depth+34}`);
+    garland.setAttribute('width', W); garland.setAttribute('height', depth+34);
+    const sw = W/swags;
+    let d = 'M0,4', bulbs = '';
+    for(let i=0;i<swags;i++){
+      const x0=i*sw, x1=(i+1)*sw, mx=(x0+x1)/2, my=depth*2+4;
+      d += ` Q${mx},${my} ${x1},4`;
+      for(let k=1;k<=5;k++){
+        const t=k/6, u=1-t;
+        const x=u*u*x0+2*u*t*mx+t*t*x1, y=u*u*4+2*u*t*my+t*t*4;
+        const c=colors[(i*5+k)%colors.length];
+        bulbs += `<g class="bulb" style="animation-delay:${(((i*5+k)*0.37)%2.4).toFixed(2)}s"><line x1="${x}" y1="${y}" x2="${x}" y2="${y+7}" stroke="#2b0a0c" stroke-width="1.5"/><ellipse cx="${x}" cy="${y+13}" rx="4.2" ry="6" fill="${c}"/></g>`;
+      }
+    }
+    garland.innerHTML = `<path d="${d}" fill="none" stroke="#2b0a0c" stroke-width="2.2"/>` + bulbs;
+  }
+  drawGarland(); addEventListener('resize', drawGarland);
+
+  /* ---------- снег ---------- */
+  const cv = $('snow'), cx = cv.getContext('2d');
+  let w, h; const flakes = []; const mouse = {x:-999,y:-999};
+  function size(){ w = cv.width = cv.clientWidth; h = cv.height = cv.clientHeight }
+  size(); addEventListener('resize', size);
+  const N = reduce ? 0 : Math.max(28, Math.min(76, Math.round(w / 16)));
+  for(let i=0;i<N;i++) flakes.push({x:Math.random()*w,y:Math.random()*h,r:0.9+Math.random()*2,s:.35+Math.random()*1.1,d:Math.random()*6.283,vx:0});
+  cv.parentElement.addEventListener('mousemove', e => { const b=cv.getBoundingClientRect(); mouse.x=e.clientX-b.left; mouse.y=e.clientY-b.top });
+  cv.parentElement.addEventListener('mouseleave', () => { mouse.x = mouse.y = -999 });
+  const sparks = [];
+  (function snow(){
+    cx.clearRect(0,0,w,h);
+    for(const f of flakes){
+      f.d += .012; f.y += f.s; f.x += Math.sin(f.d)*.5 + f.vx;
+      const dx=f.x-mouse.x, dy=f.y-mouse.y, dist=Math.hypot(dx,dy);
+      if(dist>0 && dist<110) f.vx += (dx/dist)*.7;
+      f.vx *= .93;
+      if(f.y>h+6){ f.y=-6; f.x=Math.random()*w }
+      if(f.x>w+6) f.x=-6; if(f.x<-6) f.x=w+6;
+      cx.beginPath(); cx.arc(f.x,f.y,f.r,0,6.283);
+      cx.fillStyle = `rgba(255,255,255,${.35+f.r/6})`; cx.fill();
+    }
+    for(let i=sparks.length-1;i>=0;i--){
+      const p=sparks[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=.05; p.l-=.02;
+      if(p.l<=0){ sparks.splice(i,1); continue }
+      cx.globalAlpha=p.l; cx.fillStyle='#f6d98c'; cx.beginPath(); cx.arc(p.x,p.y,2.4,0,6.283); cx.fill();
+    }
+    cx.globalAlpha=1;
+    requestAnimationFrame(snow);
+  })();
+
+  /* До Нового года по московскому времени. */
+  const target = Date.parse('2027-01-01T00:00:00+03:00');
+  const countdown = $('countdown');
+  function tick(){
+    const minutesLeft = Math.max(0, Math.ceil((target - Date.now()) / 60000));
+    if (minutesLeft === 0) {
+      countdown.parentElement.textContent = 'С Новым годом!';
+      return false;
+    }
+    const days = Math.floor(minutesLeft / 1440);
+    const hours = Math.floor(minutesLeft / 60) % 24;
+    const minutes = minutesLeft % 60;
+    countdown.textContent = [days && days + ' д', hours && hours + ' ч', minutes && minutes + ' мин'].filter(Boolean).join(' ');
+    return true;
+  }
+  if (tick()) {
+    const timer = setInterval(() => {
+      if (!tick()) clearInterval(timer);
+    }, 15000);
+  }
+
+  /* ---------- общий троттлинг скролла через rAF ---------- */
+  const lights = []; const pg = $('pgarland');
+  for(let i=0;i<24;i++){ const l=document.createElement('i'); pg.appendChild(l); lights.push(l) }
+  const hero = $('top');
+  const reveals = [...document.querySelectorAll('.reveal')];
+  let ticking = false;
+  function onScroll(){
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const readingStart = hero.offsetHeight - 100;
+      const progress = Math.max(0, (scrollY - readingStart) / Math.max(1, max - readingStart));
+      const lit = Math.round(progress * lights.length);
+      pg.classList.toggle('reading', scrollY >= readingStart);
+      lights.forEach((l,i) => l.classList.toggle('on', i<lit));
+      /* страховка: если observer не успел (прыжок по якорю), показываем уже видимое */
+      reveals.forEach(el => { if(!el.classList.contains('in') && el.getBoundingClientRect().top < innerHeight*.9) el.classList.add('in') });
+      ticking = false;
+    });
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ---------- reveal разделов (один раз) ---------- */
+  const rio = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); rio.unobserve(e.target) } }), {threshold:.12});
+  reveals.forEach(el => rio.observe(el));
+
+  /* ---------- стеклянный шар со снегом ---------- */
+  const stats = [[14,'новых открытий'],[47,'кейсов в выпусках'],[6,'выпусков за год'],[113,'историй от коллег']];
+  const sl = $('statList');
+  sl.innerHTML = stats.map(([n,l],i) => `<li><button class="sbtn" type="button" data-i="${i}" aria-pressed="${i===0}"><b>${n}</b><span>${l}</span></button></li>`).join('');
+  const globe = $('globe'), gval = $('gval'), glabel = $('glabel');
+  const gc = $('gsnow'), gx = gc.getContext('2d'), GS = 320;
+  const gf = []; const GN = reduce ? 0 : 90;
+  for(let i=0;i<GN;i++) gf.push({x:Math.random()*GS,y:Math.random()*GS,r:1+Math.random()*2.4,s:.25+Math.random()*.7,d:Math.random()*6.283,vx:0,vy:0});
+  const gm = {x:-999,y:-999};
+  globe.addEventListener('pointermove', e => { const b=gc.getBoundingClientRect(); const k=GS/b.width; gm.x=(e.clientX-b.left)*k; gm.y=(e.clientY-b.top)*k });
+  globe.addEventListener('pointerleave', () => { gm.x = gm.y = -999 });
+  let gvis = false;
+  new IntersectionObserver(es => es.forEach(e => { gvis = e.isIntersecting }), {threshold:.1}).observe(globe);
+  (function gloop(){
+    if(gvis){
+      gx.clearRect(0,0,GS,GS);
+      for(const f of gf){
+        f.d += .02; f.x += Math.sin(f.d)*.3 + f.vx; f.y += f.s + f.vy;
+        f.vx *= .95; f.vy *= .95;
+        const dx=f.x-gm.x, dy=f.y-gm.y, dist=Math.hypot(dx,dy);
+        if(dist>0 && dist<70){ f.vx += (dx/dist)*.5; f.vy += (dy/dist)*.3 }
+        if(f.y>GS+6){ f.y=-6; f.x=Math.random()*GS; f.vy=0 }
+        if(f.y<-60) f.y=-60;
+        if(f.x<-6) f.x=GS+6; if(f.x>GS+6) f.x=-6;
+        gx.beginPath(); gx.arc(f.x,f.y,f.r,0,6.283);
+        gx.fillStyle = `rgba(255,255,255,${.5+f.r/6})`; gx.fill();
+      }
+    }
+    requestAnimationFrame(gloop);
+  })();
+  let countId = 0;
+  function count(to){
+    const id = ++countId, t0 = performance.now(), dur = reduce ? 1 : 900;
+    (function step(t){ if(id!==countId) return; const p=Math.min(1,(t-t0)/dur); gval.textContent = Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step) })(t0);
+  }
+  function shake(){
+    gf.forEach(f => { f.vx += (Math.random()-.5)*10; f.vy -= 2+Math.random()*7 });
+    globe.classList.remove('shake'); void globe.offsetWidth; globe.classList.add('shake');
+  }
+  let cur = 0;
+  function setStat(i, doShake){
+    cur = i;
+    sl.querySelectorAll('.sbtn').forEach((b,k) => b.setAttribute('aria-pressed', k===i));
+    glabel.textContent = stats[i][1]; count(stats[i][0]);
+    if(doShake && !reduce) shake();
+  }
+  globe.addEventListener('click', () => setStat((cur+1)%stats.length, true));
+  sl.addEventListener('click', e => {
+    const button = e.target.closest('.sbtn');
+    if (button) setStat(Number(button.dataset.i), true);
+  });
+  setStat(0, false);
+
+  /* ---------- пасхалка: звезда на ёлке ---------- */
+  const facts = [
+    'В Ярославле на встречу с барменами пришли более 54 человек из двух областей. А в июле продажи Pinch&Drop там выросли на 25%.',
+    'Лимонады появились в ресторанах сети Гагавы. С апреля по август продали 6 573 бутылки.',
+    'Закупка договорилась о скидке 10% на целый контейнер Pasabahce и сэкономила 807 724 рубля.',
+    'Для сети «Вкусно и точка» уже отгружено 41 000 бутылок нового сиропа. Общий заказ на второй сироп составит 119 000 бутылок.',
+    'Siberian Wellness так понравился первый проект, что второй заказ оказался втрое больше. А недавно завершили и вторую подарочную упаковку.'
+  ];
+  const egg = $('starEgg'), fact = $('fact'); let fi = 0, hideT;
+  function showFact(){
+    $('factText').textContent = facts[fi];
+    $('factMeta').textContent = `Факт ${fi+1} из ${facts.length}`;
+    fact.classList.add('show'); fact.setAttribute('aria-hidden','false');
+    clearTimeout(hideT); hideT = setTimeout(hideFact, 14000);
+  }
+  function hideFact(){
+    if(!fact.classList.contains('show')) return;
+    fact.classList.remove('show'); fact.setAttribute('aria-hidden','true');
+    fi = (fi+1) % facts.length;
+  }
+  function sparkle(){
+    if(reduce) return;
+    const b = egg.getBoundingClientRect(), hb = cv.getBoundingClientRect();
+    const x = b.left + b.width/2 - hb.left, y = b.top + b.height/2 - hb.top;
+    for(let i=0;i<22;i++){ const a=Math.random()*6.283, v=1+Math.random()*3; sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:1}) }
+  }
+  egg.addEventListener('click', () => {
+    if(fact.classList.contains('show')) fi = (fi+1) % facts.length;
+    showFact(); sparkle();
+  });
+  $('factNext').addEventListener('click', () => { fi = (fi+1) % facts.length; showFact() });
+  $('factClose').addEventListener('click', hideFact);
+  addEventListener('keydown', e => { if(e.key === 'Escape') hideFact() });
+
+  /* ---------- салют ---------- */
+  const fc = $('fw'), fx = fc.getContext('2d');
+  let fw=0, fh=0, parts=[], running=false;
+  function fsize(){ fw=fc.width=fc.clientWidth; fh=fc.height=fc.clientHeight }
+  fsize(); addEventListener('resize', fsize);
+  const fcol = ['#f6d98c','#d9a441','#ffffff','#ff6b6b','#be1f24'];
+  function burst(x,y){
+    for(let i=0;i<70;i++){ const a=Math.random()*6.283, v=1.5+Math.random()*4.5;
+      parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:fcol[(Math.random()*fcol.length)|0]}) }
+    if(!running){ running=true; loop() }
+  }
+  function loop(){
+    fx.clearRect(0,0,fw,fh);
+    parts = parts.filter(p => p.l>0);
+    for(const p of parts){ p.x+=p.vx; p.y+=p.vy; p.vy+=.06; p.vx*=.985; p.l-=.011;
+      fx.globalAlpha=Math.max(0,p.l); fx.fillStyle=p.c; fx.beginPath(); fx.arc(p.x,p.y,2.2,0,6.283); fx.fill() }
+    fx.globalAlpha = 1;
+    if(parts.length) requestAnimationFrame(loop); else { running=false; fx.clearRect(0,0,fw,fh) }
+  }
+  function salute(){ for(let i=0;i<5;i++) setTimeout(() => burst(fw*(.15+Math.random()*.7), fh*(.15+Math.random()*.45)), i*340) }
+  if (!reduce) {
+    const finaleObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        salute();
+        finaleObserver.disconnect();
+      }
+    }, { threshold: 0.35 });
+    finaleObserver.observe($('finale'));
+  }
+})();
+</script>
+<dialog class="thanks-dialog" id="thanks-compose" aria-labelledby="thanks-compose-title">
+  <div class="thanks-dialog-head"><h3 id="thanks-compose-title">Ваше спасибо</h3><button class="thanks-close" type="button" data-close-dialog aria-label="Закрыть">×</button></div>
+  <form class="thanks-form" id="thanks-form" novalidate>
+    <div class="thanks-form-fields">
+    <div class="thanks-design">
+      <div class="thanks-preview" id="thanks-preview" aria-hidden="true"></div>
+      <div class="thanks-design-fields">
+        <fieldset><legend>Цвет</legend><div class="thanks-choices thanks-colors">
+          <label class="thanks-choice"><input type="radio" name="color" value="red" checked><span><i style="--swatch:#be1f24"></i>Красный</span></label>
+          <label class="thanks-choice"><input type="radio" name="color" value="gold"><span><i style="--swatch:#d9a441"></i>Золотой</span></label>
+          <label class="thanks-choice"><input type="radio" name="color" value="burgundy"><span><i style="--swatch:#681015"></i>Бордовый</span></label>
+          <label class="thanks-choice"><input type="radio" name="color" value="ivory"><span><i style="--swatch:#f2e4c9"></i>Молочный</span></label>
+          <label class="thanks-choice"><input type="radio" name="color" value="silver"><span><i style="--swatch:#b9c1cb"></i>Серебро</span></label>
+          <label class="thanks-choice"><input type="radio" name="color" value="copper"><span><i style="--swatch:#ba7b51"></i>Медь</span></label>
+        </div></fieldset>
+        <fieldset class="thanks-shapes"><legend>Форма</legend><div class="thanks-choices">
+          <label class="thanks-choice"><input type="radio" name="shape" value="round" checked><span>Шар</span></label>
+          <label class="thanks-choice"><input type="radio" name="shape" value="drop"><span>Капля</span></label>
+          <label class="thanks-choice"><input type="radio" name="shape" value="lantern"><span>Фонарик</span></label>
+        </div></fieldset>
+      </div>
+      <fieldset class="thanks-patterns"><legend>Узор</legend><div class="thanks-choices">
+        <label class="thanks-choice"><input type="radio" name="pattern" value="snowflake" checked><span>Снежинка</span></label>
+        <label class="thanks-choice"><input type="radio" name="pattern" value="stripes"><span>Полоски</span></label>
+        <label class="thanks-choice"><input type="radio" name="pattern" value="stars"><span>Звёзды</span></label>
+        <label class="thanks-choice"><input type="radio" name="pattern" value="dots"><span>Горошек</span></label>
+        <label class="thanks-choice"><input type="radio" name="pattern" value="diamonds"><span>Ромбы</span></label>
+        <label class="thanks-choice"><input type="radio" name="pattern" value="waves"><span>Волны</span></label>
+        <label class="thanks-choice"><input type="radio" name="pattern" value="branches"><span>Хвоя</span></label>
+        <label class="thanks-choice"><input type="radio" name="pattern" value="plain"><span>Без узора</span></label>
+      </div></fieldset>
+    </div>
+    <div class="thanks-field-row">
+      <label class="thanks-field"><span>Кому</span><input id="thanks-recipient" name="recipient" maxlength="60" required placeholder="Коллеге или команде" autocomplete="off"></label>
+      <label class="thanks-field"><span>Ваше имя</span><input id="thanks-sender" name="sender" maxlength="60" required placeholder="Как вас подписать" autocomplete="name"></label>
+    </div>
+    <label class="thanks-field"><span>За что спасибо</span><textarea id="thanks-message" name="message" maxlength="280" required placeholder="За помощь со сложным проектом, поддержку или хорошее настроение" aria-describedby="thanks-message-count thanks-form-status"></textarea></label>
+    <div class="thanks-message-meta"><span>Пара тёплых слов от вас</span><span id="thanks-message-count">0 / 280</span></div>
+    <label class="thanks-field"><span>Подпись на открытке <small>необязательно</small></span><input id="thanks-signature" name="signature" maxlength="100" placeholder="Обнимаю, Имя" aria-describedby="thanks-signature-hint"><small id="thanks-signature-hint">Если оставить пустым, на открытке будет ваше имя.</small></label>
+    <fieldset class="thanks-card-style-picker"><legend>Оформление открытки</legend><div class="thanks-style-choices">
+      <label class="thanks-style-choice"><input type="radio" name="card_style" value="ribbon" checked><span><i class="thanks-style-sample thanks-style-ribbon" aria-hidden="true"></i>Новогодняя почта</span></label>
+      <label class="thanks-style-choice"><input type="radio" name="card_style" value="night"><span><i class="thanks-style-sample thanks-style-night" aria-hidden="true"></i>Снежный вечер</span></label>
+      <label class="thanks-style-choice"><input type="radio" name="card_style" value="paper"><span><i class="thanks-style-sample thanks-style-paper" aria-hidden="true"></i>Ёлочные игрушки</span></label>
+    </div></fieldset>
+    </div>
+    <aside class="thanks-compose-preview"><div class="thanks-postcard" id="thanks-card-preview" aria-label="Предпросмотр открытки"></div><p>Так будет выглядеть ваша открытка</p></aside>
+    <div class="thanks-form-footer">
+    <p class="thanks-form-status" id="thanks-form-status" role="status" aria-live="polite"></p>
+    <button class="btn" type="submit" id="thanks-submit">Отправить</button>
+    <p class="thanks-consent">Сообщение и ваше имя будут видны коллегам на общей ёлке.</p>
+    </div>
+  </form>
+</dialog>
+<dialog class="thanks-dialog" id="thanks-read" aria-labelledby="thanks-read-title">
+  <div class="thanks-dialog-head"><h3 id="thanks-read-title">Спасибо от коллеги</h3><button class="thanks-close" type="button" data-close-dialog aria-label="Закрыть">×</button></div>
+  <fieldset class="thanks-read-styles" id="thanks-read-styles"><legend>Оформление открытки</legend><div class="thanks-choices">
+    <label class="thanks-choice"><input type="radio" name="read_card_style" value="ribbon"><span>Новогодняя почта</span></label>
+    <label class="thanks-choice"><input type="radio" name="read_card_style" value="night"><span>Снежный вечер</span></label>
+    <label class="thanks-choice"><input type="radio" name="read_card_style" value="paper"><span>Ёлочные игрушки</span></label>
+  </div></fieldset>
+  <div class="thanks-postcard" id="thanks-postcard">
+    <div id="thanks-card-art" aria-hidden="true"></div>
+    <div class="thanks-card-text">
+    <p class="thanks-card-to" id="thanks-card-to"></p>
+    <p class="thanks-card-message" id="thanks-card-message"></p>
+    <p class="thanks-card-from" id="thanks-card-from"></p>
+    </div>
+  </div>
+  <div class="thanks-card-actions"><button class="btn" type="button" id="thanks-save">Сохранить открытку</button><button class="btn thanks-secondary" type="button" id="thanks-another">Повесить свой шар</button></div>
+  <p class="thanks-download-status" id="thanks-download-status" role="status" aria-live="polite"></p>
+</dialog>
+
+<script src="assets/issue6/gratitude-tree.js?v=20261207-preview1" defer></script>
+</body>
+</html>
