@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Выпуск 6, новогодний концепт</title>
-<meta name="description" content="Концепт новогоднего выпуска корпоративного дайджеста Комплекс Бар: итоги года, кейсы команд и пожелания коллег.">
+<meta name="description" content="Концепт новогоднего выпуска корпоративного дайджеста Комплекс Бар: кейсы команд, обучение и ёлка благодарностей.">
 <meta property="og:title" content="Корпоративный дайджест, выпуск 6">
-<meta property="og:description" content="Кейсы команд, итоги года и пожелания коллег.">
+<meta property="og:description" content="Кейсы команд, обучение и ёлка благодарностей.">
 <link rel="icon" type="image/jpeg" href="assets/browserlogo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,11 +121,11 @@ h2::after{content:'';display:block;width:48px;height:3px;margin-top:var(--s12);b
 /* Оглавление: каждое окошко — обычная ссылка на свой раздел. */
 #contents{padding-top:var(--s48);padding-bottom:var(--s32)}
 .advent-grid{
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s12);margin-top:var(--s24);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s12);margin-top:var(--s24);
   padding:var(--s16);background:var(--red-night);border-radius:16px;
 }
 .door{
-  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-column:span 2;
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;
   align-items:center;gap:var(--s4) var(--s8);min-height:80px;padding:var(--s12) var(--s16);
   border:1px solid rgba(246,217,140,.26);border-radius:8px;background:var(--red-deep);
   color:var(--white);perspective:400px;
@@ -136,7 +136,6 @@ h2::after{content:'';display:block;width:48px;height:3px;margin-top:var(--s12);b
   transition:transform 300ms var(--ease),opacity 300ms var(--ease);
 }
 .door:nth-child(even){background:#661014}
-.door:nth-child(-n+2){grid-column:span 3}
 .door:hover::before,.door:focus-visible::before{opacity:1;transform:none}
 .door:active::before{opacity:.75;transform:rotateY(-12deg)}
 .door-number{font-size:11px;font-weight:600;line-height:16px;letter-spacing:.1em;color:var(--gold-soft)}
@@ -219,35 +218,6 @@ h2::after{content:'';display:block;width:48px;height:3px;margin-top:var(--s12);b
 @media (min-width:601px) and (max-width:900px){.restaurant-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.restaurant-grid{grid-template-columns:minmax(0,1fr);gap:var(--s24)}.venue-body{padding:var(--s24)}.venue-photos figure{aspect-ratio:3/2}}
 
-/* итоги года: стеклянный шар со снегом */
-.year{position:relative;border-radius:24px;padding:var(--s48);color:var(--white);overflow:hidden;background:var(--red-deep)}
-.year::before{content:'';position:absolute;left:12%;top:20%;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:160px 80px 0 #fff,340px 20px 1px #fff,520px 140px 0 #fff,720px 40px 1px #fff,880px 120px 0 #fff,1000px 60px 0 #fff;opacity:.6}
-.year>*{position:relative}
-.year h2::after{background:var(--gold-soft)}
-.year .lead{color:rgba(255,255,255,.78);margin-bottom:var(--s24)}
-.year-grid{display:grid;grid-template-columns:352px 1fr;gap:var(--s48);align-items:center}
-.globe{display:block;width:min(320px,100%);justify-self:center;background:none;border:none;cursor:pointer;font:inherit;color:inherit;transform-origin:50% 100%;border-radius:12px}
-.globe.shake{animation:shake 800ms var(--ease)}
-@keyframes shake{0%{transform:rotate(0)}20%{transform:rotate(-5deg) translateY(-4px)}45%{transform:rotate(4deg)}70%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
-.sphere{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;background:var(--red);border:3px solid rgba(255,255,255,.4);box-shadow:inset 0 0 32px rgba(255,255,255,.14),0 16px 32px rgba(0,0,0,.35);transition:transform 300ms var(--ease)}
-.globe:hover .sphere{transform:scale(1.02)}
-.globe:active .sphere{transform:scale(.98)}
-.sphere canvas,.gtrees{position:absolute;inset:0;width:100%;height:100%}
-.hill{position:absolute;left:-10%;right:-10%;bottom:-8%;height:30%;border-radius:50%;background:var(--cream)}
-.shine{position:absolute;left:15%;top:12%;width:22%;height:10%;border-radius:50%;background:rgba(255,255,255,.28);transform:rotate(-35deg)}
-.value{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:var(--s40);text-align:center}
-.value b{font-size:60px;line-height:1;font-weight:700;color:var(--gold-soft);font-variant-numeric:tabular-nums}
-.value span{margin-top:var(--s8);padding:0 var(--s24);font-size:16px;line-height:24px;color:rgba(255,255,255,.92)}
-.base{position:relative;display:flex;align-items:center;justify-content:center;width:68%;height:56px;margin:-16px auto 0;background:var(--gold);color:var(--red-night);font-weight:700;font-size:20px;line-height:28px;clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
-.stat-list{list-style:none;display:grid;gap:var(--s8)}
-.sbtn{display:flex;align-items:baseline;gap:var(--s16);width:100%;text-align:left;font:inherit;color:var(--white);background:rgba(255,255,255,.06);border:1px solid rgba(246,217,140,.3);border-radius:12px;padding:var(--s12) var(--s16);cursor:pointer;transition:transform 300ms var(--ease),opacity 300ms var(--ease)}
-.sbtn:hover{background:rgba(255,255,255,.12)}
-.sbtn:active{transform:scale(.98)}
-.sbtn[aria-pressed="true"]{background:rgba(255,255,255,.14);border-color:var(--gold-soft)}
-.sbtn b{min-width:72px;font-size:30px;line-height:36px;font-weight:700;color:var(--gold-soft);font-variant-numeric:tabular-nums}
-.sbtn span{font-size:16px;line-height:24px}
-.year .hint{margin-top:var(--s16);font-size:12px;line-height:16px;color:rgba(255,255,255,.6)}
-
 /* финал */
 .finale{position:relative;margin-top:var(--s80);text-align:center;color:var(--white);overflow:hidden;padding:var(--s96) var(--s24);background:var(--red-night)}
 .finale canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -285,13 +255,9 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
   .menu-btn{display:block}
   .hero .sub{font-size:16px;line-height:24px}
   .advent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .door,.door:nth-child(-n+2){grid-column:auto}
-  .door:last-child{grid-column:1/-1}
-  .year-grid{grid-template-columns:1fr;gap:var(--s32)}
   .case{grid-template-columns:1fr}
   .case.training-topic{grid-template-columns:1fr}
   .training-topic>h3{padding:var(--s24) var(--s24) 0}
-  .year{padding:var(--s32) var(--s24)}
   .finale h2{font-size:36px;line-height:40px}
   .case figure{min-height:0;aspect-ratio:16 / 10}
   .case .bd{padding:var(--s24)}
@@ -309,11 +275,12 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
   #contents{padding-top:var(--s32)}
   .advent-grid{gap:var(--s8);padding:var(--s12)}
   .door{min-height:64px;padding:var(--s8) var(--s12)}
+  .door:nth-child(n+3){grid-column:1/-1}
   .door-title{font-size:14px;line-height:16px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .bulb,.star-egg svg,.globe.shake{animation:none}
+  .bulb,.star-egg svg{animation:none}
   .door::before{transform:none;transition:none}
   .reveal{transform:none;transition:opacity 300ms linear}
   .panel a{transform:none}
@@ -386,8 +353,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
       <a class="door" href="#cases"><span class="door-number" aria-hidden="true">01</span><span class="door-title">Сила продаж</span><span class="door-arrow" aria-hidden="true">↓</span></a>
       <a class="door" href="#training"><span class="door-number" aria-hidden="true">02</span><span class="door-title">Обучение и развитие</span><span class="door-arrow" aria-hidden="true">↓</span></a>
       <a class="door" href="#restaurants"><span class="door-number" aria-hidden="true">03</span><span class="door-title">Рестораны</span><span class="door-arrow" aria-hidden="true">↓</span></a>
-      <a class="door" href="#year"><span class="door-number" aria-hidden="true">04</span><span class="door-title">Итоги года</span><span class="door-arrow" aria-hidden="true">↓</span></a>
-      <a class="door" href="#wish"><span class="door-number" aria-hidden="true">05</span><span class="door-title">Ёлка благодарностей</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+      <a class="door" href="#wish"><span class="door-number" aria-hidden="true">04</span><span class="door-title">Ёлка благодарностей</span><span class="door-arrow" aria-hidden="true">↓</span></a>
     </nav>
   </section>
 
@@ -694,29 +660,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
     </div>
   </section>
 
-  <div class="divider reveal" aria-hidden="true"><svg viewBox="0 0 360 40"><path d="M20 20H92M128 20H162M198 20H232M268 20H340"/><g transform="translate(110 20)"><path d="M-9 0H9M-4.5 -7.8L4.5 7.8M-4.5 7.8L4.5 -7.8"/></g><g transform="translate(180 20)"><path d="M-9 0H9M-4.5 -7.8L4.5 7.8M-4.5 7.8L4.5 -7.8"/></g><g transform="translate(250 20)"><path d="M-9 0H9M-4.5 -7.8L4.5 7.8M-4.5 7.8L4.5 -7.8"/></g></svg></div>
-  <section class="block reveal" id="year">
-    <div class="year">
-      <div class="year-grid">
-        <button class="globe" id="globe" type="button" aria-label="Встряхнуть шар и показать следующую цифру">
-          <span class="sphere">
-            <span class="hill"></span>
-            <svg class="gtrees" viewBox="0 0 320 320" aria-hidden="true"><g fill="#4a0a0e"><use href="#fir" x="58" y="172" width="48" height="80"/><use href="#fir" x="114" y="198" width="34" height="56"/><use href="#fir" x="226" y="180" width="44" height="74"/></g></svg>
-            <canvas id="gsnow" width="320" height="320" aria-hidden="true"></canvas>
-            <span class="shine"></span>
-            <span class="value"><b id="gval">14</b><span id="glabel">новых открытий</span></span>
-          </span>
-          <span class="base">2026</span>
-        </button>
-        <div>
-          <h2>Итоги года в цифрах</h2>
-          <p class="lead">Встряхните шар или выберите цифру. Снег закружится, а число внутри сменится.</p>
-          <ul class="stat-list" id="statList"></ul>
-          <p class="hint">Демонстрационные данные.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+
 
   <div class="divider reveal" aria-hidden="true"><svg viewBox="0 0 360 40"><path d="M20 20H340"/><path d="M60 20l-7-10M60 20l7-10M60 20l-7 10M60 20l7 10M110 20l-7-10M110 20l7-10M110 20l-7 10M110 20l7 10M250 20l-7-10M250 20l7-10M250 20l-7 10M250 20l7 10M300 20l-7-10M300 20l7-10M300 20l-7 10M300 20l7 10"/><circle class="berry" cx="172" cy="21" r="4"/><circle class="berry" cx="182" cy="16" r="4"/><circle class="berry" cx="190" cy="22" r="4"/><path d="M165 24l-10 6M197 25l10 6"/></svg></div>
   <section class="block reveal" id="wish">
@@ -911,59 +855,6 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
   /* ---------- reveal разделов (один раз) ---------- */
   const rio = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); rio.unobserve(e.target) } }), {threshold:.12});
   reveals.forEach(el => rio.observe(el));
-
-  /* ---------- стеклянный шар со снегом ---------- */
-  const stats = [[14,'новых открытий'],[47,'кейсов в выпусках'],[6,'выпусков за год'],[113,'историй от коллег']];
-  const sl = $('statList');
-  sl.innerHTML = stats.map(([n,l],i) => `<li><button class="sbtn" type="button" data-i="${i}" aria-pressed="${i===0}"><b>${n}</b><span>${l}</span></button></li>`).join('');
-  const globe = $('globe'), gval = $('gval'), glabel = $('glabel');
-  const gc = $('gsnow'), gx = gc.getContext('2d'), GS = 320;
-  const gf = []; const GN = reduce ? 0 : 90;
-  for(let i=0;i<GN;i++) gf.push({x:Math.random()*GS,y:Math.random()*GS,r:1+Math.random()*2.4,s:.25+Math.random()*.7,d:Math.random()*6.283,vx:0,vy:0});
-  const gm = {x:-999,y:-999};
-  globe.addEventListener('pointermove', e => { const b=gc.getBoundingClientRect(); const k=GS/b.width; gm.x=(e.clientX-b.left)*k; gm.y=(e.clientY-b.top)*k });
-  globe.addEventListener('pointerleave', () => { gm.x = gm.y = -999 });
-  let gvis = false;
-  new IntersectionObserver(es => es.forEach(e => { gvis = e.isIntersecting }), {threshold:.1}).observe(globe);
-  (function gloop(){
-    if(gvis){
-      gx.clearRect(0,0,GS,GS);
-      for(const f of gf){
-        f.d += .02; f.x += Math.sin(f.d)*.3 + f.vx; f.y += f.s + f.vy;
-        f.vx *= .95; f.vy *= .95;
-        const dx=f.x-gm.x, dy=f.y-gm.y, dist=Math.hypot(dx,dy);
-        if(dist>0 && dist<70){ f.vx += (dx/dist)*.5; f.vy += (dy/dist)*.3 }
-        if(f.y>GS+6){ f.y=-6; f.x=Math.random()*GS; f.vy=0 }
-        if(f.y<-60) f.y=-60;
-        if(f.x<-6) f.x=GS+6; if(f.x>GS+6) f.x=-6;
-        gx.beginPath(); gx.arc(f.x,f.y,f.r,0,6.283);
-        gx.fillStyle = `rgba(255,255,255,${.5+f.r/6})`; gx.fill();
-      }
-    }
-    requestAnimationFrame(gloop);
-  })();
-  let countId = 0;
-  function count(to){
-    const id = ++countId, t0 = performance.now(), dur = reduce ? 1 : 900;
-    (function step(t){ if(id!==countId) return; const p=Math.min(1,(t-t0)/dur); gval.textContent = Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step) })(t0);
-  }
-  function shake(){
-    gf.forEach(f => { f.vx += (Math.random()-.5)*10; f.vy -= 2+Math.random()*7 });
-    globe.classList.remove('shake'); void globe.offsetWidth; globe.classList.add('shake');
-  }
-  let cur = 0;
-  function setStat(i, doShake){
-    cur = i;
-    sl.querySelectorAll('.sbtn').forEach((b,k) => b.setAttribute('aria-pressed', k===i));
-    glabel.textContent = stats[i][1]; count(stats[i][0]);
-    if(doShake && !reduce) shake();
-  }
-  globe.addEventListener('click', () => setStat((cur+1)%stats.length, true));
-  sl.addEventListener('click', e => {
-    const button = e.target.closest('.sbtn');
-    if (button) setStat(Number(button.dataset.i), true);
-  });
-  setStat(0, false);
 
   /* ---------- пасхалка: звезда на ёлке ---------- */
   const facts = [
