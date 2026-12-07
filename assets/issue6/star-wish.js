@@ -3,7 +3,7 @@
   const star=document.getElementById('starEgg'),dialog=document.getElementById('starWish');
   if(!star||!dialog)return;
   const hero=document.getElementById('top'),garland=document.getElementById('garland');
-  const text=document.getElementById('starWishText'),index=document.getElementById('starWishIndex'),status=document.getElementById('starWishStatus');
+  const text=document.getElementById('starWishText');
   const paper=dialog.querySelector('.star-wish-paper'),themes=['starlight','fireworks','gifts'];
   let themeIndex=Math.floor(Math.random()*themes.length),backgroundsReady;
   function warmBackgrounds(){
@@ -18,19 +18,29 @@
     'Пусть одна давняя задумка наконец превратится в «Ура, получилось!».',
     'Пусть хороших новостей хватит и на рабочие чаты, и на разговоры дома.',
     'Пусть нужные слова находятся легко, а нужные файлы — с первого раза.',
-    'Пусть в новом году найдётся любимое место, куда хочется возвращаться.'
+    'Пусть в новом году найдётся любимое место, куда хочется возвращаться.',
+    'Пусть в новом году будет больше поводов гордиться собой.',
+    'Пусть выходных хватает и на отдых, и на маленькие приключения.',
+    'Пусть отпуск пройдёт именно так, как вам хочется.',
+    'Пусть рядом окажется человек, который поможет в нужный момент.',
+    'Пусть в календаре найдётся место для встреч с друзьями.',
+    'Пусть новый год подарит увлечение, в котором легко забыть о времени.',
+    'Пусть по утрам будет легче просыпаться, а по вечерам — отпускать рабочие мысли.',
+    'Пусть разговор, который вы давно откладывали, окажется тёплым и простым.',
+    'Пусть в новом году будет больше сил и меньше поводов тревожиться.',
+    'Пусть дома будет уютно, а на душе — спокойно.',
+    'Пусть ваши старания замечают и ценят.',
+    'Пусть следующий декабрь удивит тем, сколько хорошего случилось за год.'
   ];
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let bag=[],last=-1,shown=0,busy=false,version=0,elements=[],animations=[];
+  let bag=[],last=-1,busy=false,version=0,elements=[],animations=[];
   function chooseWish(){
     if(!bag.length){
       bag=wishes.map((_,i)=>i);
       for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}
       if(bag[0]===last)[bag[0],bag[1]]=[bag[1],bag[0]];
-      shown=0;
     }
-    last=bag.shift();shown++;themeIndex=(themeIndex+1)%themes.length;paper.dataset.theme=themes[themeIndex];text.textContent=wishes[last];index.textContent=`Пожелание ${shown} из ${wishes.length}`;status.textContent='';
-    if(dialog.open&&!reduced())text.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'});
+    last=bag.shift();themeIndex=(themeIndex+1)%themes.length;paper.dataset.theme=themes[themeIndex];text.textContent=wishes[last];
   }
   function cleanFlight(){
     animations.forEach(a=>a.cancel());elements.forEach(e=>e.remove());animations=[];elements=[];
@@ -63,18 +73,8 @@
   star.addEventListener('click',()=>{openWish().catch(()=>{cleanFlight();chooseWish();if(!dialog.open)dialog.showModal();});});
   star.addEventListener('pointerenter',warmBackgrounds,{once:true});
   star.addEventListener('focus',warmBackgrounds,{once:true});
-  document.getElementById('starWishNext').addEventListener('click',chooseWish);
   document.getElementById('starWishClose').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>{hero.classList.remove('is-star-lit');star.focus({preventScroll:true});});
   dialog.addEventListener('click',event=>{const b=dialog.getBoundingClientRect();if(event.target===dialog&&(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom))dialog.close();});
   addEventListener('keydown',event=>{if(event.key==='Escape'&&busy)cancelFlight();});
-  document.getElementById('starWishCopy').addEventListener('click',async()=>{
-    const value=text.textContent;
-    try{
-      try{await navigator.clipboard.writeText(value);}catch{
-        const area=document.createElement('textarea');area.value=value;area.style.cssText='position:fixed;opacity:0;pointer-events:none';dialog.append(area);area.select();const copied=document.execCommand('copy');area.remove();if(!copied)throw new Error('copy');
-      }
-      status.textContent='Пожелание скопировано.';
-    }catch{status.textContent='Не удалось скопировать. Можно выделить текст пожелания.';}
-  });
 })();
