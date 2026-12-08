@@ -173,11 +173,15 @@ h2::after{content:'';display:block;width:48px;height:3px;margin-top:var(--s12);b
 .case-department .bd p{max-width:none}
 .case-department .bd h4{font-size:20px;line-height:28px;margin-bottom:var(--s16);text-wrap:pretty}
 
-/* Обучение и развитие: отдельный заголовок слева, текст справа. */
-.case.training-topic{grid-template-columns:240px minmax(0,1fr);border-left-color:#d59b9d;align-items:start}
-.training-topic>h3{padding:var(--s32) 0 var(--s32) var(--s24);margin:0;color:var(--red-deep);font-size:18px;line-height:26px;text-wrap:pretty}
-.training-topic .bd{min-width:0}
-.training-topic .bd p{max-width:none}
+/* Тематические отчёты: сотрудник или тема слева, результаты справа. */
+.case.training-topic,.case.report-topic{grid-template-columns:240px minmax(0,1fr);align-items:start}
+.case.training-topic{border-left-color:#d59b9d}
+.training-topic>h3,.report-topic>h3{padding:var(--s32) 0 var(--s32) var(--s24);margin:0;color:var(--red-deep);font-size:18px;line-height:26px;text-wrap:pretty}
+.training-topic .bd,.report-topic .bd{min-width:0}
+.training-topic .bd p,.report-topic .bd p{max-width:none}
+.report-author-context{display:block;margin-top:var(--s8);font-size:14px;line-height:20px;font-weight:400;color:var(--muted)}
+.case.report-topic .bd h4{font-size:16px;line-height:24px;margin-bottom:var(--s8);text-wrap:pretty}
+.report-item + .report-item{margin-top:var(--s24)}
 .case-department .num{white-space:nowrap}
 .case-department .case.with-gallery{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
 .case-media{min-width:0;align-self:center}
@@ -240,8 +244,8 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
   .hero .sub{font-size:16px;line-height:24px}
   .advent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .case{grid-template-columns:1fr}
-  .case.training-topic{grid-template-columns:1fr}
-  .training-topic>h3{padding:var(--s24) var(--s24) 0}
+  .case.training-topic,.case.report-topic{grid-template-columns:1fr}
+  .training-topic>h3,.report-topic>h3{padding:var(--s24) var(--s24) 0}
   .finale h2{font-size:36px;line-height:40px}
   .case figure{min-height:0;aspect-ratio:16 / 10}
   .case .bd{padding:var(--s24)}
@@ -338,9 +342,11 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
     <h2>Читайте в этом выпуске</h2>
     <nav class="advent-grid" aria-label="Оглавление выпуска">
       <a class="door" href="#cases"><span class="door-number" aria-hidden="true">01</span><span class="door-title">Сила продаж</span><span class="door-arrow" aria-hidden="true">↓</span></a>
-      <a class="door" href="#training"><span class="door-number" aria-hidden="true">02</span><span class="door-title">Обучение и развитие</span><span class="door-arrow" aria-hidden="true">↓</span></a>
-      <a class="door" href="#restaurants"><span class="door-number" aria-hidden="true">03</span><span class="door-title">Рестораны</span><span class="door-arrow" aria-hidden="true">↓</span></a>
-      <a class="door" href="#wish"><span class="door-number" aria-hidden="true">04</span><span class="door-title">Ёлка благодарностей</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+      <a class="door" href="#procurement"><span class="door-number" aria-hidden="true">02</span><span class="door-title">Закупки</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+      <a class="door" href="#logistics"><span class="door-number" aria-hidden="true">03</span><span class="door-title">Логистика</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+      <a class="door" href="#training"><span class="door-number" aria-hidden="true">04</span><span class="door-title">Обучение и развитие</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+      <a class="door" href="#restaurants"><span class="door-number" aria-hidden="true">05</span><span class="door-title">Рестораны</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+      <a class="door" href="#wish"><span class="door-number" aria-hidden="true">06</span><span class="door-title">Ёлка благодарностей</span><span class="door-arrow" aria-hidden="true">↓</span></a>
     </nav>
   </section>
 
@@ -505,13 +511,91 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
     </div>
   </section>
 
+  <section class="block article-section" id="procurement" aria-labelledby="procurement-title">
+    <h2 id="procurement-title">Закупки и развитие ассортимента</h2>
+    <p class="lead">Новинки, скидки и импортозамещение</p>
+    <nav class="case-nav" aria-label="Сотрудники в разделе «Закупки»">
+      <a href="#procurement-epifanova"><strong>Епифанова О.</strong></a>
+      <a href="#procurement-zaitseva"><strong>Зайцева В.</strong></a>
+      <a href="#procurement-rodionova"><strong>Родионова Е.</strong></a>
+    </nav>
+    <div class="case-department tone-gold">
+      <article class="case report-topic" id="procurement-epifanova">
+        <h3><strong>Епифанова О.</strong><span class="report-author-context">Обновление ассортимента и оптимизация затрат</span></h3>
+        <div class="bd">
+          <div class="report-item"><h4>Новинки декабря</h4><p>Подготовлены запуск и поставка на склад <strong class="num">8 новых вкусов</strong> пюре и основ Pinch&amp;Drop (включая «Питахайя-Лайм», «Джекфрут-Банан», «Убе Крим», «Копченый Хабанеро» и др.), <strong class="num">5 видов</strong> безалкогольных напитков Drinksome, а также более <strong class="num">30 позиций</strong> профессионального инвентаря (термоконтейнеры <strong class="num">от 25 до 1000 л</strong>, гастроёмкости/ящики и дубовые доски для подачи). Пять топовых вкусов пюре Pinch&amp;Drop переведены на новую эргономичную бутылку «Граната».</p></div>
+          <div class="report-item"><h4>Снижение себестоимости на 30–40%</h4><p>Заключён контракт с новым поставщиком фильтр-пакетов для чая («Эко-Основа» вместо «Ардико»), что снизило закупочную цену на треть даже с учётом доставки в Ногинск (объём поставок с октября уже составил <strong class="num">560 тыс. руб.</strong>).</p></div>
+          <div class="report-item"><h4>Работа с претензиями</h4><p>Взыскана повышенная компенсация с поставщика «Мир» — <strong class="num">30 000 руб.</strong> за исправление ошибочной маркировки на партии основ.</p></div>
+        </div>
+      </article>
+      <article class="case report-topic" id="procurement-zaitseva">
+        <h3><strong>Зайцева В.</strong><span class="report-author-context">Крупные сделки и выгодные условия</span></h3>
+        <div class="bd">
+          <div class="report-item"><p>Обеспечена отгрузка крупного заказа от «Артэк» по Pasabahce Россия (<strong class="num">5 машин</strong> в октябре–ноябре) на общую сумму более <strong class="num">9 млн руб.</strong> со скидками (экономия от базового прайса составила более <strong class="num">1,38 млн руб.</strong>).</p></div>
+          <div class="report-item"><p>Согласованы дополнительные скидки от поставщиков в размере <strong class="num">10–15%</strong> на ключевые товарные позиции.</p></div>
+        </div>
+      </article>
+      <article class="case report-topic" id="procurement-rodionova">
+        <h3><strong>Родионова Е.</strong><span class="report-author-context">Новые тренды и прямые контракты</span></h3>
+        <div class="bd">
+          <div class="report-item"><h4>Тренд на бабл-ти</h4><p>Проведён анализ рынка и выбран оптимальный российский производитель/поставщик джус-боллов и тапиоки на условиях постоплаты; образцы новых вкусов уже переданы отделу продаж в проработку.</p></div>
+          <div class="report-item"><h4>Прямой импорт и новинки</h4><p>Размещены заказы и согласованы прямые отгрузки для Казахстана с фабрик Weiye и Linkfair. Привезены образцы новой коллекции Raffinato от ILSA, а также одноразовые сифоны из Китая в качестве доступной альтернативы бренду ISI.</p></div>
+        </div>
+      </article>
+    </div>
+  </section>
 
-
-
-
-
-
-
+  <section class="block article-section" id="logistics" aria-labelledby="logistics-title">
+    <h2 id="logistics-title">Логистика, ВЭД и сертификация</h2>
+    <nav class="case-nav" aria-label="Сотрудники в разделе «Логистика»">
+      <a href="#logistics-antonenko"><strong>Антоненко А.</strong></a>
+      <a href="#logistics-kupriyanova"><strong>Куприянова Ю.</strong></a>
+      <a href="#logistics-shimanskaya"><strong>Шиманская Е.</strong></a>
+      <a href="#logistics-tatyanchenko"><strong>Татьянченко Д.</strong></a>
+      <a href="#logistics-shmygin"><strong>Шмыгин Н.</strong></a>
+    </nav>
+    <div class="case-department tone-red">
+      <article class="case report-topic" id="logistics-antonenko">
+        <h3><strong>Антоненко А.</strong></h3>
+        <div class="bd">
+          <div class="report-item"><h4>Срочные поставки</h4><p>Обеспечил 2 срочные поставки спецзаказов Steelite в сжатые сроки (<strong class="num">до 16 дней</strong>).</p></div>
+          <div class="report-item"><h4>Экономия на пошлинах</h4><p>Успешно отразил 2 таможенные проверки по поставкам Arcos за 2024–2025 гг., что позволило компании избежать уплаты антидемпинговой пошлины в размере <strong class="num">800 тысяч рублей</strong>.</p></div>
+          <div class="report-item"><h4>Санкционная логистика</h4><p>Внедрил 2 новые схемы доставки и таможенного оформления санкционных товаров из Европы, снизив риски ареста грузов.</p></div>
+          <div class="report-item"><h4>Цифровизация документооборота</h4><p>Перевёл работу с перевозчиками импортных товаров на электронные транспортные накладные (ЭТрН) с сохранением привычных сроков доставки.</p></div>
+          <div class="report-item"><h4>Антикризисные маршруты</h4><p>Оперативно перенаправил 2 контейнера с товаром Pasabahce, застрявших в Турции из-за ситуации в порту Новороссийска: первый доставлен морем через Санкт-Петербург, второй — автотранспортом через Грузию.</p></div>
+        </div>
+      </article>
+      <article class="case report-topic" id="logistics-kupriyanova">
+        <h3><strong>Куприянова Ю.</strong></h3>
+        <div class="bd">
+          <div class="report-item"><h4>Сложное оформление</h4><p>В кратчайшие сроки организовала двухэтапное таможенное оформление детских столовых приборов Pintinox — сначала образцов для испытаний в лаборатории Казахстана, затем основной товарной партии в РФ.</p></div>
+          <div class="report-item"><h4>Работа в условиях форс-мажора</h4><p>Оперативно подготовила пакет документов для санкционной поставки алюминиевых сковород Agnelli при смене посредника уже после отгрузки товара.</p></div>
+        </div>
+      </article>
+      <article class="case report-topic" id="logistics-shimanskaya">
+        <h3><strong>Шиманская Е.</strong></h3>
+        <div class="bd">
+          <div class="report-item"><h4>Сертификация и ГОСТы</h4><p>Переоформила <strong class="num">89</strong> деклараций о соответствии (ДС) и своевременно завершила пересертификацию всего массива продукции под изменившиеся требования ГОСТов.</p></div>
+          <div class="report-item"><h4>Ускорение лабораторных испытаний</h4><p>Оптимизировала сроки предоставления образцов продукции в сертификационные лаборатории, что на <strong class="num">2 рабочих дня</strong> ускорило выпуск новой сертификации.</p></div>
+        </div>
+      </article>
+      <article class="case report-topic" id="logistics-tatyanchenko">
+        <h3><strong>Татьянченко Д.</strong></h3>
+        <div class="bd">
+          <div class="report-item"><h4>Прямая экономия на логистике</h4><p>Добился снижения ставок с перевозчиком по отгрузкам из Италии и Словакии, что оптимизировало логистическую себестоимость и сэкономило компании <strong class="num">3 500 евро</strong>.</p></div>
+          <div class="report-item"><h4>Маркировка «Честный знак» и ТН ВЭД</h4><p>Адаптировал сведения об ассортименте компании под требования системы «Честный знак» — внёс в национальный каталог «Честного знака» более <strong class="num">3 200</strong> артикулов и присвоил более <strong class="num">2 500</strong> кодов ТН ВЭД.</p></div>
+        </div>
+      </article>
+      <article class="case report-topic" id="logistics-shmygin">
+        <h3><strong>Шмыгин Н.</strong><span class="report-author-context">Автоматизация и ИИ-инструменты</span></h3>
+        <div class="bd">
+          <div class="report-item"><h4>Оптимизация обработки поставок</h4><p>Автоматизировал процесс обработки и контроля документации по бренду Steelite, что даёт на одну поставку экономию в <strong class="num">2 рабочих часа</strong> и минимизирует риск ошибок и задержки груза в пути.</p></div>
+          <div class="report-item"><h4>Разработка программ</h4><p>Написал программные парсеры для автоматического извлечения данных из документов поставщиков и анализа статистических форм, что позволяет экономить <strong class="num">до 2 рабочих часов</strong> в сравнении с ручной обработкой.</p></div>
+          <div class="report-item"><p>Разработал программный код для автоматического сведения разрозненных данных от всех перевозчиков (3 и более), что способствует оперативному мониторингу всех грузов в пути и повышает точность прогнозирования поступлений.</p></div>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <section class="block article-section reveal" id="training" aria-labelledby="training-title">
     <h2 id="training-title">Департамент обучения и развития</h2>
@@ -938,7 +1022,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
   <p class="thanks-download-status" id="thanks-download-status" role="status" aria-live="polite"></p>
 </dialog>
 
-<script src="assets/issue6/star-wish.js?v=20261207-star3" defer></script>
+<script src="assets/issue6/star-wish.js?v=20261208-personal1" defer></script>
 <script src="assets/issue6/gratitude-tree.js?v=20261207-preview1" defer></script>
 </body>
 </html>
