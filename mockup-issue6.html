@@ -163,9 +163,6 @@ h2::after{content:'';display:block;width:48px;height:3px;margin-top:var(--s12);b
 .num{background:rgba(217,164,65,.24);border-radius:4px;padding:0 var(--s4)}
 
 /* Кейсы выпуска 6: подразделения и короткие переходы внутри раздела. */
-.case-nav{display:flex;flex-wrap:wrap;gap:var(--s8);margin-bottom:var(--s32)}
-.case-nav a{padding:var(--s8) var(--s12);border:1px solid var(--line);border-radius:8px;font-size:12px;line-height:20px;font-weight:600;background:var(--white)}
-.case-nav a:hover,.case-nav a:focus-visible{color:var(--red-deep);border-color:#d59b9d}
 .case-department{--case-band:#d59b9d;scroll-margin-top:var(--s16)}
 .case-department.tone-gold{--case-band:#d9c7aa}
 .case-department + .case-department{margin-top:var(--s40)}
@@ -283,12 +280,13 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
 <link rel="stylesheet" href="assets/issue6/gratitude-tree.css?v=20261209-clean1">
 <link rel="stylesheet" href="assets/issue6/star-wish.css?v=20261207-star3">
 <link rel="stylesheet" href="assets/issue6/photo-viewer.css?v=20261209-photos1">
+<link rel="stylesheet" href="assets/issue6/reading-tools.css?v=20261209-reading1">
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержимому</a>
 <div id="pgarland" aria-hidden="true"></div>
 
-<nav class="nav on-dark" aria-label="Выпуски дайджеста">
+<nav class="nav on-dark" aria-label="Навигация дайджеста">
   <a class="brand" href="#top" aria-label="Комплекс-Бар, к началу"><img src="assets/logo.png" alt="" width="32" height="32"></a>
   <div class="nav-links">
     <a href="pdf-viewer.html?issue=1">Выпуск 1</a>
@@ -298,7 +296,15 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
     <a href="index.html">Выпуск 5</a>
     <a href="#top" aria-current="page">Выпуск 6</a>
   </div>
+  <div class="reading-controls" id="readingControls" hidden>
+    <button class="issue-section-toggle" id="issueSectionToggle" type="button" aria-expanded="false" aria-controls="issueSectionMenu">
+      <span class="issue-section-label">Разделы</span><span class="issue-section-current" id="issueSectionCurrent">Сила продаж</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
+    </button>
+  </div>
+  <button class="issue-search-open" id="issueSearchOpen" type="button" aria-label="Поиск по выпуску" aria-haspopup="dialog" aria-controls="issueSearchDialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="panel" aria-label="Открыть меню выпусков"><span></span><span></span></button>
+  <nav class="issue-section-menu" id="issueSectionMenu" aria-label="Разделы выпуска" hidden></nav>
 </nav>
 <div class="panel" id="panel" aria-hidden="true">
   <a href="pdf-viewer.html?issue=1">Выпуск 1</a>
@@ -359,14 +365,6 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
 
   <section class="block article-section" id="cases">
     <h2>Сила продаж</h2>
-    <nav class="case-nav" aria-label="Подразделения в разделе «Сила продаж»">
-      <a href="#sales-hotels">Гостиничный отдел</a>
-      <a href="#sales-wholesale">Оптовый отдел</a>
-      <a href="#sales-support">Департамент поддержки продаж</a>
-      <a href="#sales-development">Департамент развития Москвы</a>
-      <a href="#sales-yaroslavl">Комплекс-Бар Ярославль</a>
-      <a href="#sales-almaty">Отдел продаж Алматы</a>
-    </nav>
     <div class="case-department tone-red" id="sales-hotels">
       <h3 class="case-department-title">Гостиничный отдел</h3>
       <article class="case with-gallery" id="case-cosmos-yugorskaya-dolina">
@@ -596,7 +594,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
     <h2 id="training-title">Департамент обучения и развития</h2>
     <p class="lead">За последние месяцы продолжилась системная работа по развитию компетенций сотрудников и совершенствованию внутренних процессов.</p>
 
-    <article class="case training-topic">
+    <article class="case training-topic" id="training-learning">
       <h3>Развитие сотрудников и обучение</h3>
       <div class="bd">
         <p>Продолжается реализация направления ИПР для сотрудников категорий А2 и А3.</p>
@@ -606,14 +604,14 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
       </div>
     </article>
 
-    <article class="case training-topic">
+    <article class="case training-topic" id="training-feedback">
       <h3>Обратная связь и вовлечённость</h3>
       <div class="bd">
         <p>Проведено исследование вовлечённости сотрудников <strong>Gallup Q12</strong>. Собраны и проанализированы результаты <strong>за три года</strong>, подготовлены рекомендации по итогам исследования.</p>
       </div>
     </article>
 
-    <article class="case training-topic">
+    <article class="case training-topic" id="training-communication">
       <h3>Развитие управленческих и коммуникационных практик</h3>
       <div class="bd">
         <p>Завершён цикл мероприятий <strong>«Переговорная комната»</strong>, направленный на развитие навыков ведения переговоров.</p>
@@ -772,6 +770,13 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
     <h2 id="starWishTitle">Пожелание на 2027 год</h2>
     <p class="star-wish-text" id="starWishText" aria-live="polite" aria-atomic="true"></p>
   </div>
+</dialog>
+
+<dialog class="issue-search" id="issueSearchDialog" aria-labelledby="issueSearchTitle">
+  <div class="issue-search-head"><h2 id="issueSearchTitle">Поиск по выпуску</h2><button class="issue-search-close" id="issueSearchClose" type="button" aria-label="Закрыть поиск">×</button></div>
+  <div class="issue-search-field"><input id="issueSearchInput" type="search" placeholder="Имя, клиент или бренд" aria-label="Поиск по выпуску" aria-describedby="issueSearchStatus" autocomplete="off" spellcheck="false" autofocus><button class="issue-search-clear" id="issueSearchClear" type="button" aria-label="Очистить поиск" hidden>×</button></div>
+  <p class="issue-search-status" id="issueSearchStatus" role="status" aria-live="polite">Например: Шмыгин, Steelite, Китана</p>
+  <ul class="issue-search-results" id="issueSearchResults" aria-label="Результаты поиска"></ul>
 </dialog>
 
 <dialog class="photo-viewer" id="photoViewer" aria-label="Просмотр фотографии">
@@ -1029,6 +1034,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
 
 <script src="assets/issue6/star-wish.js?v=20261208-personal1" defer></script>
 <script src="assets/issue6/photo-viewer.js?v=20261209-photos1" defer></script>
+<script src="assets/issue6/reading-tools.js?v=20261209-reading1" defer></script>
 <script src="assets/issue6/gratitude-tree.js?v=20261209-clean1" defer></script>
 </body>
 </html>
