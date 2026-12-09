@@ -1,5 +1,7 @@
 # Дайджест «Комплекс-Бар»
 
-Новогодний выпуск 6: `issue6.html` ведёт на `mockup-issue6.html`. Адрес при включённом GitHub Pages: `https://mbsokgt.github.io/complexbar.digest/issue6.html`.
+Новогодний выпуск 6: `issue6.html` ведёт на `mockup-issue6.html`. [Открыть выпуск на GitHub Pages](https://mbsokgt.github.io/complexbar.digest/issue6.html).
+
+GitHub Pages публикует корень ветки `main`. После отправки изменений в эту ветку сайт обновляется автоматически.
 
 На GitHub Pages открытки и игрушки сохраняются только в браузере читателя. Для общей ёлки нужен сервис хранения; [инструкция по запуску](GRATITUDE_TREE.md). Изменения для шестого выпуска не заменяют опубликованные выпуски 4 и 5.
