@@ -14,8 +14,6 @@
 .thanks-copy .thanks-open{margin-top:28px;padding:12px 22px;gap:12px}
 .thanks-open svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
 .thanks-copy .thanks-small{font-size:12px;line-height:20px;margin-top:12px;max-width:34ch}
-.thanks-copy .thanks-preview-notice{font-size:12px;line-height:20px;margin-top:16px;color:#6b5c53}
-.thanks-preview-notice[hidden]{display:none}
 .thanks-tree-footer{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;margin-top:4px;flex-wrap:wrap}
 .thanks-count{font-size:13px;font-weight:600;color:var(--red-deep)}
 .thanks-pages{display:flex;gap:8px;align-items:center}

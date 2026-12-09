@@ -25,7 +25,6 @@
   const compose = $('thanks-compose'), read = $('thanks-read'), form = $('thanks-form');
   const submitLabel=isStaticPreview?'Создать открытку':'Отправить';
   $('thanks-submit').textContent=submitLabel;
-  $('thanks-preview-notice').hidden=!isStaticPreview;
   if(isStaticPreview){
     $('thanks-compose-title').textContent='Ваша открытка';
     $('thanks-intro').textContent='Выберите игрушку, напишите послание и сохраните открытку, чтобы отправить её коллеге.';

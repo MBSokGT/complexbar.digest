@@ -101,6 +101,8 @@ a{color:inherit;text-decoration:none}
 .hero .cta{margin-top:var(--s24)}
 .cd{margin-top:var(--s16);font-size:13px;line-height:20px;color:rgba(255,255,255,.84);font-variant-numeric:tabular-nums}
 .cd-time{font-weight:600;color:var(--gold-soft);white-space:nowrap}
+.hero-forest{position:absolute;left:0;right:0;bottom:0;height:160px;z-index:1;pointer-events:none;color:var(--red-night);opacity:.92}
+.hero-forest>svg{position:absolute;left:var(--tree-x);bottom:var(--tree-base);width:calc(var(--tree-height)*.6);height:var(--tree-height);transform:translateX(-50%);overflow:visible;fill:currentColor}
 .hero-bottom{position:absolute;left:0;bottom:-1px;width:100%;height:160px;z-index:2;pointer-events:none}
 .hero-tree{position:absolute;bottom:35px;left:var(--star-x);width:64px;height:106px;transform:translateX(-50%);z-index:1;pointer-events:none;color:var(--red-night)}
 .hero{--star-x:73%;--star-top:141px}
@@ -258,6 +260,9 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
   .hero .logo{width:72px;height:72px;margin-bottom:var(--s16)}
   .hero .sub{margin-top:var(--s16)}
   .hero-bottom{height:128px}
+  .hero-forest{height:128px}
+  .hero-forest>svg{width:calc(var(--tree-height)*.48);height:calc(var(--tree-height)*.8);bottom:calc(var(--tree-base)*.8)}
+  .hero-forest>svg:nth-child(even){display:none}
   .hero-tree{bottom:28px;width:52px;height:86px}
   .wrap{padding-inline:var(--s16)}
   #contents{padding-top:var(--s32)}
@@ -274,7 +279,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
   .panel a{transform:none}
 }
 </style>
-<link rel="stylesheet" href="assets/issue6/gratitude-tree.css?v=20261207-preview1">
+<link rel="stylesheet" href="assets/issue6/gratitude-tree.css?v=20261209-clean1">
 <link rel="stylesheet" href="assets/issue6/star-wish.css?v=20261207-star3">
 </head>
 <body>
@@ -316,18 +321,18 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
     <defs><symbol id="fir" viewBox="0 0 60 100"><path d="M30 0L48 32H38L54 58H42L58 88H32V100H28V88H2L18 58H6L22 32H12Z"/></symbol></defs>
     <use href="#fir" width="60" height="100" fill="currentColor"/>
   </svg>
-  <svg class="hero-bottom" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <g fill="#4a0a0e" opacity=".92">
-      <use href="#fir" x="40" y="44" width="60" height="100"/>
-      <use href="#fir" x="120" y="76" width="42" height="70"/>
-      <use href="#fir" x="330" y="56" width="54" height="90"/>
-      <use href="#fir" x="520" y="84" width="38" height="62"/>
-      <use href="#fir" x="590" y="56" width="50" height="84"/>
-      <use href="#fir" x="648" y="85" width="34" height="57" opacity=".75"/>
-      <use href="#fir" x="880" y="70" width="46" height="76"/>
-      <use href="#fir" x="1140" y="72" width="40" height="66"/>
-      <use href="#fir" x="1300" y="52" width="58" height="96"/>
-    </g>
+  <div class="hero-forest" aria-hidden="true">
+    <svg viewBox="0 0 60 100" style="--tree-x:4.86%;--tree-height:100px;--tree-base:16px"><use href="#fir" width="60" height="100"/></svg>
+    <svg viewBox="0 0 60 100" style="--tree-x:9.79%;--tree-height:70px;--tree-base:14px"><use href="#fir" width="60" height="100"/></svg>
+    <svg viewBox="0 0 60 100" style="--tree-x:24.79%;--tree-height:90px;--tree-base:14px"><use href="#fir" width="60" height="100"/></svg>
+    <svg viewBox="0 0 60 100" style="--tree-x:37.43%;--tree-height:62px;--tree-base:14px"><use href="#fir" width="60" height="100"/></svg>
+    <svg viewBox="0 0 60 100" style="--tree-x:42.71%;--tree-height:84px;--tree-base:20px"><use href="#fir" width="60" height="100"/></svg>
+    <svg viewBox="0 0 60 100" style="--tree-x:46.18%;--tree-height:57px;--tree-base:18px;opacity:.75"><use href="#fir" width="60" height="100"/></svg>
+    <svg viewBox="0 0 60 100" style="--tree-x:62.71%;--tree-height:76px;--tree-base:14px"><use href="#fir" width="60" height="100"/></svg>
+    <svg viewBox="0 0 60 100" style="--tree-x:80.56%;--tree-height:66px;--tree-base:22px"><use href="#fir" width="60" height="100"/></svg>
+    <svg viewBox="0 0 60 100" style="--tree-x:92.29%;--tree-height:96px;--tree-base:12px"><use href="#fir" width="60" height="100"/></svg>
+  </div>
+  <svg class="hero-bottom" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 112 C180 82 300 142 520 118 C760 92 900 152 1120 116 C1260 92 1360 122 1440 104 L1440 160 L0 160Z" fill="#fdf9f3"/>
   </svg>
   <button class="star-egg" id="starEgg" type="button" aria-label="Получить новогоднее пожелание" aria-haspopup="dialog" aria-controls="starWish">
@@ -514,11 +519,6 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
   <section class="block article-section" id="procurement" aria-labelledby="procurement-title">
     <h2 id="procurement-title">Закупки и развитие ассортимента</h2>
     <p class="lead">Новинки, скидки и импортозамещение</p>
-    <nav class="case-nav" aria-label="Сотрудники в разделе «Закупки»">
-      <a href="#procurement-epifanova"><strong>Епифанова Ольга</strong></a>
-      <a href="#procurement-zaitseva"><strong>Зайцева Виктория</strong></a>
-      <a href="#procurement-rodionova"><strong>Родионова Екатерина</strong></a>
-    </nav>
     <div class="case-department tone-gold">
       <article class="case report-topic" id="procurement-epifanova">
         <h3><strong>Епифанова Ольга</strong><span class="report-author-context">Обновление ассортимента и оптимизация затрат</span></h3>
@@ -547,13 +547,6 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
 
   <section class="block article-section" id="logistics" aria-labelledby="logistics-title">
     <h2 id="logistics-title">Логистика, ВЭД и сертификация</h2>
-    <nav class="case-nav" aria-label="Сотрудники в разделе «Логистика»">
-      <a href="#logistics-antonenko"><strong>Антоненко Алексей</strong></a>
-      <a href="#logistics-kupriyanova"><strong>Куприянова Юлия</strong></a>
-      <a href="#logistics-shimanskaya"><strong>Шиманская Елена</strong></a>
-      <a href="#logistics-tatyanchenko"><strong>Татьянченко Денис</strong></a>
-      <a href="#logistics-shmygin"><strong>Шмыгин Николай</strong></a>
-    </nav>
     <div class="case-department tone-red">
       <article class="case report-topic" id="logistics-antonenko">
         <h3><strong>Антоненко Алексей</strong></h3>
@@ -756,7 +749,6 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
         <p id="thanks-intro">Поблагодарите коллегу или целую команду. Выберите шар, напишите пару слов — и он появится на общей ёлке.</p>
         <button class="btn thanks-open" id="thanks-open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v4h-4zM12 1v2"/><circle cx="12" cy="15" r="8"/><path d="M8 15h8M12 11v8"/></svg>Повесить шар</button>
         <p class="thanks-small">Открытку можно сохранить и отправить.</p>
-        <p class="thanks-preview-notice" id="thanks-preview-notice" hidden>Это предпросмотр: игрушки сохраняются только в вашем браузере и не видны коллегам. Открытку можно скачать и отправить самостоятельно.</p>
         <p class="thanks-live" id="thanks-live" role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -1023,6 +1015,6 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
 </dialog>
 
 <script src="assets/issue6/star-wish.js?v=20261208-personal1" defer></script>
-<script src="assets/issue6/gratitude-tree.js?v=20261207-preview1" defer></script>
+<script src="assets/issue6/gratitude-tree.js?v=20261209-clean1" defer></script>
 </body>
 </html>
