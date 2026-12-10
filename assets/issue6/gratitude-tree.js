@@ -69,8 +69,8 @@
     items.slice(page*positions.length,(page+1)*positions.length).forEach((item,i)=>{
       const button=document.createElement('button');button.type='button';button.className='thanks-ornament'+(item.id===newId?' is-new':'');
       button.style.setProperty('--x',positions[i][0]+'%');button.style.setProperty('--y',positions[i][1]+'%');
-      button.setAttribute('aria-label',`Прочитать благодарность: ${item.recipient}. Отправитель: ${item.sender}`);
-      button.title=`${item.recipient} — от ${item.sender}`;button.dataset.ornamentId=String(item.id);
+      button.setAttribute('aria-label',`Прочитать благодарность: ${item.recipient}. Подпись: ${signature(item)}`);
+      button.title=`${item.recipient} · ${signature(item)}`;button.dataset.ornamentId=String(item.id);
       button.innerHTML=ornamentSVG(item.color,item.pattern,item.shape);button.addEventListener('click',()=>showCard(item));container.append(button);
     });
     const n=items.length,tail=n%100;
@@ -120,7 +120,7 @@
     clearTimeout(previewTimer);
     previewTimer=setTimeout(()=>paintCard($('thanks-card-preview'),{
       ...design(),recipient:form.elements.recipient.value.trim()||'Коллеге или команде',
-      sender:form.elements.sender.value.trim()||'Ваше имя',
+      sender:'Обнимаю, Имя',
       message:form.elements.message.value.trim()||'Здесь появится ваше послание.',
       signature:form.elements.signature.value.trim()
     }),100);
@@ -138,7 +138,7 @@
   }
   function showCard(item) {
     selected=item;
-    $('thanks-read-title').textContent=`Послание от ${item.sender}`;
+    $('thanks-read-title').textContent='Послание';
     const style=['ribbon','night','paper'].includes(item.card_style)?item.card_style:'ribbon';
     document.querySelectorAll('[name="read_card_style"]').forEach(input=>{input.checked=input.value===style;});
     $('thanks-card-to').textContent=item.recipient;$('thanks-card-message').textContent=item.message;
@@ -162,12 +162,13 @@
   form.addEventListener('submit',async event=>{
     event.preventDefault();const status=$('thanks-form-status');status.classList.remove('is-error');status.textContent='';
     if(isFilePreview){previewHelp(status);return;}
-    const recipient=$('thanks-recipient').value.trim(),sender=$('thanks-sender').value.trim(),message=$('thanks-message').value.trim();
-    const missing=!recipient?'thanks-recipient':!sender?'thanks-sender':message.length<3?'thanks-message':null;
-    if(missing){status.textContent=missing==='thanks-message'?'Напишите пару слов благодарности.':missing==='thanks-recipient'?'Напишите, кому адресован шар.':'Напишите ваше имя.';status.classList.add('is-error');$(missing).setAttribute('aria-invalid','true');$(missing).focus();return;}
+    const recipient=$('thanks-recipient').value.trim(),signed=$('thanks-signature').value.trim(),message=$('thanks-message').value.trim();
+    const missing=!recipient?'thanks-recipient':message.length<3?'thanks-message':!signed?'thanks-signature':null;
+    if(missing){status.textContent=missing==='thanks-message'?'Напишите пару слов благодарности.':missing==='thanks-recipient'?'Напишите, кому адресован шар.':'Добавьте подпись к посланию.';status.classList.add('is-error');$(missing).setAttribute('aria-invalid','true');$(missing).focus();return;}
     const submit=$('thanks-submit');if(submit.disabled)return;submit.disabled=true;submit.textContent=isStaticPreview?'Создаём…':'Отправляем…';
     try {
-      const data={request_id:requestId,recipient,sender,message,signature:form.elements.signature.value.trim(),...design()};
+      // Совместимость с действующим API: полная подпись хранится отдельно от старого поля sender.
+      const data={request_id:requestId,recipient,sender:Array.from(signed).slice(0,60).join(''),message,signature:signed,...design()};
       const ornament=isStaticPreview?createPreviewItem(data):(await request(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})).ornament;
       lastWrite=Date.now();items=[...items.filter(x=>x.id!==ornament.id),ornament].sort((a,b)=>a.id-b.id);page=Math.floor(items.findIndex(x=>x.id===ornament.id)/positions.length);render(ornament.id);
       compose.close();form.reset();requestId=newRequestId();$('thanks-message-count').textContent='0 / 280';updatePreview();

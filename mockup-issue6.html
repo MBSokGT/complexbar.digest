@@ -992,13 +992,10 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
         <label class="thanks-choice"><input type="radio" name="pattern" value="plain"><span>Без узора</span></label>
       </div></fieldset>
     </div>
-    <div class="thanks-field-row">
-      <label class="thanks-field"><span>Кому</span><input id="thanks-recipient" name="recipient" maxlength="60" required placeholder="Коллеге или команде" autocomplete="off"></label>
-      <label class="thanks-field"><span>Ваше имя</span><input id="thanks-sender" name="sender" maxlength="60" required placeholder="Как вас подписать" autocomplete="name"></label>
-    </div>
+    <label class="thanks-field"><span>Кому</span><input id="thanks-recipient" name="recipient" maxlength="60" required placeholder="Коллеге или команде" autocomplete="off"></label>
     <label class="thanks-field"><span>За что спасибо</span><textarea id="thanks-message" name="message" maxlength="280" required placeholder="За помощь со сложным проектом, поддержку или хорошее настроение" aria-describedby="thanks-message-count thanks-form-status"></textarea></label>
     <div class="thanks-message-meta"><span>Пара тёплых слов от вас</span><span id="thanks-message-count">0 / 280</span></div>
-    <label class="thanks-field"><span>Подпись на открытке <small>необязательно</small></span><input id="thanks-signature" name="signature" maxlength="100" placeholder="Обнимаю, Имя" aria-describedby="thanks-signature-hint"><small id="thanks-signature-hint">Если оставить пустым, на открытке будет ваше имя.</small></label>
+    <label class="thanks-field"><span>Подпись</span><input id="thanks-signature" name="signature" maxlength="100" required placeholder="Обнимаю, Имя" aria-describedby="thanks-signature-hint"><small id="thanks-signature-hint">Будет видна в послании и на открытке.</small></label>
     <fieldset class="thanks-card-style-picker"><legend>Оформление открытки</legend><div class="thanks-style-choices">
       <label class="thanks-style-choice"><input type="radio" name="card_style" value="ribbon" checked><span><i class="thanks-style-sample thanks-style-ribbon" aria-hidden="true"></i>Новогодняя почта</span></label>
       <label class="thanks-style-choice"><input type="radio" name="card_style" value="night"><span><i class="thanks-style-sample thanks-style-night" aria-hidden="true"></i>Снежный вечер</span></label>
@@ -1009,12 +1006,12 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
     <div class="thanks-form-footer">
     <p class="thanks-form-status" id="thanks-form-status" role="status" aria-live="polite"></p>
     <button class="btn" type="submit" id="thanks-submit">Отправить</button>
-    <p class="thanks-consent">Сообщение и ваше имя будут видны коллегам на общей ёлке.</p>
+    <p class="thanks-consent">Послание и подпись будут видны коллегам на общей ёлке.</p>
     </div>
   </form>
 </dialog>
 <dialog class="thanks-dialog" id="thanks-read" aria-labelledby="thanks-read-title">
-  <div class="thanks-dialog-head"><h3 id="thanks-read-title">Спасибо от коллеги</h3><button class="thanks-close" type="button" data-close-dialog aria-label="Закрыть">×</button></div>
+  <div class="thanks-dialog-head"><h3 id="thanks-read-title">Послание</h3><button class="thanks-close" type="button" data-close-dialog aria-label="Закрыть">×</button></div>
   <fieldset class="thanks-read-styles" id="thanks-read-styles"><legend>Оформление открытки</legend><div class="thanks-choices">
     <label class="thanks-choice"><input type="radio" name="read_card_style" value="ribbon"><span>Новогодняя почта</span></label>
     <label class="thanks-choice"><input type="radio" name="read_card_style" value="night"><span>Снежный вечер</span></label>
@@ -1036,6 +1033,6 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
 <script src="assets/issue6/photo-viewer.js?v=20261209-photos1" defer></script>
 <script src="assets/issue6/reading-tools.js?v=20261210-labels1" defer></script>
 <script src="assets/issue6/reading-motion.js?v=20261210-motion2" defer></script>
-<script src="assets/issue6/gratitude-tree.js?v=20261209-clean1" defer></script>
+<script src="assets/issue6/gratitude-tree.js?v=20261210-signature1" defer></script>
 </body>
 </html>
