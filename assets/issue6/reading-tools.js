@@ -118,7 +118,7 @@
   function renderResults(){
     results.replaceChildren();searchClear.hidden=!input.value;
     const words=tokens();
-    if(!words.length){status.textContent=input.value.trim()?'Введите хотя бы 2 символа':'Например: Шмыгин, Steelite, Китана';return;}
+    if(!words.length){status.textContent=input.value.trim()?'Введите хотя бы 2 символа':'';return;}
     const phrase=fold(input.value);
     const found=entries.filter(entry=>language.hasAll(entry.searchIndex,words)).map(entry=>({entry,score:(fold(entry.title).includes(phrase)?20:0)+language.count(entry.titleIndex,words)*5+language.count(entry.contextIndex,words)*2})).sort((a,b)=>b.score-a.score||a.entry.order-b.entry.order);
     status.textContent=found.length?'Найдено: '+found.length:'Ничего не найдено. Попробуйте другое имя или название.';
