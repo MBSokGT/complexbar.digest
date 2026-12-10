@@ -378,8 +378,8 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
       <a class="door" href="#logistics"><span class="door-number" aria-hidden="true">03</span><span class="door-title">Логистика</span><span class="door-arrow" aria-hidden="true">↓</span></a>
       <a class="door" href="#training"><span class="door-number" aria-hidden="true">04</span><span class="door-title">Обучение и развитие</span><span class="door-arrow" aria-hidden="true">↓</span></a>
       <a class="door" href="#restaurants"><span class="door-number" aria-hidden="true">05</span><span class="door-title">Рестораны</span><span class="door-arrow" aria-hidden="true">↓</span></a>
-      <a class="door" href="#reflection"><span class="door-number" aria-hidden="true">06</span><span class="door-title">Новогодняя рефлексия</span><span class="door-arrow" aria-hidden="true">↓</span></a>
-      <a class="door" href="#wish"><span class="door-number" aria-hidden="true">07</span><span class="door-title">Ёлка благодарностей</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+      <a class="door" href="#wish"><span class="door-number" aria-hidden="true">06</span><span class="door-title">Ёлка благодарностей</span><span class="door-arrow" aria-hidden="true">↓</span></a>
+      <a class="door" href="#reflection"><span class="door-number" aria-hidden="true">07</span><span class="door-title">Новогодняя рефлексия</span><span class="door-arrow" aria-hidden="true">↓</span></a>
     </nav>
   </section>
 
@@ -755,20 +755,6 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
 
 
   <div class="divider reveal" aria-hidden="true"><svg viewBox="0 0 360 40"><path d="M20 20H340"/><path d="M60 20l-7-10M60 20l7-10M60 20l-7 10M60 20l7 10M110 20l-7-10M110 20l7-10M110 20l-7 10M110 20l7 10M250 20l-7-10M250 20l7-10M250 20l-7 10M250 20l7 10M300 20l-7-10M300 20l7-10M300 20l-7 10M300 20l7 10"/><circle class="berry" cx="172" cy="21" r="4"/><circle class="berry" cx="182" cy="16" r="4"/><circle class="berry" cx="190" cy="22" r="4"/><path d="M165 24l-10 6M197 25l10 6"/></svg></div>
-  <section class="block article-section" id="reflection" aria-labelledby="reflection-title">
-    <h2 id="reflection-title">Новогодняя рефлексия</h2>
-    <div class="reflection-layout">
-      <form class="reflection-form" aria-label="Личные желания на новый год">
-        <h3>Чего мне хочется в новом году</h3>
-        <label class="reflection-field" for="reflection-place"><span>Куда съездить</span><textarea id="reflection-place" data-reflection="place" rows="3" maxlength="180" placeholder="Город, страна или место, о котором давно мечтаете"></textarea></label>
-        <label class="reflection-field" for="reflection-experience"><span>Что попробовать</span><textarea id="reflection-experience" data-reflection="experience" rows="3" maxlength="180" placeholder="Новое занятие, маленькое приключение или давняя идея"></textarea></label>
-        <label class="reflection-field" for="reflection-joy"><span>Чему порадоваться</span><textarea id="reflection-joy" data-reflection="joy" rows="3" maxlength="180" placeholder="Для каких приятных вещей хочется оставить больше места"></textarea></label>
-        <button class="btn gold reflection-save" id="reflectionSave" type="button" disabled>Сохранить карточку</button>
-        <p class="reflection-status" id="reflectionStatus" role="status" aria-live="polite"></p>
-      </form>
-      <div class="reflection-preview"><canvas id="reflectionPreview" width="1086" height="1448" role="img" aria-label="Новогодняя карточка с вашими личными желаниями">Ваши желания появятся на новогодней карточке. Заполните поля и сохраните её себе.</canvas></div>
-    </div>
-  </section>
   <section class="block reveal" id="wish">
     <h2>Ёлка благодарностей</h2>
     <div id="gratitude-tree" class="thanks-layout">
@@ -796,6 +782,20 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
       </div>
     </div>
   </section>
+  <section class="block article-section" id="reflection" aria-labelledby="reflection-title">
+    <h2 id="reflection-title">Новогодняя рефлексия</h2>
+    <div class="reflection-layout">
+      <form class="reflection-form" aria-label="Личные желания на новый год">
+        <h3>Чего мне хочется в новом году</h3>
+        <label class="reflection-field" for="reflection-place"><span>Куда съездить</span><textarea id="reflection-place" data-reflection="place" rows="3" maxlength="180" placeholder="Город, страна или место, о котором давно мечтаете"></textarea></label>
+        <label class="reflection-field" for="reflection-experience"><span>Что попробовать</span><textarea id="reflection-experience" data-reflection="experience" rows="3" maxlength="180" placeholder="Новое занятие, маленькое приключение или давняя идея"></textarea></label>
+        <label class="reflection-field" for="reflection-joy"><span>Чему порадоваться</span><textarea id="reflection-joy" data-reflection="joy" rows="3" maxlength="180" placeholder="Для каких приятных вещей хочется оставить больше места"></textarea></label>
+        <button class="btn gold reflection-save" id="reflectionSave" type="button" disabled>Сохранить карточку</button>
+        <p class="reflection-status" id="reflectionStatus" role="status" aria-live="polite"></p>
+      </form>
+      <div class="reflection-preview"><canvas id="reflectionPreview" width="1086" height="1448" role="img" aria-label="Новогодняя карточка с вашими личными желаниями">Ваши желания появятся на новогодней карточке. Заполните поля и сохраните её себе.</canvas></div>
+    </div>
+  </section>
 
 </div>
 </main>
@@ -804,7 +804,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
   <canvas id="fw" aria-hidden="true"></canvas>
   <h2>Спасибо <span>за год</span></h2>
   <p>С наступающим Новым годом!</p>
-  <p class="star-hint">Вы нашли своё новогоднее пожелание? Если нет, <a href="#top">загляните ещё раз в начало</a> в поисках горящей звезды.</p>
+  <p class="star-hint">Вы нашли своё новогоднее пожелание?<br>Если нет, <a href="#top">загляните ещё раз в начало</a> в поисках горящей звезды.</p>
 </section>
 <footer>© 2026 ComplexBar. Выпуск 6.</footer>
 
