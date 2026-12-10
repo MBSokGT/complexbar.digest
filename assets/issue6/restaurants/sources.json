@@ -120,6 +120,24 @@
       "source_filename": "d5d3e865-e709-4066-9609-57af04e89561.jpg",
       "source": "Материалы Ярославского филиала для выпуска 6",
       "added_on": "2026-12-10"
+    },
+    {
+      "file": "sula-scalloped-plate.webp",
+      "source_page": "https://yandex.ru/maps/org/sula/145864525059/gallery/?photos%5Bbusiness%5D=145864525059&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A20706988_2a000001a22893ed6b942a8339f1568fd735",
+      "source_image": "https://avatars.mds.yandex.net/get-altay/20706988/2a000001a22893ed6b942a8339f1568fd735/XXXL",
+      "author": "Светлана Г.",
+      "photo_date": "Ноябрь 2026",
+      "added_on": "2026-12-10",
+      "note": "Фотография из галереи ресторана по адресу ул. 1 Мая, 15, Кострома. Точная коллекция посуды по отгрузкам не подтверждена."
+    },
+    {
+      "file": "sula-serving-pan.webp",
+      "source_page": "https://yandex.ru/maps/org/sula/145864525059/gallery/?photos%5Bbusiness%5D=145864525059&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A22243000_2a000001a22893c8f60c8f591e3ee2f1b112",
+      "source_image": "https://avatars.mds.yandex.net/get-altay/22243000/2a000001a22893c8f60c8f591e3ee2f1b112/XXXL",
+      "author": "Светлана Г.",
+      "photo_date": "Ноябрь 2026",
+      "added_on": "2026-12-10",
+      "note": "Фотография из галереи ресторана по адресу ул. 1 Мая, 15, Кострома. Точная коллекция посуды по отгрузкам не подтверждена."
     }
   ],
   "gusi_verification": {
@@ -137,6 +155,8 @@
     "opening_source": "https://openkitchen.eda.yandex/article/news/launches/v-kostrome-otkrylsya-restoran-povolzhskoy-kuhni-sula",
     "address": "Кострома, ул. 1 Мая, 15",
     "company_case": "mockup-issue6.html#case-sula-russkaya-reka",
-    "photo_note": "Фото прислано командой; интерьер сверен с фотографией пресс-службы ресторана в публикации об открытии."
+    "photo_note": "Фото прислано командой; интерьер сверен с фотографией пресс-службы ресторана в публикации об открытии.",
+    "gallery": "https://yandex.ru/maps/org/sula/145864525059/gallery/",
+    "tableware_note": "Связь проекта с Комплекс-Бар подтверждена кейсом Ярославского филиала; точные артикулы посуды на новых фото не установлены."
   }
 }
