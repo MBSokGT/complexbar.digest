@@ -277,7 +277,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
   .panel a{transform:none}
 }
 </style>
-<link rel="stylesheet" href="assets/issue6/gratitude-tree.css?v=20261209-clean1">
+<link rel="stylesheet" href="assets/issue6/gratitude-tree.css?v=20261210-edit1">
 <link rel="stylesheet" href="assets/issue6/star-wish.css?v=20261207-star3">
 <link rel="stylesheet" href="assets/issue6/photo-viewer.css?v=20261209-photos1">
 <link rel="stylesheet" href="assets/issue6/reading-tools.css?v=20261210-labels1">
@@ -752,10 +752,10 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
         <p class="thanks-hint" id="thanks-hint">Нажмите на шар, чтобы прочитать послание.</p>
       </div>
       <div class="thanks-copy">
-        <h3>Кто сделал ваш рабочий год лучше?</h3>
-        <p id="thanks-intro">Поблагодарите коллегу или целую команду. Выберите шар, напишите пару слов — и он появится на общей ёлке.</p>
+        <h3>Кому хочется сказать спасибо?</h3>
+        <p id="thanks-intro">Напишите послание коллеге, команде или просто близкому человеку. Выберите шар, напишите пару слов — и он появится на общей ёлке.</p>
         <button class="btn thanks-open" id="thanks-open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v4h-4zM12 1v2"/><circle cx="12" cy="15" r="8"/><path d="M8 15h8M12 11v8"/></svg>Повесить шар</button>
-        <p class="thanks-small">Открытку можно сохранить и отправить.</p>
+        <p class="thanks-small">Открытку можно сохранить и отправить коллеге, команде или просто близкому человеку.</p>
         <p class="thanks-live" id="thanks-live" role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -999,7 +999,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
         <label class="thanks-choice"><input type="radio" name="pattern" value="plain"><span>Без узора</span></label>
       </div></fieldset>
     </div>
-    <label class="thanks-field"><span>Кому</span><input id="thanks-recipient" name="recipient" maxlength="60" required placeholder="Коллеге или команде" autocomplete="off"></label>
+    <label class="thanks-field"><span>Кому</span><input id="thanks-recipient" name="recipient" maxlength="60" required placeholder="Коллеге, команде или просто близкому человеку" autocomplete="off"></label>
     <label class="thanks-field"><span>За что спасибо</span><textarea id="thanks-message" name="message" maxlength="280" required placeholder="За помощь со сложным проектом, поддержку или хорошее настроение" aria-describedby="thanks-message-count thanks-form-status"></textarea></label>
     <div class="thanks-message-meta"><span>Пара тёплых слов от вас</span><span id="thanks-message-count">0 / 280</span></div>
     <label class="thanks-field"><span>Подпись</span><input id="thanks-signature" name="signature" maxlength="100" required placeholder="Обнимаю, Имя" aria-describedby="thanks-signature-hint"><small id="thanks-signature-hint">Будет видна в послании и на открытке.</small></label>
@@ -1032,7 +1032,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
     <p class="thanks-card-from" id="thanks-card-from"></p>
     </div>
   </div>
-  <div class="thanks-card-actions"><button class="btn" type="button" id="thanks-save">Сохранить открытку</button><button class="btn thanks-secondary" type="button" id="thanks-another">Повесить свой шар</button></div>
+  <div class="thanks-card-actions"><button class="btn thanks-secondary thanks-edit" type="button" id="thanks-edit" hidden>Назад к редактированию</button><button class="btn" type="button" id="thanks-save">Сохранить открытку</button><button class="btn thanks-secondary" type="button" id="thanks-another">Повесить ещё один шар</button></div>
   <p class="thanks-download-status" id="thanks-download-status" role="status" aria-live="polite"></p>
 </dialog>
 
@@ -1040,6 +1040,6 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
 <script src="assets/issue6/photo-viewer.js?v=20261209-photos1" defer></script>
 <script src="assets/issue6/reading-tools.js?v=20261210-labels1" defer></script>
 <script src="assets/issue6/reading-motion.js?v=20261210-motion2" defer></script>
-<script src="assets/issue6/gratitude-tree.js?v=20261210-signature1" defer></script>
+<script src="assets/issue6/gratitude-tree.js?v=20261210-edit1" defer></script>
 </body>
 </html>

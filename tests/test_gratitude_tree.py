@@ -37,6 +37,24 @@ class StorageTests(unittest.TestCase):
         self.assertEqual(self.store.add(item), first)
         self.assertEqual(len(self.store.list()), 1)
 
+    def test_owner_can_correct_same_ornament_without_duplicate(self):
+        item = payload(signature='Обнимаю, Маша')
+        first = self.store.add(item)
+        edited = self.store.update(first['id'], {**item, 'message': 'Спасибо за поддержку!', 'card_style': 'night'})
+        self.assertEqual((edited['id'], edited['created_at']), (first['id'], first['created_at']))
+        self.assertEqual(edited['message'], 'Спасибо за поддержку!')
+        self.assertEqual(edited['card_style'], 'night')
+        self.assertEqual(Store(self.path).list(), [edited])
+        self.assertNotIn('request_id', edited)
+
+    def test_edit_requires_owner_key_and_passes_moderation(self):
+        item = payload()
+        first = self.store.add(item)
+        self.assertIsNone(self.store.update(first['id'], payload()))
+        with self.assertRaises(Rejected):
+            self.store.update(first['id'], {**item, 'message': 'Ты идиот'})
+        self.assertEqual(self.store.list(), [first])
+
     def test_moderation_and_obfuscation(self):
         for message in ['Ты идиот', 'ты д е б и л', 'это хyй', 'fuck you']:
             with self.subTest(message=message), self.assertRaises(Rejected):
@@ -129,8 +147,8 @@ class HTTPTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.server.shutdown(); cls.server.server_close(); cls.thread.join(); cls.folder.cleanup()
 
-    def request(self, path, data=None, headers=None):
-        req = urllib.request.Request(self.base+path, data=data, headers=headers or {})
+    def request(self, path, data=None, headers=None, method=None):
+        req = urllib.request.Request(self.base+path, data=data, headers=headers or {}, method=method)
         try:
             with urllib.request.urlopen(req) as response:
                 return response.status, response.read()
@@ -153,6 +171,22 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(self.request('/api/gratitude-tree/ornaments', b'{}', {'Content-Type':'application/json','Origin':'https://example.com'})[0], 403)
         self.assertEqual(self.request('/api/gratitude-tree/ornaments', b'not-json', {'Content-Type':'application/json'})[0], 400)
         self.assertEqual(self.request('/api/gratitude-tree/ornaments', b'{}', {'Content-Type':'text/plain'})[0], 415)
+
+    def test_edit_endpoint_preserves_identity_and_rejects_other_clients(self):
+        item = payload()
+        headers = {'Content-Type': 'application/json', 'Origin': self.base}
+        _, content = self.request('/api/gratitude-tree/ornaments', json.dumps(item).encode(), headers)
+        first = json.loads(content)['ornament']
+        path = '/api/gratitude-tree/ornaments/' + str(first['id'])
+        changed = {**item, 'message': 'Спасибо за заботу!'}
+        self.assertEqual(self.request(path, json.dumps(changed).encode(), {**headers, 'Origin': 'https://example.com'}, 'PUT')[0], 403)
+        self.assertEqual(self.request(path, json.dumps(payload()).encode(), headers, 'PUT')[0], 404)
+        status, content = self.request(path, json.dumps(changed).encode(), headers, 'PUT')
+        edited = json.loads(content)['ornament']
+        self.assertEqual(status, 200)
+        self.assertEqual(edited['message'], changed['message'])
+        self.assertEqual(edited['id'], first['id'])
+        self.assertNotIn('request_id', edited)
 
     def test_private_files_are_never_static_downloads(self):
         for path in ['/gratitude_server.py', '/.git/config', '/.digest-data/gratitude-tree.sqlite3', '/assets/issue6/sales/sources.json']:

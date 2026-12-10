@@ -100,7 +100,8 @@ class Store:
             row = db.execute('SELECT * FROM ornaments WHERE request_id = ?', (request_id,)).fetchone()
             return self.public(row) if row else None
 
-    def add(self, data):
+    @staticmethod
+    def validated(data):
         if not isinstance(data, dict):
             raise Rejected('Не удалось прочитать сообщение. Попробуйте ещё раз.')
         key = data.get('request_id', '')
@@ -119,6 +120,10 @@ class Store:
         shape = data.get('shape', 'round')
         if not isinstance(shape, str) or shape not in SHAPES:
             raise Rejected('Выберите форму игрушки.')
+        return key, recipient, sender, message, color, pattern, shape, signature, card_style
+
+    def add(self, data):
+        key, recipient, sender, message, color, pattern, shape, signature, card_style = self.validated(data)
         now = datetime.now(timezone.utc).isoformat()
         with self.connect() as db:
             db.execute('INSERT OR IGNORE INTO ornaments '
@@ -126,6 +131,19 @@ class Store:
                        'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
                        (key, recipient, sender, message, color, pattern, shape, signature, card_style, now))
             row = db.execute('SELECT * FROM ornaments WHERE request_id = ?', (key,)).fetchone()
+            return self.public(row)
+
+    def update(self, ornament_id, data):
+        key, recipient, sender, message, color, pattern, shape, signature, card_style = self.validated(data)
+        with self.connect() as db:
+            changed = db.execute('UPDATE ornaments SET recipient = ?, sender = ?, message = ?, '
+                                 'color = ?, pattern = ?, shape = ?, signature = ?, card_style = ? '
+                                 'WHERE id = ? AND request_id = ?',
+                                 (recipient, sender, message, color, pattern, shape, signature,
+                                  card_style, ornament_id, key))
+            if not changed.rowcount:
+                return None
+            row = db.execute('SELECT * FROM ornaments WHERE id = ?', (ornament_id,)).fetchone()
             return self.public(row)
 
 
@@ -159,6 +177,15 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         if urlsplit(self.path).path != API + '/ornaments':
             return self.json_response(404, {'error': 'Страница не найдена.'})
+        return self.save_ornament()
+
+    def do_PUT(self):
+        match = re.fullmatch(re.escape(API) + r'/ornaments/([1-9][0-9]*)', urlsplit(self.path).path)
+        if not match:
+            return self.json_response(404, {'error': 'Страница не найдена.'})
+        return self.save_ornament(int(match.group(1)))
+
+    def save_ornament(self, ornament_id=None):
         # Accept only same-origin JSON; a third-party form cannot publish messages.
         origin = self.headers.get('Origin')
         if origin and urlsplit(origin).netloc != self.headers.get('Host'):
@@ -172,7 +199,7 @@ class Handler(SimpleHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             # Retrying the same draft is safe even if the previous response was lost.
             key = data.get('request_id') if isinstance(data, dict) else None
-            previous = self.store.get_request(key) if isinstance(key, str) else None
+            previous = self.store.get_request(key) if ornament_id is None and isinstance(key, str) else None
             if previous:
                 return self.json_response(200, {'ornament': previous})
             with self.server.rate_lock:
@@ -181,10 +208,11 @@ class Handler(SimpleHTTPRequestHandler):
                 hits = [t for t in self.server.rate_hits.get(ip, []) if now - t < 60]
                 if len(hits) >= 120:
                     return self.json_response(429, {'error': 'Слишком много сообщений подряд. Подождите минуту.'})
-                # Count successful publications only; spelling corrections are unrestricted.
-                ornament = self.store.add(data)
+                ornament = self.store.add(data) if ornament_id is None else self.store.update(ornament_id, data)
+                if ornament is None:
+                    return self.json_response(404, {'error': 'Не удалось найти ваше послание для редактирования.'})
                 self.server.rate_hits[ip] = hits + [now]
-            return self.json_response(201, {'ornament': ornament})
+            return self.json_response(201 if ornament_id is None else 200, {'ornament': ornament})
         except (ValueError, UnicodeDecodeError) as error:
             message = str(error) if isinstance(error, Rejected) else 'Не удалось прочитать сообщение.'
             return self.json_response(400, {'error': message})

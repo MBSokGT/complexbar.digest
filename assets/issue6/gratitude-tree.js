@@ -6,6 +6,7 @@
   const isFilePreview = location.protocol === 'file:';
   const isStaticPreview = location.hostname.endsWith('.github.io') || new URLSearchParams(location.search).get('mode')==='preview';
   const previewStorageKey = 'complexbar-issue6-preview:'+location.pathname.replace(/[^/]+$/, '');
+  const ownershipStorageKey = 'complexbar-issue6-own:'+location.pathname.replace(/[^/]+$/, '')+(isStaticPreview?':preview':':shared');
   const previewURL = 'http://127.0.0.1:59644/mockup-issue6.html#wish';
   const cardBackgrounds = {
     ribbon:'assets/issue6/postcards/new-year-parcel.webp',
@@ -27,10 +28,21 @@
   $('thanks-submit').textContent=submitLabel;
   if(isStaticPreview){
     $('thanks-compose-title').textContent='Ваша открытка';
-    $('thanks-intro').textContent='Выберите игрушку, напишите послание и сохраните открытку, чтобы отправить её коллеге.';
+    $('thanks-intro').textContent='Выберите игрушку, напишите послание и сохраните открытку, чтобы отправить её коллеге, команде или просто близкому человеку.';
     document.querySelector('.thanks-consent').textContent='Послание сохранится только в этом браузере.';
   }
   let requestId = newRequestId();
+  let editingId = null, ownRequests = {};
+  try {const saved=JSON.parse(localStorage.getItem(ownershipStorageKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))ownRequests=saved;}catch{}
+  function rememberOwner(id,key) {
+    ownRequests[id]=key;
+    try {localStorage.setItem(ownershipStorageKey,JSON.stringify(ownRequests));}catch{}
+  }
+  function ownKey(item) {
+    const key=ownRequests[item.id]||(isStaticPreview?item.request_id:null);
+    return typeof key==='string'&&/^[a-zA-Z0-9-]{20,80}$/.test(key)?key:null;
+  }
+  function currentSubmitLabel() {return editingId===null?submitLabel:'Сохранить изменения';}
   let previewTimer;
   const cardVersions = new WeakMap();
   function newRequestId() { return globalThis.crypto?.randomUUID?.() || `thanks-${Date.now()}-${Math.random().toString(36).slice(2,14)}`; }
@@ -62,6 +74,14 @@
       localStorage.setItem(previewStorageKey,JSON.stringify([...saved,ornament]));
       return ornament;
     }catch{throw new Error('Не удалось сохранить открытку в этом браузере. Текст остался в форме.');}
+  }
+  function updatePreviewItem(id,data) {
+    try {
+      const saved=readPreviewItems(),index=saved.findIndex(item=>item.id===id&&item.request_id===data.request_id);
+      if(index<0)throw new Error();
+      const ornament={...saved[index],...data};saved[index]=ornament;
+      localStorage.setItem(previewStorageKey,JSON.stringify(saved));return ornament;
+    }catch{throw new Error('Не удалось сохранить изменения. Текст остался в форме.');}
   }
   function render(newId) {
     const totalPages=Math.max(1,Math.ceil(items.length/positions.length));page=Math.max(0,Math.min(page,totalPages-1));
@@ -119,7 +139,7 @@
   function updateCardPreview() {
     clearTimeout(previewTimer);
     previewTimer=setTimeout(()=>paintCard($('thanks-card-preview'),{
-      ...design(),recipient:form.elements.recipient.value.trim()||'Коллеге или команде',
+      ...design(),recipient:form.elements.recipient.value.trim()||'Коллеге, команде или просто близкому человеку',
       sender:'Обнимаю, Имя',
       message:form.elements.message.value.trim()||'Здесь появится ваше послание.',
       signature:form.elements.signature.value.trim()
@@ -136,6 +156,28 @@
     if(!compose.open)compose.showModal();updatePreview();
     if(isFilePreview)previewHelp($('thanks-form-status'));
   }
+  function startAnother() {
+    editingId=null;requestId=newRequestId();form.reset();
+    $('thanks-compose-title').textContent=isStaticPreview?'Ваша открытка':'Ваше спасибо';
+    $('thanks-submit').textContent=submitLabel;$('thanks-form-status').textContent='';
+    $('thanks-message-count').textContent='0 / 280';
+    form.querySelectorAll('[aria-invalid]').forEach(field=>field.removeAttribute('aria-invalid'));
+    openCompose();
+  }
+  function editSelected() {
+    if(!selected)return;
+    const key=ownKey(selected);if(!key)return;
+    editingId=selected.id;requestId=key;
+    for(const field of ['recipient','message','color','pattern','shape','card_style']) {
+      const fallback={shape:'round',card_style:'ribbon'};
+      form.elements[field].value=selected[field]||fallback[field]||'';
+    }
+    form.elements.signature.value=signature(selected);
+    $('thanks-compose-title').textContent='Исправить послание';
+    $('thanks-submit').textContent=currentSubmitLabel();$('thanks-form-status').textContent='';
+    $('thanks-message-count').textContent=`${form.elements.message.value.length} / 280`;
+    openCompose();
+  }
   function showCard(item) {
     selected=item;
     $('thanks-read-title').textContent='Послание';
@@ -143,6 +185,7 @@
     document.querySelectorAll('[name="read_card_style"]').forEach(input=>{input.checked=input.value===style;});
     $('thanks-card-to').textContent=item.recipient;$('thanks-card-message').textContent=item.message;
     $('thanks-card-from').textContent=signature(item);$('thanks-download-status').textContent='';
+    $('thanks-edit').hidden=!ownKey(item);
     paintCard($('thanks-card-art'),item);
     if(!read.open)read.showModal();
   }
@@ -153,7 +196,9 @@
     dialog.querySelector('[data-close-dialog]').addEventListener('click',()=>dialog.close());
     dialog.addEventListener('click',event=>{const b=dialog.getBoundingClientRect();if(event.target===dialog&&(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom))dialog.close();});
   });
-  $('thanks-open').addEventListener('click',openCompose);$('thanks-another').addEventListener('click',openCompose);
+  $('thanks-open').addEventListener('click',openCompose);
+  $('thanks-another').addEventListener('click',startAnother);
+  $('thanks-edit').addEventListener('click',editSelected);
   $('thanks-page-prev').addEventListener('click',()=>{page--;if(page<0)page=Math.ceil(items.length/positions.length)-1;render();});
   $('thanks-page-next').addEventListener('click',()=>{page=(page+1)%Math.ceil(items.length/positions.length);render();});
   form.addEventListener('change',updatePreview);
@@ -165,16 +210,19 @@
     const recipient=$('thanks-recipient').value.trim(),signed=$('thanks-signature').value.trim(),message=$('thanks-message').value.trim();
     const missing=!recipient?'thanks-recipient':message.length<3?'thanks-message':!signed?'thanks-signature':null;
     if(missing){status.textContent=missing==='thanks-message'?'Напишите пару слов благодарности.':missing==='thanks-recipient'?'Напишите, кому адресован шар.':'Добавьте подпись к посланию.';status.classList.add('is-error');$(missing).setAttribute('aria-invalid','true');$(missing).focus();return;}
-    const submit=$('thanks-submit');if(submit.disabled)return;submit.disabled=true;submit.textContent=isStaticPreview?'Создаём…':'Отправляем…';
+    const submit=$('thanks-submit');if(submit.disabled)return;submit.disabled=true;submit.textContent=editingId!==null?'Сохраняем…':isStaticPreview?'Создаём…':'Отправляем…';
     try {
       // Совместимость с действующим API: полная подпись хранится отдельно от старого поля sender.
       const data={request_id:requestId,recipient,sender:Array.from(signed).slice(0,60).join(''),message,signature:signed,...design()};
-      const ornament=isStaticPreview?createPreviewItem(data):(await request(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})).ornament;
+      const wasEditing=editingId!==null;
+      const ornament=isStaticPreview?(wasEditing?updatePreviewItem(editingId,data):createPreviewItem(data)):(await request(wasEditing?`${API}/${editingId}`:API,{method:wasEditing?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})).ornament;
+      rememberOwner(ornament.id,data.request_id);
       lastWrite=Date.now();items=[...items.filter(x=>x.id!==ornament.id),ornament].sort((a,b)=>a.id-b.id);page=Math.floor(items.findIndex(x=>x.id===ornament.id)/positions.length);render(ornament.id);
-      compose.close();form.reset();requestId=newRequestId();$('thanks-message-count').textContent='0 / 280';updatePreview();
-      live(isStaticPreview?'Открытка готова. Шар сохранён только в этом браузере.':'Готово! Ваш шар на ёлке.');showCard(ornament);
+      compose.close();form.reset();editingId=null;requestId=newRequestId();$('thanks-message-count').textContent='0 / 280';updatePreview();
+      $('thanks-compose-title').textContent=isStaticPreview?'Ваша открытка':'Ваше спасибо';
+      live(wasEditing?'Изменения сохранены.':isStaticPreview?'Открытка готова. Шар сохранён только в этом браузере.':'Готово! Ваш шар на ёлке.');showCard(ornament);
     } catch(error){status.textContent=error.message;status.classList.add('is-error');}
-    finally{submit.disabled=false;submit.textContent=submitLabel;}
+    finally{submit.disabled=false;submit.textContent=currentSubmitLabel();}
   });
   // PNG export is rendered locally. The message is never sent to an image service.
   function wrap(ctx,text,width) {
