@@ -189,8 +189,12 @@ h2::after{content:'';display:block;width:48px;height:3px;margin-top:var(--s12);b
 .case-media .venue-photos img{position:static;object-fit:cover}
 .case-media .venue-gallery-bar{gap:var(--s4);padding:var(--s8) 0 0;border:0}
 .case.with-gallery>.bd{padding:var(--s24)}
+#sales-development{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s24)}
+#sales-development .case-department-title,#sales-development .case:last-child{grid-column:1/-1}
+#sales-development .case-department-title,#sales-development .case{margin-bottom:0}
 @media (max-width:820px){
   .case-media{float:none;width:auto;margin:var(--s16) var(--s16) 0}
+  #sales-development{grid-template-columns:minmax(0,1fr);gap:var(--s16)}
 }
 @media (max-width:540px){.case-department-title{font-size:20px;line-height:28px}.case-department .bd h4{font-size:18px;line-height:28px}}
 
@@ -277,7 +281,6 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
 <link rel="stylesheet" href="assets/issue6/star-wish.css?v=20261207-star3">
 <link rel="stylesheet" href="assets/issue6/photo-viewer.css?v=20261209-photos1">
 <link rel="stylesheet" href="assets/issue6/reading-tools.css?v=20261209-reading1">
-<link rel="stylesheet" href="assets/issue6/case-chapters.css?v=20261210-chapters1">
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержимому</a>
@@ -802,21 +805,13 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
     controls.innerHTML = '<button type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button><span class="venue-counter">1 / ' + count + '</span><button type="button" aria-label="Следующее фото"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg></button>';
     gallery.querySelector('.venue-gallery-bar').append(controls);
     const counter = controls.querySelector('.venue-counter');
-    let selected = 0;
-    const index = () => track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : selected;
-    const show = n => {
-      selected = (n + count) % count;
-      track.scrollTo({left: selected * track.clientWidth, behavior: reduce ? 'instant' : 'smooth'});
-      counter.textContent = (selected + 1) + ' / ' + count;
-    };
-    new ResizeObserver(() => {
-      if (track.clientWidth) track.scrollTo({left:selected * track.clientWidth, behavior:'instant'});
-    }).observe(track);
+    const index = () => Math.round(track.scrollLeft / track.clientWidth);
+    const show = n => track.scrollTo({left: ((n + count) % count) * track.clientWidth, behavior: reduce ? 'instant' : 'smooth'});
     controls.querySelectorAll('button').forEach((button, i) => {
       button.setAttribute('aria-controls', track.id);
       button.addEventListener('click', () => show(index() + (i ? 1 : -1)));
     });
-    track.addEventListener('scroll', () => { if (!track.clientWidth) return; selected = index(); counter.textContent = (selected + 1) + ' / ' + count; }, {passive:true});
+    track.addEventListener('scroll', () => { counter.textContent = (index() + 1) + ' / ' + count; }, {passive:true});
     track.addEventListener('keydown', event => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
@@ -1039,8 +1034,8 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
 
 <script src="assets/issue6/star-wish.js?v=20261208-personal1" defer></script>
 <script src="assets/issue6/photo-viewer.js?v=20261209-photos1" defer></script>
-<script src="assets/issue6/case-chapters.js?v=20261210-chapters1" defer></script>
-<script src="assets/issue6/reading-tools.js?v=20261210-chapters1" defer></script>
+<script src="assets/issue6/reading-tools.js?v=20261210-motion2" defer></script>
+<script src="assets/issue6/reading-motion.js?v=20261210-motion2" defer></script>
 <script src="assets/issue6/gratitude-tree.js?v=20261209-clean1" defer></script>
 </body>
 </html>
