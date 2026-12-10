@@ -114,6 +114,12 @@
       "author": "Katerina",
       "published": "Октябрь 2026",
       "tableware_identification": "Совпадение не подтверждено: видны зубцы и часть ручки вилки, но нет маркировки и полного силуэта. Тарелка с десертом отсутствует среди позиций этого клиента в отчёте."
+    },
+    {
+      "file": "../sales/yaroslavl-7.webp",
+      "source_filename": "d5d3e865-e709-4066-9609-57af04e89561.jpg",
+      "source": "Материалы Ярославского филиала для выпуска 6",
+      "added_on": "2026-12-10"
     }
   ],
   "gusi_verification": {
@@ -125,5 +131,12 @@
       "sheet": "TDSheet",
       "range": "E13539:J13539"
     }
+  },
+  "sula_verification": {
+    "checked_on": "2026-12-10",
+    "opening_source": "https://openkitchen.eda.yandex/article/news/launches/v-kostrome-otkrylsya-restoran-povolzhskoy-kuhni-sula",
+    "address": "Кострома, ул. 1 Мая, 15",
+    "company_case": "mockup-issue6.html#case-sula-russkaya-reka",
+    "photo_note": "Фото прислано командой; интерьер сверен с фотографией пресс-службы ресторана в публикации об открытии."
   }
 }
