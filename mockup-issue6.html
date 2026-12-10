@@ -25,7 +25,7 @@
   --ring:var(--red);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:var(--s96)}
+html{scroll-behavior:smooth;scroll-padding-top:var(--s96);overflow-x:hidden;overflow-x:clip}
 body{font-family:'Montserrat',system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:24px;font-weight:400}
 h1,h2,h3{text-wrap:balance;font-weight:700}
 p{text-wrap:pretty}
@@ -60,8 +60,8 @@ a{color:inherit;text-decoration:none}
 .menu-btn span:nth-child(2){top:19px}
 .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(4px) rotate(45deg)}
 .menu-btn[aria-expanded="true"] span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
-.panel{position:fixed;inset:0;z-index:55;background:rgba(253,249,243,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;justify-content:center;gap:var(--s16);padding:var(--s96) var(--s32);opacity:0;visibility:hidden;transition:opacity 500ms var(--ease),visibility 500ms}
-.panel.open{opacity:1;visibility:visible}
+.panel{position:fixed;inset:0;z-index:55;background:rgba(253,249,243,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;justify-content:center;gap:var(--s16);padding:var(--s96) var(--s32);opacity:0;visibility:hidden;pointer-events:none;transition:opacity 500ms var(--ease),visibility 500ms}
+.panel.open{opacity:1;visibility:visible;pointer-events:auto}
 .panel a{font-size:30px;line-height:36px;font-weight:700;color:var(--ink);opacity:0;transform:translateY(24px);transition:opacity 500ms var(--ease),transform 500ms var(--ease)}
 .panel.open a{opacity:1;transform:none}
 .panel.open a:nth-child(1){transition-delay:60ms}
@@ -1084,5 +1084,6 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
 <script src="assets/issue6/reflection/reflection.js?v=20261210-reflection1" defer></script>
 <script src="assets/issue6/reading-motion.js?v=20261210-motion2" defer></script>
 <script src="assets/issue6/gratitude-tree.js?v=20261210-confirm1" defer></script>
+<script src="assets/issue6/analytics.js?v=20261210-release1" defer></script>
 </body>
 </html>
