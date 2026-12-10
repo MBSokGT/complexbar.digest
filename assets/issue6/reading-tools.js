@@ -21,7 +21,7 @@
     if(focus)sectionToggle.focus({preventScroll:true});
   }
   function closeArchive(){if(archiveToggle.getAttribute('aria-expanded')==='true')archiveToggle.click();}
-  function reveal(node){node.closest('.reveal')?.classList.add('in');}
+  function reveal(node){document.dispatchEvent(new CustomEvent('digest:open-case',{detail:{id:node.id}}));node.closest('.reveal')?.classList.add('in');}
   function goTo(node){
     reveal(node);if(location.hash!=='#'+node.id)history.pushState(null,'','#'+node.id);
     node.scrollIntoView({block:'start',behavior:reduced()?'auto':'smooth'});
@@ -42,12 +42,23 @@
     let selected=sections[0];
     for(const section of sections)if(section.node.getBoundingClientRect().top<=97)selected=section;
     if(selected!==active){
-      active=selected;currentLabel.textContent=selected.title;
-      sectionToggle.setAttribute('aria-label','Разделы выпуска. Сейчас: '+selected.title);
+      active=selected;
       sections.forEach(section=>{if(section===selected)section.link.setAttribute('aria-current','location');else section.link.removeAttribute('aria-current');});
     }
+    let chapter=null;
+    if(selected.node.id==='cases'){
+      const candidates=[...selected.node.querySelectorAll('.case-chapter')];
+      chapter=candidates[0];
+      for(const item of candidates)if(item.getBoundingClientRect().top<=128)chapter=item;
+    }
+    const label=chapter?.dataset.chapterShort||selected.title;
+    if(currentLabel.textContent!==label)currentLabel.textContent=label;
+    const parentLabel=sectionToggle.querySelector('.issue-section-label');
+    parentLabel.textContent=chapter?selected.title:'Разделы';
+    sectionToggle.setAttribute('aria-label','Разделы выпуска. Сейчас: '+selected.title+(chapter?', '+chapter.dataset.chapterLabel:''));
   }
   function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
+  document.addEventListener('digest:case-layout',schedule);
   addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('hashchange',schedule);
   sectionToggle.addEventListener('click',()=>{
     const open=sectionMenu.hidden;closeArchive();sectionMenu.hidden=!open;sectionToggle.setAttribute('aria-expanded',String(open));
