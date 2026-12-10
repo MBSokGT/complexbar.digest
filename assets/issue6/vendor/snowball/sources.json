@@ -1,0 +1,16 @@
+{
+  "retrieved_on": "2026-12-10",
+  "license": "BSD-3-Clause",
+  "license_url": "https://snowballstem.org/license.html",
+  "sources": [
+    {
+      "url": "https://snowballstem.org/js/base-stemmer.js",
+      "sha256": "0a645d4a7b1cf57200345cf323cbfa0fe79d872590b5d0261a7271ff293b74b6"
+    },
+    {
+      "url": "https://snowballstem.org/js/russian-stemmer.js",
+      "sha256": "83c41032d17938ba1cec300ee956bc842a00bf25912be815d800a2193eadf685"
+    }
+  ],
+  "adaptation": "Only ES module exports/import were replaced with a browser/CommonJS wrapper."
+}

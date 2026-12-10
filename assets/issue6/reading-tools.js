@@ -9,6 +9,7 @@
   const clean=text=>text.replace(/\s+/g,' ').trim();
   const fold=text=>clean(text).toLocaleLowerCase('ru').replace(/ё/g,'е');
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const language=window.DigestSearchLanguage;
   const sections=[...document.querySelectorAll('.advent-grid .door')].map(link=>({
     node:document.querySelector(link.getAttribute('href')),
     title:link.getAttribute('href')==='#wish'?'Новогоднее настроение':link.querySelector('.door-title').textContent.trim()
@@ -81,19 +82,15 @@
       const text=readText(source);
       const topics=[...source.querySelectorAll('.report-item')];
       const excerpts=topics.length?topics.map(part=>{const heading=part.querySelector('h4'),body=[...part.querySelectorAll('p')].map(readText).join(' ');return heading?readText(heading)+': '+body:body;}):[...source.querySelectorAll('p')].map(readText).filter(Boolean);
-      entries.push({node,title,context,text,excerpts,normalized:fold(title+' '+context+' '+text),order:entries.length});
+      entries.push({node,title,context,text,excerpts,searchIndex:language.index(title+' '+context+' '+text),titleIndex:language.index(title),contextIndex:language.index(context),order:entries.length});
     });
   });
-  function tokens(){return [...new Set(fold(input.value).split(' ').filter(word=>word.length>=2))];}
-  function expression(words){
-    const escape=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-    return new RegExp([...words].sort((a,b)=>b.length-a.length).map(word=>word.split('').map(char=>char==='е'?'[её]':escape(char)).join('')).join('|'),'giu');
-  }
+  function tokens(){return language.query(input.value);}
   function appendHighlighted(parent,text,words,className){
-    const pattern=expression(words);let offset=0;
-    for(const match of text.matchAll(pattern)){
-      parent.append(document.createTextNode(text.slice(offset,match.index)));
-      const mark=document.createElement('mark');mark.className=className;mark.textContent=match[0];parent.append(mark);offset=match.index+match[0].length;
+    let offset=0;
+    for(const match of language.ranges(text,words)){
+      parent.append(document.createTextNode(text.slice(offset,match.start)));
+      const mark=document.createElement('mark');mark.className=className;mark.textContent=text.slice(match.start,match.end);parent.append(mark);offset=match.end;
     }
     parent.append(document.createTextNode(text.slice(offset)));
   }
@@ -110,9 +107,9 @@
     entry.node.classList.add('issue-search-target');
   }
   function snippet(entry,words){
-    const text=entry.excerpts.find(part=>words.some(word=>fold(part).includes(word)))||entry.excerpts[0]||entry.text;
-    const normalized=fold(text),matches=words.map(word=>normalized.indexOf(word)).filter(index=>index>=0);
-    const at=matches.length?Math.min(...matches):0;
+    const text=entry.excerpts.find(part=>language.hasAny(language.index(part),words))||entry.excerpts[0]||entry.text;
+    const matches=language.ranges(text,words);
+    const at=matches.length?matches[0].start:0;
     const start=at>60?text.lastIndexOf(' ',at-60)+1:0;
     let end=Math.min(text.length,start+180);
     if(end<text.length){const boundary=text.lastIndexOf(' ',end);if(boundary>start)end=boundary;}
@@ -123,7 +120,7 @@
     const words=tokens();
     if(!words.length){status.textContent=input.value.trim()?'Введите хотя бы 2 символа':'Например: Шмыгин, Steelite, Китана';return;}
     const phrase=fold(input.value);
-    const found=entries.filter(entry=>words.every(word=>entry.normalized.includes(word))).map(entry=>({entry,score:(fold(entry.title).includes(phrase)?20:0)+words.filter(word=>fold(entry.title).includes(word)).length*5+words.filter(word=>fold(entry.context).includes(word)).length*2})).sort((a,b)=>b.score-a.score||a.entry.order-b.entry.order);
+    const found=entries.filter(entry=>language.hasAll(entry.searchIndex,words)).map(entry=>({entry,score:(fold(entry.title).includes(phrase)?20:0)+language.count(entry.titleIndex,words)*5+language.count(entry.contextIndex,words)*2})).sort((a,b)=>b.score-a.score||a.entry.order-b.entry.order);
     status.textContent=found.length?'Найдено: '+found.length:'Ничего не найдено. Попробуйте другое имя или название.';
     for(const {entry} of found){
       const item=document.createElement('li'),link=document.createElement('a');link.href='#'+entry.node.id;link.className='issue-search-result';
