@@ -6,7 +6,6 @@
   const isFilePreview = location.protocol === 'file:';
   const isStaticPreview = location.hostname.endsWith('.github.io') || new URLSearchParams(location.search).get('mode')==='preview';
   const previewStorageKey = 'complexbar-issue6-preview:'+location.pathname.replace(/[^/]+$/, '');
-  const ownershipStorageKey = 'complexbar-issue6-own:'+location.pathname.replace(/[^/]+$/, '')+(isStaticPreview?':preview':':shared');
   const previewURL = 'http://127.0.0.1:59644/mockup-issue6.html#wish';
   const cardBackgrounds = {
     ribbon:'assets/issue6/postcards/new-year-parcel.webp',
@@ -24,25 +23,7 @@
   const positions = [[50,25],[42,38],[58,38],[34,51],[50,51],[66,51],[28,64],[43,64],[58,64],[73,64],[22,79],[36,79],[50,79],[64,79],[78,79]];
   let items = [], page = 0, selected = null, svgIndex = 0, lastWrite = 0, loading = false;
   const compose = $('thanks-compose'), read = $('thanks-read'), form = $('thanks-form');
-  const submitLabel=isStaticPreview?'Создать открытку':'Отправить';
-  $('thanks-submit').textContent=submitLabel;
-  if(isStaticPreview){
-    $('thanks-compose-title').textContent='Ваша открытка';
-    $('thanks-intro').textContent='Выберите игрушку, напишите послание и сохраните открытку, чтобы отправить её коллеге, команде или просто близкому человеку.';
-    document.querySelector('.thanks-consent').textContent='Послание сохранится только в этом браузере.';
-  }
-  let requestId = newRequestId();
-  let editingId = null, ownRequests = {};
-  try {const saved=JSON.parse(localStorage.getItem(ownershipStorageKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))ownRequests=saved;}catch{}
-  function rememberOwner(id,key) {
-    ownRequests[id]=key;
-    try {localStorage.setItem(ownershipStorageKey,JSON.stringify(ownRequests));}catch{}
-  }
-  function ownKey(item) {
-    const key=ownRequests[item.id]||(isStaticPreview?item.request_id:null);
-    return typeof key==='string'&&/^[a-zA-Z0-9-]{20,80}$/.test(key)?key:null;
-  }
-  function currentSubmitLabel() {return editingId===null?submitLabel:'Сохранить изменения';}
+  let requestId = newRequestId(), draft = null, readStage = 'read';
   let previewTimer;
   const cardVersions = new WeakMap();
   function newRequestId() { return globalThis.crypto?.randomUUID?.() || `thanks-${Date.now()}-${Math.random().toString(36).slice(2,14)}`; }
@@ -73,15 +54,7 @@
       const ornament={...data,id:saved.reduce((n,item)=>Math.max(n,item.id),0)+1,created_at:new Date().toISOString()};
       localStorage.setItem(previewStorageKey,JSON.stringify([...saved,ornament]));
       return ornament;
-    }catch{throw new Error('Не удалось сохранить открытку в этом браузере. Текст остался в форме.');}
-  }
-  function updatePreviewItem(id,data) {
-    try {
-      const saved=readPreviewItems(),index=saved.findIndex(item=>item.id===id&&item.request_id===data.request_id);
-      if(index<0)throw new Error();
-      const ornament={...saved[index],...data};saved[index]=ornament;
-      localStorage.setItem(previewStorageKey,JSON.stringify(saved));return ornament;
-    }catch{throw new Error('Не удалось сохранить изменения. Текст остался в форме.');}
+    }catch{throw new Error('Не удалось повесить шар. Текст остался в форме.');}
   }
   function render(newId) {
     const totalPages=Math.max(1,Math.ceil(items.length/positions.length));page=Math.max(0,Math.min(page,totalPages-1));
@@ -113,13 +86,13 @@
   }
   async function load() {
     if(isFilePreview){
-      $('thanks-count').textContent='Открыт макет из папки';
-      $('thanks-hint').textContent='Послания доступны в рабочем предпросмотре.';
+      $('thanks-count').textContent='Ёлка благодарностей';
+      $('thanks-hint').textContent='Откройте выпуск по ссылке, чтобы повесить шар.';
       previewHelp($('thanks-live'));return;
     }
     if(isStaticPreview){
       try{items=readPreviewItems();render();live('');}
-      catch{render();live('Браузер не разрешил загрузить сохранённые открытки.',true);}
+      catch{render();live('Не удалось загрузить сохранённые шары.',true);}
       return;
     }
     if(loading)return;loading=true;const started=Date.now();
@@ -147,9 +120,9 @@
   }
   function updatePreview() {const d=design();$('thanks-preview').innerHTML=ornamentSVG(d.color,d.pattern,d.shape);updateCardPreview();}
   function previewHelp(target) {
-    const link=document.createElement('a');link.href=previewURL;link.target='_blank';link.rel='noopener';link.textContent='Открыть предпросмотр ёлки';
+    const link=document.createElement('a');link.href=previewURL;link.target='_blank';link.rel='noopener';link.textContent='Открыть выпуск';
     target.classList.remove('is-error');
-    target.replaceChildren('Сейчас открыт файл макета. Для отправки посланий откройте рабочий предпросмотр. ',link,'. Если он не открывается, запустите «Открыть выпуск 6.command» в папке проекта.');
+    target.replaceChildren('Чтобы повесить шар, откройте выпуск по ссылке. ',link,'.');
   }
   function openCompose() {
     if(read.open)read.close();
@@ -157,40 +130,37 @@
     if(isFilePreview)previewHelp($('thanks-form-status'));
   }
   function startAnother() {
-    editingId=null;requestId=newRequestId();form.reset();
-    $('thanks-compose-title').textContent=isStaticPreview?'Ваша открытка':'Ваше спасибо';
-    $('thanks-submit').textContent=submitLabel;$('thanks-form-status').textContent='';
-    $('thanks-message-count').textContent='0 / 280';
+    draft=null;requestId=newRequestId();form.reset();
+    $('thanks-form-status').textContent='';$('thanks-message-count').textContent='0 / 280';
     form.querySelectorAll('[aria-invalid]').forEach(field=>field.removeAttribute('aria-invalid'));
     openCompose();
   }
-  function editSelected() {
-    if(!selected)return;
-    const key=ownKey(selected);if(!key)return;
-    editingId=selected.id;requestId=key;
-    for(const field of ['recipient','message','color','pattern','shape','card_style']) {
-      const fallback={shape:'round',card_style:'ribbon'};
-      form.elements[field].value=selected[field]||fallback[field]||'';
-    }
-    form.elements.signature.value=signature(selected);
-    $('thanks-compose-title').textContent='Исправить послание';
-    $('thanks-submit').textContent=currentSubmitLabel();$('thanks-form-status').textContent='';
-    $('thanks-message-count').textContent=`${form.elements.message.value.length} / 280`;
+  function editDraft() {
+    if(readStage!=='confirm'||!draft)return;
     openCompose();
   }
-  function showCard(item) {
-    selected=item;
-    $('thanks-read-title').textContent='Послание';
+  function showCard(item,stage='read') {
+    if(stage!==readStage)$('thanks-style-options').open=false;
+    selected=item;readStage=stage;
+    const confirming=stage==='confirm';
+    $('thanks-read-title').textContent=confirming?'Проверьте послание':stage==='published'?'Шар на ёлке!':'Послание';
+    $('thanks-confirm-actions').hidden=!confirming;
+    $('thanks-published-actions').hidden=confirming;
+    $('thanks-style-options').hidden=stage!=='read';
+    $('thanks-postcard').hidden=stage==='published';
+    $('thanks-published-summary').hidden=stage!=='published';
+    if(stage==='published')$('thanks-published-ornament').innerHTML=ornamentSVG(item.color,item.pattern,item.shape);
     const style=['ribbon','night','paper'].includes(item.card_style)?item.card_style:'ribbon';
     document.querySelectorAll('[name="read_card_style"]').forEach(input=>{input.checked=input.value===style;});
     $('thanks-card-to').textContent=item.recipient;$('thanks-card-message').textContent=item.message;
     $('thanks-card-from').textContent=signature(item);$('thanks-download-status').textContent='';
-    $('thanks-edit').hidden=!ownKey(item);
+    $('thanks-download-status').classList.remove('is-error');
     paintCard($('thanks-card-art'),item);
     if(!read.open)read.showModal();
+    if(stage==='published')read.scrollTop=0;
   }
   $('thanks-read-styles').addEventListener('change',event=>{
-    if(selected&&event.target.name==='read_card_style')showCard({...selected,card_style:event.target.value});
+    if(selected&&event.target.name==='read_card_style')showCard({...selected,card_style:event.target.value},readStage);
   });
   document.querySelectorAll('.thanks-dialog').forEach(dialog=>{
     dialog.querySelector('[data-close-dialog]').addEventListener('click',()=>dialog.close());
@@ -198,7 +168,8 @@
   });
   $('thanks-open').addEventListener('click',openCompose);
   $('thanks-another').addEventListener('click',startAnother);
-  $('thanks-edit').addEventListener('click',editSelected);
+  $('thanks-edit').addEventListener('click',editDraft);
+  $('thanks-exit').addEventListener('click',()=>read.close());
   $('thanks-page-prev').addEventListener('click',()=>{page--;if(page<0)page=Math.ceil(items.length/positions.length)-1;render();});
   $('thanks-page-next').addEventListener('click',()=>{page=(page+1)%Math.ceil(items.length/positions.length);render();});
   form.addEventListener('change',updatePreview);
@@ -210,19 +181,22 @@
     const recipient=$('thanks-recipient').value.trim(),signed=$('thanks-signature').value.trim(),message=$('thanks-message').value.trim();
     const missing=!recipient?'thanks-recipient':message.length<3?'thanks-message':!signed?'thanks-signature':null;
     if(missing){status.textContent=missing==='thanks-message'?'Напишите пару слов благодарности.':missing==='thanks-recipient'?'Напишите, кому адресован шар.':'Добавьте подпись к посланию.';status.classList.add('is-error');$(missing).setAttribute('aria-invalid','true');$(missing).focus();return;}
-    const submit=$('thanks-submit');if(submit.disabled)return;submit.disabled=true;submit.textContent=editingId!==null?'Сохраняем…':isStaticPreview?'Создаём…':'Отправляем…';
+    draft={request_id:requestId,recipient,sender:Array.from(signed).slice(0,60).join(''),message,signature:signed,...design()};
+    compose.close();showCard(draft,'confirm');
+  });
+  $('thanks-confirm').addEventListener('click',async()=>{
+    const submit=$('thanks-confirm'),edit=$('thanks-edit'),status=$('thanks-download-status');
+    if(!draft||readStage!=='confirm'||submit.disabled)return;
+    submit.disabled=true;edit.disabled=true;submit.textContent='Вешаем шар…';status.textContent='';status.classList.remove('is-error');
     try {
-      // Совместимость с действующим API: полная подпись хранится отдельно от старого поля sender.
-      const data={request_id:requestId,recipient,sender:Array.from(signed).slice(0,60).join(''),message,signature:signed,...design()};
-      const wasEditing=editingId!==null;
-      const ornament=isStaticPreview?(wasEditing?updatePreviewItem(editingId,data):createPreviewItem(data)):(await request(wasEditing?`${API}/${editingId}`:API,{method:wasEditing?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})).ornament;
-      rememberOwner(ornament.id,data.request_id);
-      lastWrite=Date.now();items=[...items.filter(x=>x.id!==ornament.id),ornament].sort((a,b)=>a.id-b.id);page=Math.floor(items.findIndex(x=>x.id===ornament.id)/positions.length);render(ornament.id);
-      compose.close();form.reset();editingId=null;requestId=newRequestId();$('thanks-message-count').textContent='0 / 280';updatePreview();
-      $('thanks-compose-title').textContent=isStaticPreview?'Ваша открытка':'Ваше спасибо';
-      live(wasEditing?'Изменения сохранены.':isStaticPreview?'Открытка готова. Шар сохранён только в этом браузере.':'Готово! Ваш шар на ёлке.');showCard(ornament);
+      const ornament=isStaticPreview?createPreviewItem(draft):(await request(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(draft)})).ornament;
+      lastWrite=Date.now();items=[...items.filter(x=>x.id!==ornament.id),ornament].sort((a,b)=>a.id-b.id);
+      page=Math.floor(items.findIndex(x=>x.id===ornament.id)/positions.length);render(ornament.id);
+      draft=null;form.reset();requestId=newRequestId();$('thanks-message-count').textContent='0 / 280';updatePreview();
+      live('Готово! Ваш шар на ёлке.');showCard(ornament,'published');
+      $('thanks-save').focus({preventScroll:true});
     } catch(error){status.textContent=error.message;status.classList.add('is-error');}
-    finally{submit.disabled=false;submit.textContent=currentSubmitLabel();}
+    finally{submit.disabled=false;edit.disabled=false;submit.textContent='Повесить шар';}
   });
   // PNG export is rendered locally. The message is never sent to an image service.
   function wrap(ctx,text,width) {
