@@ -207,6 +207,8 @@ h2::after{content:'';display:block;width:48px;height:3px;margin-top:var(--s12);b
 .venue-photos figure{flex:0 0 100%;min-width:0;aspect-ratio:4/3;background:#efe6da;scroll-snap-align:start;scroll-snap-stop:always}
 .venue-photos img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--photo-position,center)}
 .venue-gallery-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s8);min-height:44px;padding:var(--s4) var(--s16);border-bottom:1px solid var(--line)}
+.restaurant-card .venue-gallery-bar{justify-content:center}
+.restaurant-card .venue-gallery-bar:empty{display:none}
 .venue-photo-label{font-size:11px;line-height:16px;color:#6b5c53}
 .venue-controls{display:flex;align-items:center;gap:var(--s4)}
 .venue-controls button{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--red-deep);cursor:pointer}
@@ -631,7 +633,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
               <figure><img src="assets/issue6/restaurants/kitana-1.webp" width="1200" height="675" alt="Светлый зал KITANA Asia Grill с деревянными рейками и зеленью" loading="lazy" decoding="async"></figure>
               <figure><img src="assets/issue6/restaurants/kitana-2.webp" width="1200" height="800" alt="Кушияки с гриля робата в KITANA Asia Grill" loading="lazy" decoding="async"></figure>
             </div>
-            <div class="venue-gallery-bar"><span class="venue-photo-label">Сервировка, интерьер и кухня</span></div>
+            <div class="venue-gallery-bar"></div>
           </div>
           <div class="venue-body">
             <h3>KITANA Asia Grill</h3>
@@ -648,7 +650,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
               <figure><img src="assets/issue6/restaurants/margot-1.webp" width="1200" height="800" alt="Зал Margot bistro в особняке на Большой Никитской" loading="lazy" decoding="async"></figure>
               <figure><img src="assets/issue6/restaurants/margot-2.webp" width="1200" height="1200" alt="Лестница с баром в Margot bistro" loading="lazy" decoding="async" style="--photo-position:center 60%"></figure>
             </div>
-            <div class="venue-gallery-bar"><span class="venue-photo-label">Сервировка, зал и бар</span></div>
+            <div class="venue-gallery-bar"></div>
           </div>
           <div class="venue-body">
             <h3>Margot bistro</h3>
@@ -665,7 +667,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
               <figure><img src="assets/issue6/restaurants/duduk-1.webp" width="779" height="519" alt="Интерьер ресторана «Дудук» с лепниной и большими окнами" loading="lazy" decoding="async"></figure>
               <figure><img src="assets/issue6/restaurants/duduk-2.webp" width="720" height="720" alt="Ассорти шашлыков в армянском ресторане «Дудук»" loading="lazy" decoding="async"></figure>
             </div>
-            <div class="venue-gallery-bar"><span class="venue-photo-label">Интерьер и кухня</span></div>
+            <div class="venue-gallery-bar"></div>
           </div>
           <div class="venue-body">
             <h3>Дудук</h3>
@@ -685,7 +687,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
               <figure><img src="assets/issue6/restaurants/gusi-1.webp" width="800" height="1200" alt="Суп с мясом и закусками в фирменной подаче GUSI" loading="lazy" decoding="async" style="--photo-position:center 65%"></figure>
               <figure><img src="assets/issue6/restaurants/gusi-2.webp" width="675" height="1200" alt="Зал ресторана GUSI в Барнауле с росписью в виде гуся" loading="lazy" decoding="async" style="--photo-position:center 42%"></figure>
             </div>
-            <div class="venue-gallery-bar"><span class="venue-photo-label">Кухня и зал</span></div>
+            <div class="venue-gallery-bar"></div>
           </div>
           <div class="venue-body">
             <h3>GUSI в Барнауле</h3>
@@ -702,7 +704,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
               <figure><img src="assets/issue6/restaurants/zabyli-sahar-1.webp" width="675" height="1200" alt="Уютный зал кафе «Забыли сахар» в Красной Поляне" loading="lazy" decoding="async" style="--photo-position:center 60%"></figure>
               <figure><img src="assets/issue6/restaurants/zabyli-sahar-2.webp" width="960" height="1200" alt="Сырники с ягодами на фоне гор в кафе «Забыли сахар»" loading="lazy" decoding="async" style="--photo-position:center 65%"></figure>
             </div>
-            <div class="venue-gallery-bar"><span class="venue-photo-label">Кафе, завтраки и десерты</span></div>
+            <div class="venue-gallery-bar"></div>
           </div>
           <div class="venue-body">
             <h3>Забыли сахар</h3>
@@ -717,7 +719,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
             <div class="venue-photos" id="photos-sumoshestvie">
               <figure><img src="assets/issue6/restaurants/sumoshestvie-1.webp" width="600" height="800" alt="Команда у тунца на открытии доставки «Сумошествие» в Саратове" loading="lazy" decoding="async" style="--photo-position:center 48%"></figure>
             </div>
-            <div class="venue-gallery-bar"><span class="venue-photo-label">На открытии доставки, 28 ноября</span></div>
+            <div class="venue-gallery-bar"></div>
           </div>
           <div class="venue-body">
             <h3>Сумошествие</h3>
