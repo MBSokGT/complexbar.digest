@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-01",
+  "checked_on": "2026-12-10",
   "photos": [
     {
       "file": "kitana-1.webp",
@@ -55,6 +55,65 @@
       "file": "gusi-2.webp",
       "source_page": "https://2gis.ru/barnaul/firm/70000001118149214",
       "source_image": "https://cachizer2.2gis.com/reviews-photos/b7fd9010-8825-437d-be91-9900240bb8cb.jpg"
+    },
+    {
+      "file": "kitana-tableware.webp",
+      "source_page": "https://t-j.ru/moskva-stanovitsia-vkusnee-13-novykh-restoranov-etoi-oseni/",
+      "source_image": "https://opis-cdn.tinkoffjournal.ru/mercury/img-7963_gR4yUIMX0n.jpeg",
+      "added_on": "2026-12-10",
+      "tableware_identification": "Высокое визуальное совпадение по форме, пропорциям, фактуре и дну; клеймо на снимке не видно."
+    },
+    {
+      "file": "duduk-tableware.webp",
+      "source_page": "https://duduk.asgroup.biz/",
+      "source_image": "https://duduk.asgroup.biz/wp-content/uploads/2026/11/duduk-home-2.webp",
+      "added_on": "2026-12-10",
+      "tableware_identification": "Кандидат. Ракурс сверху не позволяет надёжно определить модель и объём."
+    },
+    {
+      "file": "gusi-craft-blue.webp",
+      "source_page": "https://yandex.ru/maps/org/gusi/88891517874/gallery/?photos%5Bbusiness%5D=88891517874&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A2a000001a106130b6697cfca77f2a9bba041",
+      "source_image": "https://avatars.mds.yandex.net/get-altay/17695083/2a000001a106130b6697cfca77f2a9bba041/XXXL",
+      "added_on": "2026-12-10",
+      "author": "Сервис Встречай Гостей",
+      "published": "Октябрь 2026",
+      "tableware_identification": "Высокое визуальное совпадение серии и формы: асимметричный край, белая наружная поверхность, голубая крапчатая глазурь и коричневый ободок. Объём и размеры указаны по отгрузке, не измерены на фото. Маркировка не видна."
+    },
+    {
+      "file": "gusi-craft-white-bowl.webp",
+      "source_page": "https://yandex.ru/maps/org/gusi/88891517874/gallery/?photos%5Bbusiness%5D=88891517874&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A2a000001a10613006cb6ee26c56893c567b8",
+      "source_image": "https://avatars.mds.yandex.net/get-altay/22077631/2a000001a10613006cb6ee26c56893c567b8/XXXL",
+      "added_on": "2026-12-10",
+      "author": "Сервис Встречай Гостей",
+      "published": "Октябрь 2026",
+      "tableware_identification": "Высокое визуальное совпадение серии и формы: асимметричный край, светлая крапчатая глазурь, коричневая кромка. Размеры и объём взяты из отгрузки. Маркировка не видна."
+    },
+    {
+      "file": "gusi-craft-white-plate.webp",
+      "source_page": "https://yandex.ru/maps/org/gusi/88891517874/gallery/?photos%5Bbusiness%5D=88891517874&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A2a000001a10612ff474e1bec3c99c5e2c6a2",
+      "source_image": "https://avatars.mds.yandex.net/get-altay/22329095/2a000001a10612ff474e1bec3c99c5e2c6a2/XXXL",
+      "added_on": "2026-12-10",
+      "author": "Сервис Встречай Гостей",
+      "published": "Октябрь 2026",
+      "tableware_identification": "Хорошее визуальное совпадение серии по круглому профилю, крапчатой белой глазури и коричневой кромке. Диаметр на фото не измеряется; 23 см — позиция из файла. Маркировка не видна."
+    },
+    {
+      "file": "margot-sauce-cups.webp",
+      "source_page": "https://yandex.ru/maps/org/margo/62327888617/gallery/?photos%5Bbusiness%5D=62327888617&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A21166000_2a000001a1bb365944f5c1a4cb0e90ffcb8f",
+      "source_image": "https://avatars.mds.yandex.net/get-altay/21166000/2a000001a1bb365944f5c1a4cb0e90ffcb8f/XXXL",
+      "added_on": "2026-12-10",
+      "author": "Анастасия Михайленко",
+      "published": "Ноябрь 2026",
+      "tableware_identification": "Кандидат: на тарелке со стейком видны неглубокий и высокий стальные соусники подходящих пропорций. Модель и объём по этому ракурсу однозначно не устанавливаются; похожую форму выпускают и другие производители."
+    },
+    {
+      "file": "zabyli-sakhar-fork.webp",
+      "source_page": "https://yandex.ru/maps/org/zabyli_sakhar/203079152245/gallery/?photos%5Bbusiness%5D=203079152245&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A17756658_2a000001a15450125e086bda2be8b6cf23aa",
+      "source_image": "https://avatars.mds.yandex.net/get-altay/17756658/2a000001a15450125e086bda2be8b6cf23aa/XXXL",
+      "added_on": "2026-12-10",
+      "author": "Katerina",
+      "published": "Октябрь 2026",
+      "tableware_identification": "Совпадение не подтверждено: видны зубцы и часть ручки вилки, но нет маркировки и полного силуэта. Тарелка с десертом отсутствует среди позиций этого клиента в отчёте."
     }
   ],
   "gusi_verification": {
