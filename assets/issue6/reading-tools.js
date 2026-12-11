@@ -31,8 +31,10 @@
     node.focus({preventScroll:true});schedule();
   }
   function normalClick(event){return event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.altKey&&!event.shiftKey;}
-  function navigationLink(entry){
-    const link=document.createElement('a');link.href='#'+entry.node.id;link.textContent=entry.title;
+  function navigationLink(entry,compact=false){
+    const link=document.createElement('a');link.href='#'+entry.node.id;
+    if(compact){const label=document.createElement('span');label.className='reading-outline-label';label.textContent=entry.title;link.append(label);}
+    else link.textContent=entry.title;
     link.addEventListener('click',event=>{if(!normalClick(event))return;event.preventDefault();closeSections();goTo(entry.node);});
     return link;
   }
@@ -43,10 +45,10 @@
       child.link=navigationLink(child);child.link.className='issue-section-sub';sectionMenu.append(child.link);menuEntries.push(child);
     });
     if(!outlineList)return;
-    const item=document.createElement('li');section.outlineLink=navigationLink(section);item.append(section.outlineLink);
+    const item=document.createElement('li');section.outlineLink=navigationLink(section,true);item.append(section.outlineLink);
     if(section.children.length){
       const children=document.createElement('ol');
-      section.children.forEach(child=>{const row=document.createElement('li');child.outlineLink=navigationLink(child);row.append(child.outlineLink);children.append(row);});
+      section.children.forEach(child=>{const row=document.createElement('li');child.outlineLink=navigationLink(child,true);row.append(child.outlineLink);children.append(row);});
       item.append(children);
     }
     outlineList.append(item);
