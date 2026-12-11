@@ -110,15 +110,15 @@ a{color:inherit;text-decoration:none}
 #pgarland.reading{opacity:1}
 
 /* ОБЩЕЕ ДЛЯ БЛОКОВ */
-section.block,.finale{min-height:100vh;min-height:100svh}
+section.block{min-height:100vh;min-height:100svh}
 /* Snap to chapter starts while keeping the header offset on links to individual cases. */
-.hero,section.block,.finale{
+.hero,section.block{
   scroll-snap-align:start;
   scroll-margin-top:calc(-1 * var(--s96));
 }
 section.block{padding:104px 0 var(--s40)}
 section.block + section.block{border-top:1px solid var(--line)}
-#contents,#wish,.finale{display:flex;flex-direction:column;justify-content:center}
+#contents,#wish{display:flex;flex-direction:column;justify-content:center}
 @media (min-width:821px){
   #wish .thanks-tree-wrap{
     width:100%;
@@ -238,14 +238,15 @@ h2::after{content:'';display:block;width:48px;height:3px;margin-top:var(--s12);b
 @media (max-width:600px){.restaurant-grid{grid-template-columns:minmax(0,1fr);gap:var(--s24)}.venue-body{padding:var(--s24)}.venue-photos figure{aspect-ratio:3/2}}
 
 /* финал */
-.finale{position:relative;text-align:center;color:var(--white);overflow:hidden;padding:104px var(--s24) var(--s48);background:var(--red-night)}
+.finale{position:relative;text-align:center;color:var(--white);overflow:hidden;padding:var(--s64) var(--s24);background:var(--red-night)}
 .finale canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .finale h2{position:relative;margin:0 auto;font-size:60px;line-height:1;color:var(--white);letter-spacing:-.02em}
 .finale h2 span{color:var(--gold-soft)}
 .finale h2::after{margin:var(--s16) auto 0;background:var(--gold-soft)}
 .finale p{position:relative;margin:var(--s16) auto var(--s32);max-width:680px;color:rgba(255,255,255,.78)}
+.finale .star-hint{margin-bottom:0}
 .finale .star-hint a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:4px}
-footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size:12px;line-height:16px;padding:var(--s24)}
+footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size:12px;line-height:16px;padding:var(--s24);scroll-snap-align:end}
 
 /* новогодние разделители */
 .divider{display:block;width:100%;max-width:360px;margin:var(--s48) auto 0;color:var(--gold)}
@@ -257,6 +258,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
   .nav-links{display:none}
   .menu-btn{display:block}
   .hero .sub{font-size:16px;line-height:24px}
+  .finale{padding-block:var(--s40)}
   .advent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .case{grid-template-columns:1fr}
   .case.training-topic,.case.report-topic{grid-template-columns:1fr}
