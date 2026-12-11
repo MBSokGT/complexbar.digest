@@ -22,9 +22,8 @@
     if(focus)sectionToggle.focus({preventScroll:true});
   }
   function closeArchive(){if(archiveToggle.getAttribute('aria-expanded')==='true')archiveToggle.click();}
-  function reveal(node){node.closest('.reveal')?.classList.add('in');}
   function goTo(node){
-    reveal(node);if(location.hash!=='#'+node.id)history.pushState(null,'','#'+node.id);
+    if(location.hash!=='#'+node.id)history.pushState(null,'','#'+node.id);
     node.scrollIntoView({block:'start',behavior:reduced()?'auto':'smooth'});
     if(!node.hasAttribute('tabindex'))node.tabIndex=-1;
     node.focus({preventScroll:true});schedule();
@@ -37,7 +36,7 @@
   });
   function update(){
     scheduled=false;
-    const reading=contents.getBoundingClientRect().bottom<=97;
+    const reading=contents.getBoundingClientRect().bottom<=1;
     nav.classList.toggle('is-reading',reading);controls.hidden=!reading;
     if(!reading)closeSections();
     let selected=sections[0];
