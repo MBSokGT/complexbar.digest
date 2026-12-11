@@ -24,12 +24,14 @@
 .thanks-mine-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
 .thanks-mine-actions button{min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--red-deep);font:inherit;font-size:13px;cursor:pointer}
 .thanks-mine-actions button:hover{background:#be1f2409}
-.thanks-tree-footer{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;margin-top:4px;flex-wrap:wrap}
+.thanks-tree-footer{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:44px;margin-top:8px}
 .thanks-count{font-size:13px;font-weight:600;color:var(--red-deep)}
-.thanks-pages{display:flex;gap:8px;align-items:center}
+.thanks-pages{display:flex;gap:12px;align-items:center;justify-content:center;max-width:100%}
 .thanks-pages[hidden]{display:none}
-.thanks-pages button{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#fff;font:inherit;color:var(--red-deep);cursor:pointer}
-.thanks-page-label{font-size:12px;color:#6b5c53}
+.thanks-pages button{min-width:96px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--red-deep);cursor:pointer;transition:background .2s ease}
+.thanks-pages button:hover:not(:disabled){background:#be1f2409}
+.thanks-pages button:disabled{opacity:.35;cursor:default}
+.thanks-page-label{min-width:48px;text-align:center;font-size:12px;color:#6b5c53;font-variant-numeric:tabular-nums}
 .thanks-hint{text-align:center;font-size:12px;line-height:20px;color:#6b5c53;margin-top:4px;min-height:20px}
 .thanks-live{font-size:13px;line-height:20px;color:#6b5c53;margin-top:16px;min-height:20px}
 .thanks-live:empty{min-height:0;margin:0}

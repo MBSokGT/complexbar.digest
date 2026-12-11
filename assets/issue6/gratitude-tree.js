@@ -24,8 +24,7 @@
   const positions = [[50,25],[42,38],[58,38],[34,51],[50,51],[66,51],[28,64],[43,64],[58,64],[73,64],[22,79],[36,79],[50,79],[64,79],[78,79]];
   let items = [], page = 0, selected = null, svgIndex = 0, lastWrite = 0, loading = false;
   const compose = $('thanks-compose'), read = $('thanks-read'), form = $('thanks-form');
-  const treeView=window.DigestTreeView?.mount({scene:$('thanks-scene'),ornaments:$('thanks-ornaments')});
-  const pageSize=treeView?.capacity||positions.length;
+  const pageSize=positions.length;
   let requestId = newRequestId(), draft = null, readStage = 'read';
   let editing=null,publishedWasEdit=false,pendingDelete=null;
   let owners={};
@@ -68,7 +67,7 @@
   }
   function render(newId) {
     const totalPages=Math.max(1,Math.ceil(items.length/pageSize));page=Math.max(0,Math.min(page,totalPages-1));
-    const container=treeView?.container||$('thanks-ornaments');container.replaceChildren();
+    const container=$('thanks-ornaments');container.replaceChildren();
     items.slice(page*pageSize,(page+1)*pageSize).forEach((item,i)=>{
       const button=document.createElement('button');button.type='button';button.className='thanks-ornament'+(item.id===newId?' is-new':'');
       const position=positions[i%positions.length];button.style.setProperty('--x',position[0]+'%');button.style.setProperty('--y',position[1]+'%');
@@ -76,12 +75,13 @@
       button.title=[item.recipient,signature(item)].filter(Boolean).join(' · ')||'Послание';button.dataset.ornamentId=String(item.id);
       button.innerHTML=ornamentSVG(item.color,item.pattern,item.shape);button.addEventListener('click',()=>showCard(item));container.append(button);
     });
-    const n=items.length,tail=n%100;
-    const word=tail>=11&&tail<=14?'благодарностей':n%10===1?'благодарность':n%10>=2&&n%10<=4?'благодарности':'благодарностей';
-    $('thanks-count').textContent=n?`${n} ${word} на ёлке`:'Первый шар — ваш';
+    const n=items.length,start=page*pageSize+1,end=Math.min((page+1)*pageSize,n);
+    $('thanks-count').textContent=n?(start===end?`Показан ${start} из ${n}`:`Показаны ${start}–${end} из ${n}`):'Первый шар — ваш';
     $('thanks-hint').textContent=n?'Нажмите на шар, чтобы прочитать послание.':'Кому скажем спасибо в этом году?';
-    $('thanks-pages').hidden=totalPages===1;$('thanks-page-label').textContent=`${page+1} / ${totalPages}`;
-    treeView?.refresh(newId);
+    $('thanks-pages').hidden=totalPages===1;
+    $('thanks-page-label').textContent=`${page+1} / ${totalPages}`;
+    $('thanks-page-prev').disabled=page===0;
+    $('thanks-page-next').disabled=page===totalPages-1;
     renderMine();
   }
   function renderMine(){
@@ -136,7 +136,7 @@
       if(started<lastWrite)return;
       const next=body.ornaments.filter(validItem);
       if(JSON.stringify(next)!==JSON.stringify(items)){items=next;render();}
-      else if(!(treeView?.container||$('thanks-ornaments')).querySelector('.thanks-ornament'))render();
+      else if(!($('thanks-ornaments')).querySelector('.thanks-ornament'))render();
       live('');
     } catch(error) {if(!items.length){$('thanks-count').textContent='Ёлка пока недоступна';$('thanks-hint').textContent='Попробуйте обновить страницу чуть позже.';}live(error.message,true);}
     finally{loading=false;}
@@ -218,8 +218,8 @@
   $('thanks-another').addEventListener('click',startAnother);
   $('thanks-edit').addEventListener('click',editDraft);
   $('thanks-exit').addEventListener('click',()=>read.close());
-  $('thanks-page-prev').addEventListener('click',()=>{page--;if(page<0)page=Math.ceil(items.length/pageSize)-1;render();});
-  $('thanks-page-next').addEventListener('click',()=>{page=(page+1)%Math.ceil(items.length/pageSize);render();});
+  $('thanks-page-prev').addEventListener('click',()=>{page=Math.max(0,page-1);render();});
+  $('thanks-page-next').addEventListener('click',()=>{page=Math.min(Math.max(0,Math.ceil(items.length/pageSize)-1),page+1);render();});
   form.addEventListener('change',updatePreview);
   $('thanks-message').addEventListener('input',()=>{$('thanks-message-count').textContent=`${$('thanks-message').value.length} / 280`;});
   form.addEventListener('input',event=>{event.target.removeAttribute('aria-invalid');$('thanks-form-status').textContent='';updateCardPreview();});
