@@ -42,7 +42,7 @@
     });
   },{threshold:.08});
   chapterEntrances.forEach(node => observer.observe(node));
-  document.querySelectorAll('#cases .case,#procurement .case,#logistics .case,#cases .case-department-title').forEach(node=>observer.observe(node));
+  document.querySelectorAll('#cases .case,#procurement .case,#logistics .case,#cases .case-department-title,#trends .trends-chapter-head,#trends .trends-topic-card').forEach(node=>observer.observe(node));
   reduced.addEventListener('change',()=>{
     if(!reduced.matches)return;
     observer.disconnect();

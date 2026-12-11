@@ -51,3 +51,16 @@ test('finds Karina in the actual issue and preserves the birthday expansion',()=
   assert.ok(finds('Корчагина Карина',card));
   assert.ok(page.includes('для дня рождения <strong>Яндекс-Лавки</strong>'));
 });
+
+test('finds content in each of the ten new HoReCa forecast chapters',()=>{
+  const page=fs.readFileSync(path.join(__dirname,'../mockup-issue6.html'),'utf8');
+  for(const [id,query] of [
+    ['market','INFOLine'],['bars','мартини'],['coffee','Proffee'],['food','кимчи'],
+    ['formats','Grab Go'],['hotels','wellness'],['flavors','мисо карамель'],
+    ['tableware','Structural Emotive'],['technology','отзывов'],['team','ассортимент']
+  ]){
+    const chapter=page.match(new RegExp('<article\\b[^>]*id="trend-'+id+'"[^>]*>([\\s\\S]*?)<\\/article>'));
+    assert.ok(chapter,`Missing chapter ${id}`);
+    assert.ok(finds(query,chapter[1].replace(/<[^>]*>/g,' ')),`${query} in ${id}`);
+  }
+});

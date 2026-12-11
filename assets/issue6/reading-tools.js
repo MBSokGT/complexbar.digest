@@ -13,7 +13,7 @@
   const language=window.DigestSearchLanguage;
   const sections=[...document.querySelectorAll('.advent-grid .door')].map(link=>({
     node:document.querySelector(link.getAttribute('href')),
-    title:link.getAttribute('href')==='#wish'?'Новогоднее настроение':link.querySelector('.door-title').textContent.trim()
+    title:link.dataset.navTitle||(link.getAttribute('href')==='#wish'?'Новогоднее настроение':link.querySelector('.door-title').textContent.trim())
   })).filter(item=>item.node);
   let active=null,activeOutline=null,scheduled=false,searchOpener=null,previousOverflow='',pendingTarget=null;
   const menuEntries=[];

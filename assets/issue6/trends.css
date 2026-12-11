@@ -1,0 +1,52 @@
+/* Журнальный обзор: оформление наследует палитру и типографику выпуска. */
+#contents .door:last-child{grid-column:1/-1;overflow:hidden}
+#trends>h2{max-width:none;margin-bottom:var(--s32)}
+.trends-intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--s40);align-items:start}
+.trends-intro-copy h3{font-size:24px;line-height:32px;color:var(--red-deep);margin-bottom:var(--s24);text-wrap:pretty}
+.trends-intro-copy p{font-size:15px;line-height:25px;max-width:66ch}
+.trends-intro-copy p+p{margin-top:var(--s16)}
+.trends-index{padding:var(--s24);border:1px solid var(--line);border-radius:16px;background:var(--white);scroll-margin-top:var(--s16)}
+.trends-index h3{font-size:15px;line-height:24px;margin-bottom:var(--s12)}
+.trends-index ol{list-style:none;padding:0}
+.trends-index li+li{border-top:1px solid var(--line)}
+.trends-index a{display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--s12);align-items:baseline;min-height:44px;padding:var(--s8) 0;font-size:12px;line-height:20px;transition:color 180ms ease}
+.trends-index a:hover{color:var(--red-deep)}
+.trends-index a span{color:var(--red-deep);font-weight:600;font-variant-numeric:tabular-nums}
+.trends-chapter{margin-top:var(--s48);padding-top:var(--s32);border-top:1px solid var(--line);scroll-margin-top:var(--s16)}
+.trends-chapter-head{display:grid;grid-template-columns:64px minmax(0,1fr);gap:var(--s24);align-items:start;margin-bottom:var(--s24)}
+.trends-number{font-size:48px;line-height:1;font-weight:700;letter-spacing:-.05em;color:var(--red-deep);font-variant-numeric:tabular-nums}
+.trends-topic{font-size:12px;line-height:20px;font-weight:600;color:var(--muted);margin-bottom:var(--s8)}
+.trends-chapter-head h3{font-size:clamp(22px,2.4vw,28px);line-height:1.25;color:var(--red-deep);max-width:32ch;text-wrap:pretty}
+.trends-body>p{max-width:74ch;font-size:15px;line-height:25px;margin-bottom:var(--s16)}
+.trends-subtopics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--s16);margin:var(--s24) 0}
+.trends-topic-card{min-width:0;padding:var(--s24);border:1px solid var(--line);border-left:4px solid #d59b9d;border-radius:16px;background:var(--white)}
+.trends-topic-card h4{font-size:17px;line-height:25px;color:var(--red-deep);margin-bottom:var(--s16);text-wrap:pretty}
+.trends-topic-card p{font-size:14px;line-height:24px}
+.trends-topic-card p+p{margin-top:var(--s12)}
+.trends-factors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s12);list-style:none;margin:var(--s24) 0;padding:0}
+.trends-factors li{padding:var(--s16) var(--s24);border:1px solid var(--line);border-radius:12px;background:var(--white);font-size:14px;line-height:24px}
+.trends-factors li:last-child:nth-child(odd){grid-column:1/-1}
+.trends-factors strong{color:var(--red-deep)}
+.trends-flavors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:var(--s16);margin:var(--s24) 0;list-style:none;padding:0}
+.trends-flavors li{min-width:0;padding:var(--s24);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;background:var(--white);font-size:14px;line-height:24px}
+.trends-flavors strong{display:block;color:var(--red-deep);font-size:16px;line-height:24px;margin-bottom:var(--s8)}
+.trends-end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s16);margin-top:var(--s32);padding-top:var(--s24);border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--red-deep)}
+.trends-end a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:820px){
+ .trends-intro{grid-template-columns:minmax(0,1fr);gap:var(--s24)}
+ .trends-index ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s24)}
+ .trends-index li:nth-child(2){border-top:0}
+ .trends-chapter-head{grid-template-columns:48px minmax(0,1fr);gap:var(--s16)}
+ .trends-number{font-size:40px}
+}
+@media(max-width:540px){
+ .trends-intro-copy h3{font-size:21px;line-height:29px}
+ .trends-index{padding:var(--s16)}
+ .trends-index ol,.trends-factors{grid-template-columns:minmax(0,1fr)}
+ .trends-index li:nth-child(2){border-top:1px solid var(--line)}
+ .trends-chapter-head{grid-template-columns:36px minmax(0,1fr);gap:var(--s12)}
+ .trends-number{font-size:32px}
+ .trends-chapter-head h3{font-size:22px;line-height:29px}
+ .trends-topic-card{padding:var(--s24) var(--s16)}
+ .trends-body>p{font-size:15px;line-height:26px}
+}
