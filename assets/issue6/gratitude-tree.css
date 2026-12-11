@@ -14,6 +14,16 @@
 .thanks-copy .thanks-open{margin-top:28px;padding:12px 22px;gap:12px}
 .thanks-open svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
 .thanks-copy .thanks-small{font-size:12px;line-height:20px;margin-top:12px;max-width:34ch}
+.thanks-mine-open{display:block;min-height:40px;margin-top:8px;padding:8px 0;border:0;background:transparent;color:var(--red-deep);font:inherit;font-size:13px;font-weight:600;line-height:20px;text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.thanks-mine-help{font-size:13px;line-height:20px;color:#6b5c53;margin:0 0 20px}
+.thanks-mine-list{list-style:none;padding:0;margin:0}
+.thanks-mine-list li{padding:20px 0;border-top:1px solid var(--line)}
+.thanks-mine-list h4{font-size:16px;line-height:24px;margin-bottom:8px}
+.thanks-mine-list p{font-size:14px;line-height:22px;overflow-wrap:anywhere}
+.thanks-mine-signature{margin-top:8px;color:#6b5c53}
+.thanks-mine-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.thanks-mine-actions button{min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--red-deep);font:inherit;font-size:13px;cursor:pointer}
+.thanks-mine-actions button:hover{background:#be1f2409}
 .thanks-tree-footer{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;margin-top:4px;flex-wrap:wrap}
 .thanks-count{font-size:13px;font-weight:600;color:var(--red-deep)}
 .thanks-pages{display:flex;gap:8px;align-items:center}

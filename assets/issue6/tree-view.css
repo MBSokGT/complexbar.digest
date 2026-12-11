@@ -1,0 +1,32 @@
+.tree-view-tools[hidden],.tree-turn-hint[hidden]{display:none}
+.tree-model{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:0;pointer-events:none;--poster-color:transparent;--progress-bar-color:var(--gold);--min-hotspot-opacity:0}
+.thanks-scene.is-3d>.thanks-fir{visibility:hidden}
+.is-3d>.tree-model{opacity:1;pointer-events:auto}
+.is-3d>.thanks-ornaments{display:none}
+.tree-model .thanks-ornament{position:relative;left:auto!important;top:auto!important;width:48px;height:58px;transform:none;transition:filter .2s ease}
+.tree-model .thanks-ornament:hover,.tree-model .thanks-ornament:focus-visible{transform:none;filter:drop-shadow(0 3px 8px #f6d98c99)}
+.tree-model .thanks-ornament:not([data-visible]){visibility:hidden;pointer-events:none}
+.tree-model .thanks-ornament.is-new{animation:tree-ball-arrives .45s ease-out}
+.tree-model-star{display:block;width:48px;height:48px;filter:drop-shadow(0 0 10px #edc56980);pointer-events:none;--min-hotspot-opacity:1}
+.tree-model-star svg{display:block;width:100%;height:100%}
+@keyframes tree-ball-arrives{from{opacity:0}to{opacity:1}}
+.tree-view-tools{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.tree-view-tools button,.tree-view-close{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-width:40px;min-height:40px;padding:8px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--red-deep);font:inherit;cursor:pointer}
+.tree-view-tools button:hover,.tree-view-close:hover{background:#be1f2409}
+.tree-view-tools button:disabled{opacity:.4;cursor:default}
+.tree-view-tools svg,.tree-view-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tree-view-tools .tree-expand{gap:8px;border:0;border-radius:8px;padding-inline:12px;font-size:12px;line-height:18px;font-weight:600}
+.tree-turn-hint{margin:8px 0 0;text-align:center;font-size:11px;line-height:18px;color:var(--muted)}
+.tree-view-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:16px 24px;border:0;background:var(--cream);color:var(--ink);overflow:auto}
+.tree-view-dialog[open]{display:flex;flex-direction:column}
+.tree-view-dialog::backdrop{background:#2b0a0c99}
+.tree-view-head{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-shrink:0}
+.tree-view-head h2{font-size:20px;line-height:28px;max-width:none}
+.tree-view-head h2::after{display:none}
+.tree-view-close{font-size:24px}
+.tree-view-fullscreen{flex:1;min-height:0;display:grid;place-items:center}
+.tree-view-dialog .thanks-tree-wrap{width:min(calc(100vw - 48px),calc((100dvh - 232px)*.8889));max-width:none;margin:auto}
+.tree-view-dialog .tree-expand{display:none}
+.tree-view-dialog .thanks-hint{margin:4px 0 0}
+@media(max-width:540px){.tree-view-dialog{padding:12px}.tree-view-head h2{font-size:16px;line-height:24px}.tree-view-dialog .thanks-tree-wrap{width:min(calc(100vw - 24px),calc((100dvh - 180px)*.8889))}.tree-view-tools .tree-expand{font-size:11px;padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){.tree-model .thanks-ornament{transition:none;animation:none}}

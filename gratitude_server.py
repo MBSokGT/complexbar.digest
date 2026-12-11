@@ -76,6 +76,8 @@ class Store:
                 db.execute("ALTER TABLE ornaments ADD COLUMN signature TEXT NOT NULL DEFAULT ''")
             if 'card_style' not in columns:
                 db.execute("ALTER TABLE ornaments ADD COLUMN card_style TEXT NOT NULL DEFAULT 'ribbon'")
+            if 'deleted_at' not in columns:
+                db.execute('ALTER TABLE ornaments ADD COLUMN deleted_at TEXT')
 
     @contextmanager
     def connect(self):
@@ -93,11 +95,11 @@ class Store:
 
     def list(self):
         with self.connect() as db:
-            return [self.public(row) for row in db.execute('SELECT * FROM ornaments ORDER BY id')]
+            return [self.public(row) for row in db.execute('SELECT * FROM ornaments WHERE deleted_at IS NULL ORDER BY id')]
 
     def get_request(self, request_id):
         with self.connect() as db:
-            row = db.execute('SELECT * FROM ornaments WHERE request_id = ?', (request_id,)).fetchone()
+            row = db.execute('SELECT * FROM ornaments WHERE request_id = ? AND deleted_at IS NULL', (request_id,)).fetchone()
             return self.public(row) if row else None
 
     @staticmethod
@@ -131,6 +133,8 @@ class Store:
                        'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
                        (key, recipient, sender, message, color, pattern, shape, signature, card_style, now))
             row = db.execute('SELECT * FROM ornaments WHERE request_id = ?', (key,)).fetchone()
+            if row['deleted_at'] is not None:
+                raise Rejected('Это послание удалено. Создайте новый шар.')
             return self.public(row)
 
     def update(self, ornament_id, data):
@@ -138,13 +142,25 @@ class Store:
         with self.connect() as db:
             changed = db.execute('UPDATE ornaments SET recipient = ?, sender = ?, message = ?, '
                                  'color = ?, pattern = ?, shape = ?, signature = ?, card_style = ? '
-                                 'WHERE id = ? AND request_id = ?',
+                                 'WHERE id = ? AND request_id = ? AND deleted_at IS NULL',
                                  (recipient, sender, message, color, pattern, shape, signature,
                                   card_style, ornament_id, key))
             if not changed.rowcount:
                 return None
             row = db.execute('SELECT * FROM ornaments WHERE id = ?', (ornament_id,)).fetchone()
             return self.public(row)
+
+    def remove(self, ornament_id, data):
+        key = data.get('request_id') if isinstance(data, dict) else None
+        if not isinstance(key, str) or not re.fullmatch(r'[a-zA-Z0-9-]{20,80}', key):
+            raise Rejected('Не удалось подтвердить доступ к посланию.')
+        with self.connect() as db:
+            owner = db.execute('SELECT id FROM ornaments WHERE id = ? AND request_id = ?', (ornament_id, key)).fetchone()
+            if not owner:
+                return False
+            db.execute('UPDATE ornaments SET deleted_at = COALESCE(deleted_at, ?) WHERE id = ?',
+                       (datetime.now(timezone.utc).isoformat(), ornament_id))
+            return True
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -185,7 +201,13 @@ class Handler(SimpleHTTPRequestHandler):
             return self.json_response(404, {'error': 'Страница не найдена.'})
         return self.save_ornament(int(match.group(1)))
 
-    def save_ornament(self, ornament_id=None):
+    def do_DELETE(self):
+        match = re.fullmatch(re.escape(API) + r'/ornaments/([1-9][0-9]*)', urlsplit(self.path).path)
+        if not match:
+            return self.json_response(404, {'error': 'Страница не найдена.'})
+        return self.save_ornament(int(match.group(1)), delete=True)
+
+    def save_ornament(self, ornament_id=None, delete=False):
         # Accept only same-origin JSON; a third-party form cannot publish messages.
         origin = self.headers.get('Origin')
         if origin and urlsplit(origin).netloc != self.headers.get('Host'):
@@ -208,6 +230,12 @@ class Handler(SimpleHTTPRequestHandler):
                 hits = [t for t in self.server.rate_hits.get(ip, []) if now - t < 60]
                 if len(hits) >= 120:
                     return self.json_response(429, {'error': 'Слишком много сообщений подряд. Подождите минуту.'})
+                if delete:
+                    removed = self.store.remove(ornament_id, data)
+                    if not removed:
+                        return self.json_response(404, {'error': 'Не удалось найти ваше послание.'})
+                    self.server.rate_hits[ip] = hits + [now]
+                    return self.json_response(200, {'deleted': True})
                 ornament = self.store.add(data) if ornament_id is None else self.store.update(ornament_id, data)
                 if ornament is None:
                     return self.json_response(404, {'error': 'Не удалось найти ваше послание для редактирования.'})
@@ -226,7 +254,7 @@ class Handler(SimpleHTTPRequestHandler):
     def send_head(self):
         path = Path(self.translate_path(self.path)).resolve()
         allowed = {'.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.webp', '.svg',
-                   '.ico', '.gif', '.woff', '.woff2', '.ttf', '.pdf', '.mp3', '.mp4'}
+                   '.ico', '.gif', '.woff', '.woff2', '.ttf', '.pdf', '.mp3', '.mp4', '.glb'}
         if not path.is_relative_to(ROOT) or any(p.startswith('.') for p in path.relative_to(ROOT).parts) or path.suffix.lower() not in allowed:
             self.send_error(404)
             return None

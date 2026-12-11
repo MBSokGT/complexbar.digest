@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "project": {
+    "name": "Complex-Bar Digest",
+    "productType": "corporate digest",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Python",
+      "SQLite"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "mockup-issue6.html"
+    ],
+    "components": [],
+    "assets": [
+      "assets"
+    ],
+    "instructions": [
+      "AGENTS.md"
+    ]
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "red": "#be1f24",
+      "gold": "#d9a441",
+      "cream": "#fdf9f3",
+      "ink": "#201914"
+    },
+    "typography": {
+      "body": "Montserrat"
+    },
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [
+      "Сохранять тексты, имена и цифры кейсов.",
+      "Каждый выпуск имеет отдельную страницу.",
+      "Все ресурсы выпуска доступны на собственном сервере."
+    ],
+    "avoid": []
+  },
+  "decisions": [
+    {
+      "date": "2026-12-11",
+      "decision": "Ёлка: готовая CC0-модель Mint, локальный model-viewer, вращение и полноэкранный диалог; живые игрушки открывают прежние открытки."
+    },
+    {
+      "date": "2026-12-11",
+      "decision": "Свои послания определяются ключами в localStorage; сервер разрешает правки и удаление только с соответствующим ключом."
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    }
+  ],
+  "generatedAt": "2026-12-11T08:06:42.204Z"
+}

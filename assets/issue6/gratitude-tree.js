@@ -6,6 +6,7 @@
   const isFilePreview = location.protocol === 'file:';
   const isStaticPreview = location.hostname.endsWith('.github.io') || new URLSearchParams(location.search).get('mode')==='preview';
   const previewStorageKey = 'complexbar-issue6-preview:'+location.pathname.replace(/[^/]+$/, '');
+  const ownerStorageKey='complexbar-issue6-owner-keys'+(isStaticPreview?':preview':'');
   const previewURL = 'http://127.0.0.1:59644/mockup-issue6.html#wish';
   const cardBackgrounds = {
     ribbon:'assets/issue6/postcards/new-year-parcel.webp',
@@ -23,7 +24,15 @@
   const positions = [[50,25],[42,38],[58,38],[34,51],[50,51],[66,51],[28,64],[43,64],[58,64],[73,64],[22,79],[36,79],[50,79],[64,79],[78,79]];
   let items = [], page = 0, selected = null, svgIndex = 0, lastWrite = 0, loading = false;
   const compose = $('thanks-compose'), read = $('thanks-read'), form = $('thanks-form');
+  const treeView=window.DigestTreeView?.mount({scene:$('thanks-scene'),ornaments:$('thanks-ornaments')});
+  const pageSize=treeView?.capacity||positions.length;
   let requestId = newRequestId(), draft = null, readStage = 'read';
+  let editing=null,publishedWasEdit=false,pendingDelete=null;
+  let owners={};
+  try{const saved=JSON.parse(localStorage.getItem(ownerStorageKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))owners=saved;}catch{}
+  function ownerKey(item){const key=owners[String(item.id)];return typeof key==='string'&&/^[a-zA-Z0-9-]{20,80}$/.test(key)?key:null;}
+  function saveOwner(id,key){owners[String(id)]=key;try{localStorage.setItem(ownerStorageKey,JSON.stringify(owners));return true;}catch{return false;}}
+  function forgetOwner(id){delete owners[String(id)];try{localStorage.setItem(ownerStorageKey,JSON.stringify(owners));}catch{}}
   let previewTimer;
   const cardVersions = new WeakMap();
   function newRequestId() { return globalThis.crypto?.randomUUID?.() || `thanks-${Date.now()}-${Math.random().toString(36).slice(2,14)}`; }
@@ -45,7 +54,8 @@
   function validItem(x) {return x&&Number.isSafeInteger(x.id)&&typeof x.recipient==='string'&&typeof x.sender==='string'&&typeof x.message==='string';}
   function readPreviewItems() {
     const saved=JSON.parse(localStorage.getItem(previewStorageKey)||'[]');
-    return Array.isArray(saved)?saved.filter(validItem):[];
+    const valid=Array.isArray(saved)?saved.filter(validItem):[];
+    valid.forEach(item=>{if(typeof item.request_id==='string'&&!ownerKey(item))saveOwner(item.id,item.request_id);});return valid;
   }
   function createPreviewItem(data) {
     try {
@@ -57,11 +67,11 @@
     }catch{throw new Error('Не удалось повесить шар. Текст остался в форме.');}
   }
   function render(newId) {
-    const totalPages=Math.max(1,Math.ceil(items.length/positions.length));page=Math.max(0,Math.min(page,totalPages-1));
-    const container=$('thanks-ornaments');container.replaceChildren();
-    items.slice(page*positions.length,(page+1)*positions.length).forEach((item,i)=>{
+    const totalPages=Math.max(1,Math.ceil(items.length/pageSize));page=Math.max(0,Math.min(page,totalPages-1));
+    const container=treeView?.container||$('thanks-ornaments');container.replaceChildren();
+    items.slice(page*pageSize,(page+1)*pageSize).forEach((item,i)=>{
       const button=document.createElement('button');button.type='button';button.className='thanks-ornament'+(item.id===newId?' is-new':'');
-      button.style.setProperty('--x',positions[i][0]+'%');button.style.setProperty('--y',positions[i][1]+'%');
+      const position=positions[i%positions.length];button.style.setProperty('--x',position[0]+'%');button.style.setProperty('--y',position[1]+'%');
       button.setAttribute('aria-label',`Прочитать благодарность: ${item.recipient}. Подпись: ${signature(item)}`);
       button.title=`${item.recipient} · ${signature(item)}`;button.dataset.ornamentId=String(item.id);
       button.innerHTML=ornamentSVG(item.color,item.pattern,item.shape);button.addEventListener('click',()=>showCard(item));container.append(button);
@@ -71,6 +81,30 @@
     $('thanks-count').textContent=n?`${n} ${word} на ёлке`:'Первый шар — ваш';
     $('thanks-hint').textContent=n?'Нажмите на шар, чтобы прочитать послание.':'Кому скажем спасибо в этом году?';
     $('thanks-pages').hidden=totalPages===1;$('thanks-page-label').textContent=`${page+1} / ${totalPages}`;
+    treeView?.refresh(newId);
+    renderMine();
+  }
+  function renderMine(){
+    const list=$('thanks-mine-list'),mine=items.filter(ownerKey);if(!list)return;
+    $('thanks-mine-open').textContent=mine.length?'Мои послания · '+mine.length:'Мои послания';
+    list.replaceChildren();$('thanks-mine-empty').hidden=mine.length>0;
+    mine.forEach(item=>{
+      const row=document.createElement('li'),heading=document.createElement('h4'),message=document.createElement('p'),signed=document.createElement('p'),actions=document.createElement('div');
+      heading.textContent=item.recipient;message.textContent=item.message;signed.textContent=signature(item);signed.className='thanks-mine-signature';actions.className='thanks-mine-actions';
+      const edit=document.createElement('button');edit.type='button';edit.textContent='Редактировать';edit.addEventListener('click',()=>editOwn(item));
+      const remove=document.createElement('button');remove.type='button';remove.textContent='Удалить';remove.addEventListener('click',()=>{
+        pendingDelete=item;$('thanks-delete-recipient').textContent=item.recipient;$('thanks-delete-status').textContent='';$('thanks-delete-dialog').showModal();
+      });
+      actions.append(edit,remove);row.append(heading,message,signed,actions);list.append(row);
+    });
+  }
+  function editOwn(item){
+    const key=ownerKey(item);if(!key)return;
+    editing={id:item.id,key};requestId=key;draft=null;$('thanks-mine-dialog').close();
+    form.elements.recipient.value=item.recipient;form.elements.message.value=item.message;form.elements.signature.value=signature(item);
+    ['color','pattern','shape','card_style'].forEach(name=>{if(item[name])form.elements[name].value=item[name];});
+    $('thanks-message-count').textContent=item.message.length+' / 280';$('thanks-form-status').textContent='';
+    form.querySelectorAll('[aria-invalid]').forEach(field=>field.removeAttribute('aria-invalid'));openCompose();
   }
   async function request(url,options={}) {
     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
@@ -102,7 +136,7 @@
       if(started<lastWrite)return;
       const next=body.ornaments.filter(validItem);
       if(JSON.stringify(next)!==JSON.stringify(items)){items=next;render();}
-      else if(!$('thanks-ornaments').children.length)render();
+      else if(!(treeView?.container||$('thanks-ornaments')).querySelector('.thanks-ornament'))render();
       live('');
     } catch(error) {if(!items.length){$('thanks-count').textContent='Ёлка пока недоступна';$('thanks-hint').textContent='Попробуйте обновить страницу чуть позже.';}live(error.message,true);}
     finally{loading=false;}
@@ -126,11 +160,12 @@
   }
   function openCompose() {
     if(read.open)read.close();
+    $('thanks-compose-title').textContent=editing?'Редактировать послание':'Ваше послание';
     if(!compose.open)compose.showModal();updatePreview();
     if(isFilePreview)previewHelp($('thanks-form-status'));
   }
   function startAnother() {
-    draft=null;requestId=newRequestId();form.reset();
+    editing=null;draft=null;requestId=newRequestId();form.reset();
     $('thanks-form-status').textContent='';$('thanks-message-count').textContent='0 / 280';
     form.querySelectorAll('[aria-invalid]').forEach(field=>field.removeAttribute('aria-invalid'));
     openCompose();
@@ -143,13 +178,15 @@
     if(stage!==readStage)$('thanks-style-options').open=false;
     selected=item;readStage=stage;
     const confirming=stage==='confirm';
-    $('thanks-read-title').textContent=confirming?'Проверьте послание':stage==='published'?'Шар на ёлке!':'Послание';
+    $('thanks-read-title').textContent=confirming?(editing?'Проверьте изменения':'Проверьте послание'):stage==='published'?(publishedWasEdit?'Изменения сохранены':'Шар на ёлке!'):'Послание';
+    $('thanks-confirm').textContent=editing?'Сохранить изменения':'Повесить шар';
     $('thanks-confirm-actions').hidden=!confirming;
     $('thanks-published-actions').hidden=confirming;
     $('thanks-style-options').hidden=stage!=='read';
     $('thanks-postcard').hidden=stage==='published';
     $('thanks-published-summary').hidden=stage!=='published';
     if(stage==='published')$('thanks-published-ornament').innerHTML=ornamentSVG(item.color,item.pattern,item.shape);
+    if(stage==='published')$('thanks-published-summary').querySelector('p').textContent=publishedWasEdit?'Ваше послание на ёлке обновлено.':'Ваше послание появилось на ёлке.';
     const style=['ribbon','night','paper'].includes(item.card_style)?item.card_style:'ribbon';
     document.querySelectorAll('[name="read_card_style"]').forEach(input=>{input.checked=input.value===style;});
     $('thanks-card-to').textContent=item.recipient;$('thanks-card-message').textContent=item.message;
@@ -166,12 +203,23 @@
     dialog.querySelector('[data-close-dialog]').addEventListener('click',()=>dialog.close());
     dialog.addEventListener('click',event=>{const b=dialog.getBoundingClientRect();if(event.target===dialog&&(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom))dialog.close();});
   });
-  $('thanks-open').addEventListener('click',openCompose);
+  $('thanks-open').addEventListener('click',()=>{if(editing)startAnother();else openCompose();});
+  $('thanks-mine-open').addEventListener('click',()=>{renderMine();$('thanks-mine-dialog').showModal();});
+  $('thanks-delete-cancel').addEventListener('click',()=>$('thanks-delete-dialog').close());
+  $('thanks-delete-confirm').addEventListener('click',async()=>{
+    if(!pendingDelete||!ownerKey(pendingDelete))return;
+    const button=$('thanks-delete-confirm'),item=pendingDelete;button.disabled=true;$('thanks-delete-status').textContent='';
+    try{
+      if(isStaticPreview){const kept=readPreviewItems().filter(x=>x.id!==item.id);localStorage.setItem(previewStorageKey,JSON.stringify(kept));}
+      else await request(API+'/'+item.id,{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({request_id:ownerKey(item)})});
+      lastWrite=Date.now();items=items.filter(x=>x.id!==item.id);forgetOwner(item.id);render();pendingDelete=null;$('thanks-delete-dialog').close();
+    }catch(error){$('thanks-delete-status').textContent=error.message;}finally{button.disabled=false;}
+  });
   $('thanks-another').addEventListener('click',startAnother);
   $('thanks-edit').addEventListener('click',editDraft);
   $('thanks-exit').addEventListener('click',()=>read.close());
-  $('thanks-page-prev').addEventListener('click',()=>{page--;if(page<0)page=Math.ceil(items.length/positions.length)-1;render();});
-  $('thanks-page-next').addEventListener('click',()=>{page=(page+1)%Math.ceil(items.length/positions.length);render();});
+  $('thanks-page-prev').addEventListener('click',()=>{page--;if(page<0)page=Math.ceil(items.length/pageSize)-1;render();});
+  $('thanks-page-next').addEventListener('click',()=>{page=(page+1)%Math.ceil(items.length/pageSize);render();});
   form.addEventListener('change',updatePreview);
   $('thanks-message').addEventListener('input',()=>{$('thanks-message-count').textContent=`${$('thanks-message').value.length} / 280`;});
   form.addEventListener('input',event=>{event.target.removeAttribute('aria-invalid');$('thanks-form-status').textContent='';updateCardPreview();});
@@ -187,16 +235,21 @@
   $('thanks-confirm').addEventListener('click',async()=>{
     const submit=$('thanks-confirm'),edit=$('thanks-edit'),status=$('thanks-download-status');
     if(!draft||readStage!=='confirm'||submit.disabled)return;
-    submit.disabled=true;edit.disabled=true;submit.textContent='Вешаем шар…';status.textContent='';status.classList.remove('is-error');
+    submit.disabled=true;edit.disabled=true;submit.textContent=editing?'Сохраняем…':'Вешаем шар…';status.textContent='';status.classList.remove('is-error');
     try {
-      const ornament=isStaticPreview?createPreviewItem(draft):(await request(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(draft)})).ornament;
+      let ornament;
+      if(isStaticPreview&&editing){const saved=readPreviewItems();ornament={...saved.find(x=>x.id===editing.id),...draft};localStorage.setItem(previewStorageKey,JSON.stringify(saved.map(x=>x.id===editing.id?ornament:x)));}
+      else if(isStaticPreview)ornament=createPreviewItem(draft);
+      else ornament=(await request(editing?API+'/'+editing.id:API,{method:editing?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(draft)})).ornament;
+      const remembered=saveOwner(ornament.id,draft.request_id);publishedWasEdit=Boolean(editing);
       lastWrite=Date.now();items=[...items.filter(x=>x.id!==ornament.id),ornament].sort((a,b)=>a.id-b.id);
-      page=Math.floor(items.findIndex(x=>x.id===ornament.id)/positions.length);render(ornament.id);
-      draft=null;form.reset();requestId=newRequestId();$('thanks-message-count').textContent='0 / 280';updatePreview();
+      page=Math.floor(items.findIndex(x=>x.id===ornament.id)/pageSize);render(ornament.id);
+      editing=null;draft=null;form.reset();requestId=newRequestId();$('thanks-message-count').textContent='0 / 280';updatePreview();
       live('Готово! Ваш шар на ёлке.');showCard(ornament,'published');
+      if(!remembered){status.textContent='Шар на ёлке. Браузер не разрешил сохранить доступ к редактированию.';status.classList.add('is-error');}
       $('thanks-save').focus({preventScroll:true});
     } catch(error){status.textContent=error.message;status.classList.add('is-error');}
-    finally{submit.disabled=false;edit.disabled=false;submit.textContent='Повесить шар';}
+    finally{submit.disabled=false;edit.disabled=false;submit.textContent=editing?'Сохранить изменения':'Повесить шар';}
   });
   // PNG export is rendered locally. The message is never sent to an image service.
   function wrap(ctx,text,width) {

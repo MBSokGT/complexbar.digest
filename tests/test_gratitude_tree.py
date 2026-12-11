@@ -55,6 +55,22 @@ class StorageTests(unittest.TestCase):
             self.store.update(first['id'], {**item, 'message': 'Ты идиот'})
         self.assertEqual(self.store.list(), [first])
 
+    def test_owner_removes_only_their_message_and_cannot_republish_old_key(self):
+        item = payload()
+        first = self.store.add(item)
+        other = self.store.add(payload())
+        self.assertFalse(self.store.remove(first['id'], payload()))
+        self.assertEqual(len(self.store.list()), 2)
+        self.assertTrue(self.store.remove(first['id'], item))
+        self.assertTrue(self.store.remove(first['id'], item))
+        self.assertEqual(Store(self.path).list(), [other])
+        self.assertIsNone(self.store.get_request(item['request_id']))
+        self.assertIsNone(self.store.update(first['id'], item))
+        with self.assertRaises(Rejected):
+            self.store.add(item)
+        with sqlite3.connect(self.path) as db:
+            self.assertIsNotNone(db.execute('SELECT deleted_at FROM ornaments WHERE id = ?', (first['id'],)).fetchone()[0])
+
     def test_moderation_and_obfuscation(self):
         for message in ['Ты идиот', 'ты д е б и л', 'это хyй', 'fuck you']:
             with self.subTest(message=message), self.assertRaises(Rejected):
@@ -192,6 +208,19 @@ class HTTPTests(unittest.TestCase):
         for path in ['/gratitude_server.py', '/.git/config', '/.digest-data/gratitude-tree.sqlite3', '/assets/issue6/sales/sources.json']:
             self.assertEqual(self.request(path)[0], 404)
         self.assertEqual(self.request('/assets/issue6/gratitude-tree.js')[0], 200)
+
+    def test_delete_requires_owner_key_and_same_origin(self):
+        item = payload()
+        headers = {'Content-Type':'application/json','Origin':self.base}
+        _, content = self.request('/api/gratitude-tree/ornaments', json.dumps(item).encode(), headers)
+        first = json.loads(content)['ornament']
+        path = '/api/gratitude-tree/ornaments/' + str(first['id'])
+        self.assertEqual(self.request(path, json.dumps(item).encode(), {**headers,'Origin':'https://example.com'}, 'DELETE')[0], 403)
+        self.assertEqual(self.request(path, json.dumps(payload()).encode(), headers, 'DELETE')[0], 404)
+        status, content = self.request(path, json.dumps({'request_id':item['request_id']}).encode(), headers, 'DELETE')
+        self.assertEqual((status,json.loads(content)), (200,{'deleted':True}))
+        _, content = self.request('/api/gratitude-tree/ornaments')
+        self.assertNotIn(first,json.loads(content)['ornaments'])
 
 
 if __name__ == '__main__':
