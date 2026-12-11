@@ -109,10 +109,12 @@ class Store:
         key = data.get('request_id', '')
         if not isinstance(key, str) or not re.fullmatch(r'[a-zA-Z0-9-]{20,80}', key):
             raise Rejected('Обновите страницу и попробуйте ещё раз.')
-        recipient = clean_text(data.get('recipient'), 'Кому', 60)
-        sender = clean_text(data.get('sender'), 'Ваше имя', 60)
-        message = clean_text(data.get('message'), 'За что спасибо', 280, 3)
+        recipient = clean_text(data.get('recipient', ''), 'Кому', 60, 0)
+        sender = clean_text(data.get('sender', ''), 'Ваше имя', 60, 0)
+        message = clean_text(data.get('message', ''), 'За что спасибо', 280, 0)
         signature = clean_text(data.get('signature', ''), 'Подпись на открытке', 100, 0)
+        if not any((recipient, sender, message, signature)):
+            raise Rejected('Заполните хотя бы одно поле открытки.')
         card_style = data.get('card_style', 'ribbon')
         if not isinstance(card_style, str) or card_style not in CARD_STYLES:
             raise Rejected('Выберите оформление открытки.')

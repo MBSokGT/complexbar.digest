@@ -88,7 +88,7 @@ class StorageTests(unittest.TestCase):
                 self.store.add({**payload(), 'message': message})
 
     def test_limits_and_enum_types(self):
-        for changes in [{'message': 'а'*281}, {'sender': ''}, {'color': ['red']}, {'pattern': 'script'}, {'shape': ['round']}, {'shape': 'unknown'}, {'signature': 'а'*101}, {'signature': None}, {'signature': '<b>Имя</b>'}, {'signature': 'ты идиот'}, {'card_style': ['ribbon']}, {'card_style': 'unknown'}, {'request_id': 'bad'}]:
+        for changes in [{'message': 'а'*281}, {'sender': None}, {'color': ['red']}, {'pattern': 'script'}, {'shape': ['round']}, {'shape': 'unknown'}, {'signature': 'а'*101}, {'signature': None}, {'signature': '<b>Имя</b>'}, {'signature': 'ты идиот'}, {'card_style': ['ribbon']}, {'card_style': 'unknown'}, {'request_id': 'bad'}]:
             with self.subTest(changes=changes), self.assertRaises(Rejected):
                 self.store.add({**payload(), **changes})
 
@@ -97,6 +97,22 @@ class StorageTests(unittest.TestCase):
         reopened = Store(self.path).list()[0]
         self.assertEqual(reopened, saved)
         self.assertEqual((reopened['color'], reopened['pattern'], reopened['shape']), ('silver', 'branches', 'drop'))
+
+    def test_optional_card_fields_stay_empty_when_saved_and_edited(self):
+        for field in ['recipient', 'message', 'signature']:
+            item = {**payload(), 'recipient':'', 'sender':'', 'message':'', 'signature':''}
+            item[field] = 'Спасибо за этот год!'
+            saved = self.store.add(item)
+            for name in ['recipient', 'sender', 'message', 'signature']:
+                self.assertEqual(saved[name], item[name])
+            self.assertEqual(Store(self.path).get_request(item['request_id']), saved)
+        item = payload(signature='Обнимаю, Маша')
+        saved = self.store.add(item)
+        edited = self.store.update(saved['id'], {**item, 'recipient':'', 'sender':'', 'signature':''})
+        self.assertEqual((edited['recipient'],edited['sender'],edited['signature']), ('','',''))
+        self.assertEqual(edited['message'], item['message'])
+        with self.assertRaises(Rejected):
+            self.store.add({**payload(), 'recipient':' ', 'sender':'', 'message':'', 'signature':''})
 
     def test_custom_card_and_signature_persist(self):
         for style in ['ribbon', 'night', 'paper']:

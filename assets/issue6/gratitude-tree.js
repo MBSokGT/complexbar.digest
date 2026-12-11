@@ -72,8 +72,8 @@
     items.slice(page*pageSize,(page+1)*pageSize).forEach((item,i)=>{
       const button=document.createElement('button');button.type='button';button.className='thanks-ornament'+(item.id===newId?' is-new':'');
       const position=positions[i%positions.length];button.style.setProperty('--x',position[0]+'%');button.style.setProperty('--y',position[1]+'%');
-      button.setAttribute('aria-label',`Прочитать благодарность: ${item.recipient}. Подпись: ${signature(item)}`);
-      button.title=`${item.recipient} · ${signature(item)}`;button.dataset.ornamentId=String(item.id);
+      button.setAttribute('aria-label',[item.recipient?`Прочитать благодарность: ${item.recipient}`:'Прочитать послание',signature(item)?`Подпись: ${signature(item)}`:''].filter(Boolean).join('. '));
+      button.title=[item.recipient,signature(item)].filter(Boolean).join(' · ')||'Послание';button.dataset.ornamentId=String(item.id);
       button.innerHTML=ornamentSVG(item.color,item.pattern,item.shape);button.addEventListener('click',()=>showCard(item));container.append(button);
     });
     const n=items.length,tail=n%100;
@@ -90,7 +90,7 @@
     list.replaceChildren();$('thanks-mine-empty').hidden=mine.length>0;
     mine.forEach(item=>{
       const row=document.createElement('li'),heading=document.createElement('h4'),message=document.createElement('p'),signed=document.createElement('p'),actions=document.createElement('div');
-      heading.textContent=item.recipient;message.textContent=item.message;signed.textContent=signature(item);signed.className='thanks-mine-signature';actions.className='thanks-mine-actions';
+      heading.textContent=item.recipient||'Послание';message.textContent=item.message;signed.textContent=signature(item);signed.className='thanks-mine-signature';actions.className='thanks-mine-actions';
       const edit=document.createElement('button');edit.type='button';edit.textContent='Редактировать';edit.addEventListener('click',()=>editOwn(item));
       const remove=document.createElement('button');remove.type='button';remove.textContent='Удалить';remove.addEventListener('click',()=>{
         pendingDelete=item;$('thanks-delete-recipient').textContent=item.recipient;$('thanks-delete-status').textContent='';$('thanks-delete-dialog').showModal();
@@ -146,9 +146,9 @@
   function updateCardPreview() {
     clearTimeout(previewTimer);
     previewTimer=setTimeout(()=>paintCard($('thanks-card-preview'),{
-      ...design(),recipient:form.elements.recipient.value.trim()||'Коллеге, команде или просто близкому человеку',
-      sender:'Обнимаю, Имя',
-      message:form.elements.message.value.trim()||'Здесь появится ваше послание.',
+      ...design(),recipient:form.elements.recipient.value.trim(),
+      sender:'',
+      message:form.elements.message.value.trim(),
       signature:form.elements.signature.value.trim()
     }),100);
   }
@@ -227,8 +227,7 @@
     event.preventDefault();const status=$('thanks-form-status');status.classList.remove('is-error');status.textContent='';
     if(isFilePreview){previewHelp(status);return;}
     const recipient=$('thanks-recipient').value.trim(),signed=$('thanks-signature').value.trim(),message=$('thanks-message').value.trim();
-    const missing=!recipient?'thanks-recipient':message.length<3?'thanks-message':!signed?'thanks-signature':null;
-    if(missing){status.textContent=missing==='thanks-message'?'Напишите пару слов благодарности.':missing==='thanks-recipient'?'Напишите, кому адресован шар.':'Добавьте подпись к посланию.';status.classList.add('is-error');$(missing).setAttribute('aria-invalid','true');$(missing).focus();return;}
+    if(!recipient&&!signed&&!message){status.textContent='Заполните хотя бы одно поле открытки.';status.classList.add('is-error');$('thanks-message').setAttribute('aria-invalid','true');$('thanks-message').focus();return;}
     draft={request_id:requestId,recipient,sender:Array.from(signed).slice(0,60).join(''),message,signature:signed,...design()};
     compose.close();showCard(draft,'confirm');
   });
@@ -300,7 +299,7 @@
   $('thanks-save').addEventListener('click',async()=>{
     if(!selected)return;const button=$('thanks-save'),status=$('thanks-download-status');button.disabled=true;status.textContent='Готовим открытку…';
     try {
-      const blob=await exportCard(selected),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Спасибо-'+selected.recipient.replace(/[^\p{L}\p{N}-]+/gu,'-').slice(0,45)+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+      const blob=await exportCard(selected),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Спасибо-'+(selected.recipient.replace(/[^\p{L}\p{N}-]+/gu,'-').slice(0,45)||'Послание')+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
       status.textContent='Открытка сохранена.';
     } catch(error){status.textContent=error.message||'Не удалось сохранить открытку. Попробуйте ещё раз.';}
     finally{button.disabled=false;}
