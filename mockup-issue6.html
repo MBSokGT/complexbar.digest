@@ -25,7 +25,7 @@
   --ring:var(--red);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:var(--s96);scroll-snap-type:y proximity;overflow-x:hidden;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:var(--s96);overflow-x:hidden;overflow-x:clip}
 body{font-family:'Montserrat',system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:24px;font-weight:400}
 h1,h2,h3{text-wrap:balance;font-weight:700}
 p{text-wrap:pretty}
@@ -111,9 +111,8 @@ a{color:inherit;text-decoration:none}
 
 /* ОБЩЕЕ ДЛЯ БЛОКОВ */
 section.block{min-height:100vh;min-height:100svh}
-/* Snap to chapter starts while keeping the header offset on links to individual cases. */
+/* Chapter links land at the screen edge; links to individual cases retain the header offset. */
 .hero,section.block{
-  scroll-snap-align:start;
   scroll-margin-top:calc(-1 * var(--s96));
 }
 section.block{padding:104px 0 var(--s40)}
@@ -246,7 +245,7 @@ h2::after{content:'';display:block;width:48px;height:3px;margin-top:var(--s12);b
 .finale p{position:relative;margin:var(--s16) auto var(--s32);max-width:680px;color:rgba(255,255,255,.78)}
 .finale .star-hint{margin-bottom:0}
 .finale .star-hint a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:4px}
-footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size:12px;line-height:16px;padding:var(--s24);scroll-snap-align:end}
+footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size:12px;line-height:16px;padding:var(--s24)}
 
 /* новогодние разделители */
 .divider{display:block;width:100%;max-width:360px;margin:var(--s48) auto 0;color:var(--gold)}
@@ -305,7 +304,7 @@ footer{background:#2b0a0c;color:rgba(255,255,255,.6);text-align:center;font-size
   .hero .cd{margin-top:var(--s8)}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto;scroll-snap-type:none}
+  html{scroll-behavior:auto}
   .bulb{animation:none}
   .door::before{transform:none;transition:none}
   .panel a{transform:none}
