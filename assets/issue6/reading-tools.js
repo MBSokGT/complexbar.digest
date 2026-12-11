@@ -5,6 +5,7 @@
   const sectionToggle=$('issueSectionToggle'),sectionMenu=$('issueSectionMenu'),currentLabel=$('issueSectionCurrent');
   const search=$('issueSearchDialog'),input=$('issueSearchInput'),results=$('issueSearchResults'),status=$('issueSearchStatus');
   const searchOpen=$('issueSearchOpen'),searchClear=$('issueSearchClear'),archiveToggle=$('menuBtn');
+  const outline=$('readingOutline'),outlineList=$('readingOutlineList');
   if(!nav||!contents||!search)return;
   const clean=text=>text.replace(/\s+/g,' ').trim();
   const fold=text=>clean(text).toLocaleLowerCase('ru').replace(/ё/g,'е');
@@ -14,7 +15,8 @@
     node:document.querySelector(link.getAttribute('href')),
     title:link.getAttribute('href')==='#wish'?'Новогоднее настроение':link.querySelector('.door-title').textContent.trim()
   })).filter(item=>item.node);
-  let active=null,scheduled=false,searchOpener=null,previousOverflow='',pendingTarget=null;
+  let active=null,activeOutline=null,scheduled=false,searchOpener=null,previousOverflow='',pendingTarget=null;
+  const menuEntries=[];
   let highlighted=null;
 
   function closeSections(focus=false){
@@ -29,22 +31,47 @@
     node.focus({preventScroll:true});schedule();
   }
   function normalClick(event){return event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.altKey&&!event.shiftKey;}
+  function navigationLink(entry){
+    const link=document.createElement('a');link.href='#'+entry.node.id;link.textContent=entry.title;
+    link.addEventListener('click',event=>{if(!normalClick(event))return;event.preventDefault();closeSections();goTo(entry.node);});
+    return link;
+  }
   sections.forEach(section=>{
-    const link=document.createElement('a');link.href='#'+section.node.id;link.textContent=section.title;section.link=link;
-    link.addEventListener('click',event=>{if(!normalClick(event))return;event.preventDefault();closeSections();goTo(section.node);});
-    sectionMenu.append(link);
+    section.children=[...section.node.querySelectorAll('.case-department[id]')].map(node=>({node,title:node.querySelector('.case-department-title').textContent.trim()}));
+    section.link=navigationLink(section);sectionMenu.append(section.link);menuEntries.push(section);
+    section.children.forEach(child=>{
+      child.link=navigationLink(child);child.link.className='issue-section-sub';sectionMenu.append(child.link);menuEntries.push(child);
+    });
+    if(!outlineList)return;
+    const item=document.createElement('li');section.outlineLink=navigationLink(section);item.append(section.outlineLink);
+    if(section.children.length){
+      const children=document.createElement('ol');
+      section.children.forEach(child=>{const row=document.createElement('li');child.outlineLink=navigationLink(child);row.append(child.outlineLink);children.append(row);});
+      item.append(children);
+    }
+    outlineList.append(item);
   });
   function update(){
     scheduled=false;
     const reading=contents.getBoundingClientRect().bottom<=1;
     nav.classList.toggle('is-reading',reading);controls.hidden=!reading;
+    if(outline)outline.hidden=!reading||$('main').getBoundingClientRect().bottom<=113;
     if(!reading)closeSections();
     let selected=sections[0];
     for(const section of sections)if(section.node.getBoundingClientRect().top<=97)selected=section;
     if(selected!==active){
       active=selected;currentLabel.textContent=selected.title;
       sectionToggle.setAttribute('aria-label','Разделы выпуска. Сейчас: '+selected.title);
-      sections.forEach(section=>{if(section===selected)section.link.setAttribute('aria-current','location');else section.link.removeAttribute('aria-current');});
+    }
+    let current=selected;
+    for(const child of selected.children)if(child.node.getBoundingClientRect().top<=113)current=child;
+    if(current!==activeOutline){
+      activeOutline=current;
+      menuEntries.forEach(entry=>{
+        [entry.link,entry.outlineLink].filter(Boolean).forEach(link=>{
+          if(entry===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+        });
+      });
     }
   }
   function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update);}}
@@ -52,10 +79,10 @@
   sectionToggle.addEventListener('click',()=>{
     const open=sectionMenu.hidden;closeArchive();sectionMenu.hidden=!open;sectionToggle.setAttribute('aria-expanded',String(open));
   });
-  sectionToggle.addEventListener('keydown',event=>{if(event.key==='ArrowDown'){event.preventDefault();closeArchive();sectionMenu.hidden=false;sectionToggle.setAttribute('aria-expanded','true');(active?.link||sectionMenu.firstElementChild).focus();}});
+  sectionToggle.addEventListener('keydown',event=>{if(event.key==='ArrowDown'){event.preventDefault();closeArchive();sectionMenu.hidden=false;sectionToggle.setAttribute('aria-expanded','true');(activeOutline?.link||sectionMenu.firstElementChild).focus();}});
   sectionMenu.addEventListener('keydown',event=>{
     if(!['ArrowDown','ArrowUp','Home','End'].includes(event.key))return;
-    event.preventDefault();const links=sections.map(section=>section.link),index=links.indexOf(document.activeElement);
+    event.preventDefault();const links=menuEntries.map(entry=>entry.link),index=links.indexOf(document.activeElement);
     const next=event.key==='Home'?0:event.key==='End'?links.length-1:(index+(event.key==='ArrowDown'?1:-1)+links.length)%links.length;links[next].focus();
   });
   document.addEventListener('click',event=>{if(!sectionMenu.hidden&&!sectionMenu.contains(event.target)&&!sectionToggle.contains(event.target))closeSections();});
