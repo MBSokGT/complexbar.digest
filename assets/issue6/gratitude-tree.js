@@ -2,7 +2,8 @@
   'use strict';
   const $ = id => document.getElementById(id);
   if (!$('gratitude-tree')) return;
-  const API = '/api/gratitude-tree/ornaments';
+  const apiOrigin = location.hostname === 'cbdigest.duckdns.org' ? 'https://mbsok.ru:8443' : '';
+  const API = apiOrigin + '/api/gratitude-tree/ornaments';
   const isFilePreview = location.protocol === 'file:';
   const isStaticPreview = location.hostname.endsWith('.github.io') || new URLSearchParams(location.search).get('mode')==='preview';
   const previewStorageKey = 'complexbar-issue6-preview:'+location.pathname.replace(/[^/]+$/, '');

@@ -3213,7 +3213,9 @@ document.querySelectorAll('.drink-card-photo img').forEach(img => {
 <!-- Облако слов «Любимый осенний напиток» -->
 <script>
 (function () {
-    const WORD_CLOUD_API = 'https://cbdigest.duckdns.org/api/mors-cloud';
+    const WORD_CLOUD_API = location.hostname === 'cbdigest.duckdns.org'
+      ? 'https://mbsok.ru:8443/api/mors-cloud'
+      : 'https://cbdigest.duckdns.org:8443/api/mors-cloud';
     const form   = document.getElementById('word-cloud-form');
     const input  = document.getElementById('word-cloud-input');
     const status = document.getElementById('word-cloud-status');
